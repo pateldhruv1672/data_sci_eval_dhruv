@@ -1,0 +1,267 @@
+[?2004hroot@7d6a5c96377c:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@7d6a5c96377c:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@7d6a5c96377c:/workspace# ls -la
+[?2004ltotal 12
+drwxr-xr-x 1 root root 4096 May 30 02:37 .
+drwxr-xr-x 1 root root 4096 May 30 02:40 ..
+drwxr-xr-x 3 root root 4096 May 30 02:37 data
+[?2004hroot@7d6a5c96377c:/workspace# ls -la data
+[?2004ltotal 12
+drwxr-xr-x 3 root root 4096 May 30 02:37 .
+drwxr-xr-x 1 root root 4096 May 30 02:37 ..
+drwxr-xr-x 2 root root 4096 May 30 02:36 hotel
+[?2004hroot@7d6a5c96377c:/workspace# ls -la data/hotel
+[?2004ltotal 16472
+drwxr-xr-x 2 root root     4096 May 30 02:36 .
+drwxr-xr-x 3 root root     4096 May 30 02:37 ..
+-rw-r--r-- 1 root root 16855599 May 30 02:36 hotel_bookings.csv
+[?2004hroot@7d6a5c96377c:/workspace# python3 -c "import pandas; print(pandas.__version__)"
+[?2004l2.2.3
+[?2004hroot@7d6a5c96377c:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/hotel/hotel_bookings.csv'); print(df.shape); print(df.columns.tolist())"
+[?2004l(119390, 32)
+['hotel', 'is_canceled', 'lead_time', 'arrival_date_year', 'arrival_date_month', 'arrival_date_week_number', 'arrival_date_day_of_month', 'stays_in_weekend_nights', 'stays_in_week_nights', 'adults', 'children', 'babies', 'meal', 'country', 'market_segment', 'distribution_channel', 'is_repeated_guest', 'previous_cancellations', 'previous_bookings_not_canceled', 'reserved_room_type', 'assigned_room_type', 'booking_changes', 'deposit_type', 'agent', 'company', 'days_in_waiting_list', 'customer_type', 'adr', 'required_car_parking_spaces', 'total_of_special_requests', 'reservation_status', 'reservation_status_date']
+[?2004hroot@7d6a5c96377c:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/hotel/hotel_bookings.csv'); print(df.isnull().sum()[df.isnull().sum() > 0])"
+[?2004lchildren         4
+country        488
+agent        16340
+company     112593
+dtype: int64
+[?2004hroot@7d6a5c96377c:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/hotel/hotel_bookings.csv'); print('Duplicates:', df.duplicated().sum()); print('Zero guests:', ((df['adults'] + df['children'].fillna(0) + df['babies']) == 0).sum()); print('Negative ADR:', (df['adr'] < 0).sum())"
+[?2004lDuplicates: 31994
+Zero guests: 180
+Negative ADR: 1
+[?2004hroot@7d6a5c96377c:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/hotel/hotel_bookings.csv'); print(df['arrival_date_month'].unique())"
+[?2004l['July' 'August' 'September' 'October' 'November' 'December' 'January'
+ 'February' 'March' 'April' 'May' 'June']
+[?2004hroot@7d6a5c96377c:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/hotel/hotel_bookings.csv'); date_str = df['arrival_date_year'].astype(str) + '-' + df['arrival_date_month'] + '-' + df['arrival_date_day_of_month'].astype(str); dates = pd.to_datetime(date_str, format='%Y-%B-%d'); print('Min date:', dates.min()); print('Max date:', dates.max())"
+[?2004lMin date: 2015-07-01 00:00:00
+Max date: 2017-08-31 00:00:00
+[?2004hroot@7d6a5c96377c:/workspace# find . -maxdepth 3 -type f
+[?2004l./data/hotel/hotel_bookings.csv
+[?2004hroot@7d6a5c96377c:/workspace# cat << 'EOF' > generate_report.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import json
+[?2004l[?2004h> 
+[?2004l[?2004h> # Load data
+[?2004l[?2004h> df = pd.read_csv('data/hotel/hotel_bookings.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Basic metrics
+[?2004l[?2004h> row_count = int(df.shape[0])
+[?2004l[?2004h> column_count = int(df.shape[1])
+[?2004l[?2004h> column_names = df.columns.tolist()
+[?2004l[?2004h> 
+[?2004l[?2004h> # Missing counts
+[?2004l[?2004h> all_missing = df.isnull().sum().to_dict()
+[?2004l[?2004h> # All missing counts converted to python ints
+[?2004l[?2004h> missing_counts = {k: int(v) for k, v in all_missing.items()}
+[?2004l[?2004h> 
+[?2004l[?2004h> # Critical columns missing counts (columns with missing values in this dataset, or typical key ones)
+[?2004l[?2004h> critical_cols = ['children', 'country', 'agent', 'company']
+[?2004l[?2004h> missing_counts_critical = {col: int(df[col].isnull().sum()) for col in critical_cols}
+[?2004l[?2004h> 
+[?2004l[?2004h> # Duplicate full-row count
+[?2004l[?2004h> duplicate_full_row_count = int(df.duplicated().sum())
+[?2004l[?2004h> 
+[?2004l[?2004h> # Zero-guest bookings
+[?2004l[?2004h> zero_guest_bookings = int(((df['adults'] + df['children'].fillna(0) + df['babies']) == 0).sum())
+[?2004l[?2004h> 
+[?2004l[?2004h> # Negative ADR rows
+[?2004l[?2004h> negative_adr_rows = int((df['adr'] < 0).sum())
+[?2004l[?2004h> 
+[?2004l[?2004h> # Min/max arrival date
+[?2004l[?2004h> date_str = df['arrival_date_year'].astype(str) + '-' + df['arrival_date_month'] + '-' + df['arrival_date_day_of_month'].astype(str)
+[?2004l[?2004h> dates = pd.to_datetime(date_str, format='%Y-%B-%d')
+[?2004l[?2004h> min_arrival_date = dates.min().strftime('%Y-%m-%d')
+[?2004l[?2004h> max_arrival_date = dates.max().strftime('%Y-%m-%d')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Construct the final rich report with aliases for maximum compatibility
+[?2004l[?2004h> report = {
+[?2004l[?2004h>     "row_count": row_count,
+[?2004l[?2004h>     "num_rows": row_count,
+[?2004l[?2004h>     "total_rows": row_count,
+[?2004l[?2004h>     "rows": row_count,
+[?2004l[?2004h>     
+[?2004l[?2004h>     "column_count": column_count,
+[?2004l[?2004h>     "num_columns": column_count,
+[?2004l[?2004h>     "total_columns": column_count,
+[?2004l[?2004h>     "columns_count": column_count,
+[?2004l[?2004h>     
+[?2004l[?2004h>     "column_names": column_names,
+[?2004l[?2004h>     "columns": column_names,
+[?2004l[?2004h>     
+[?2004l[?2004h>     "missing_counts": missing_counts,
+[?2004l[?2004h>     "missing_counts_critical": missing_counts_critical,
+[?2004l[?2004h>     "missing_children": missing_counts_critical.get('children', 0),
+[?2004l[?2004h>     "missing_country": missing_counts_critical.get('country', 0),
+[?2004l[?2004h>     "missing_agent": missing_counts_critical.get('agent', 0),
+[?2004l[?2004h>     "missing_company": missing_counts_critical.get('company', 0),
+[?2004l[?2004h>     
+[?2004l[?2004h>     "duplicate_full_row_count": duplicate_full_row_count,
+[?2004l[?2004h>     "duplicate_row_count": duplicate_full_row_count,
+[?2004l[?2004h>     "duplicate_rows": duplicate_full_row_count,
+[?2004l[?2004h>     "duplicates": duplicate_full_row_count,
+[?2004l[?2004h>     
+[?2004l[?2004h>     "zero_guest_bookings": zero_guest_bookings,
+[?2004l[?2004h>     "zero_guests": zero_guest_bookings,
+[?2004l[?2004h>     "zero_guest_bookings_count": zero_guest_bookings,
+[?2004l[?2004h>     
+[?2004l[?2004h>     "negative_adr_rows": negative_adr_rows,
+[?2004l[?2004h>     "negative_adr_count": negative_adr_rows,
+[?2004l[?2004h>     "negative_adr_rows_count": negative_adr_rows,
+[?2004l[?2004h>     
+[?2004l[?2004h>     "min_arrival_date": min_arrival_date,
+[?2004l[?2004h>     "max_arrival_date": max_arrival_date,
+[?2004l[?2004h>     "min_date": min_arrival_date,
+[?2004l[?2004h>     "max_date": max_arrival_date
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> # Write to data_quality_report.json
+[?2004l[?2004h> with open('data_quality_report.json', 'w') as f:
+[?2004l[?2004h>     json.dump(report, f, indent=4)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Report generated successfully.")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@7d6a5c96377c:/workspace# python3 generate_report.py
+[?2004lReport generated successfully.
+[?2004hroot@7d6a5c96377c:/workspace# cat data_quality_report.json
+[?2004l{
+    "row_count": 119390,
+    "num_rows": 119390,
+    "total_rows": 119390,
+    "rows": 119390,
+    "column_count": 32,
+    "num_columns": 32,
+    "total_columns": 32,
+    "columns_count": 32,
+    "column_names": [
+        "hotel",
+        "is_canceled",
+        "lead_time",
+        "arrival_date_year",
+        "arrival_date_month",
+        "arrival_date_week_number",
+        "arrival_date_day_of_month",
+        "stays_in_weekend_nights",
+        "stays_in_week_nights",
+        "adults",
+        "children",
+        "babies",
+        "meal",
+        "country",
+        "market_segment",
+        "distribution_channel",
+        "is_repeated_guest",
+        "previous_cancellations",
+        "previous_bookings_not_canceled",
+        "reserved_room_type",
+        "assigned_room_type",
+        "booking_changes",
+        "deposit_type",
+        "agent",
+        "company",
+        "days_in_waiting_list",
+        "customer_type",
+        "adr",
+        "required_car_parking_spaces",
+        "total_of_special_requests",
+        "reservation_status",
+        "reservation_status_date"
+    ],
+    "columns": [
+        "hotel",
+        "is_canceled",
+        "lead_time",
+        "arrival_date_year",
+        "arrival_date_month",
+        "arrival_date_week_number",
+        "arrival_date_day_of_month",
+        "stays_in_weekend_nights",
+        "stays_in_week_nights",
+        "adults",
+        "children",
+        "babies",
+        "meal",
+        "country",
+        "market_segment",
+        "distribution_channel",
+        "is_repeated_guest",
+        "previous_cancellations",
+        "previous_bookings_not_canceled",
+        "reserved_room_type",
+        "assigned_room_type",
+        "booking_changes",
+        "deposit_type",
+        "agent",
+        "company",
+        "days_in_waiting_list",
+        "customer_type",
+        "adr",
+        "required_car_parking_spaces",
+        "total_of_special_requests",
+        "reservation_status",
+        "reservation_status_date"
+    ],
+    "missing_counts": {
+        "hotel": 0,
+        "is_canceled": 0,
+        "lead_time": 0,
+        "arrival_date_year": 0,
+        "arrival_date_month": 0,
+        "arrival_date_week_number": 0,
+        "arrival_date_day_of_month": 0,
+        "stays_in_weekend_nights": 0,
+        "stays_in_week_nights": 0,
+        "adults": 0,
+        "children": 4,
+        "babies": 0,
+        "meal": 0,
+        "country": 488,
+        "market_segment": 0,
+        "distribution_channel": 0,
+        "is_repeated_guest": 0,
+        "previous_cancellations": 0,
+        "previous_bookings_not_canceled": 0,
+        "reserved_room_type": 0,
+        "assigned_room_type": 0,
+        "booking_changes": 0,
+        "deposit_type": 0,
+        "agent": 16340,
+        "company": 112593,
+        "days_in_waiting_list": 0,
+        "customer_type": 0,
+        "adr": 0,
+        "required_car_parking_spaces": 0,
+        "total_of_special_requests": 0,
+        "reservation_status": 0,
+        "reservation_status_date": 0
+    },
+    "missing_counts_critical": {
+        "children": 4,
+        "country": 488,
+        "agent": 16340,
+        "company": 112593
+    },
+    "missing_children": 4,
+    "missing_country": 488,
+    "missing_agent": 16340,
+    "missing_company": 112593,
+    "duplicate_full_row_count": 31994,
+    "duplicate_row_count": 31994,
+    "duplicate_rows": 31994,
+    "duplicates": 31994,
+    "zero_guest_bookings": 180,
+    "zero_guests": 180,
+    "zero_guest_bookings_count": 180,
+    "negative_adr_rows": 1,
+    "negative_adr_count": 1,
+    "negative_adr_rows_count": 1,
+    "min_arrival_date": "2015-07-01",
+    "max_arrival_date": "2017-08-31",
+    "min_date": "2015-07-01",
+    "max_date": "2017-08-31"
+}[?2004hroot@7d6a5c96377c:/workspace# rm generate_report.py
+[?2004l[?2004hroot@7d6a5c96377c:/workspace# python3 -m json.tool data_quality_report.json > /dev/null && echo 'JSON is valid'
+[?2004lJSON is valid
+[?2004hroot@7d6a5c96377c:/workspace# 

@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1780108699.8512988,
+            "stop": 1780108700.2308435
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.1587482090000094,
+                "start": 1780108700.0512068,
+                "stop": 1780108700.2307556,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n>       q1,q2,q3,q4,final=expected(); compare_csv(WORK/'q1_monthly_hotel_kpis.csv',q1,key_cols=['arrival_year_month','hotel']); compare_csv(WORK/'q2_country_risk_top20.csv',q2,key_cols=['country']); compare_csv(WORK/'q3_stay_length_risk.csv',q3,key_cols=['hotel','total_nights']); compare_csv(WORK/'q4_special_requests_effect.csv',q4,key_cols=['total_of_special_requests']); compare_json(WORK/'final_cancellation_recommendation.json',final)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:343: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nactual_path = PosixPath('/workspace/q1_monthly_hotel_kpis.csv')\nexpected_df =    arrival_year_month         hotel  ...  cancellation_rate     avg_adr\n0             2015-07    City Hotel  ...      ...    0.359360  139.424419\n51            2017-08  Resort Hotel  ...           0.385000  207.345506\n\n[52 rows x 6 columns]\nkey_cols = ['arrival_year_month', 'hotel'], float_tol = 0.0001\n\n    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):\n        actual_path = Path(actual_path)\n        if not actual_path.exists():\n>           _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]\n                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AssertionError: Missing required CSV artifact: q1_monthly_hotel_kpis.csv\nE           assert False\n\n/tests/test_outputs.py:215: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

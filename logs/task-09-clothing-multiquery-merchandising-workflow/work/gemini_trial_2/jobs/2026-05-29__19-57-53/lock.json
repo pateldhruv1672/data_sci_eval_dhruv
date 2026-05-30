@@ -1,0 +1,66 @@
+{
+    "schema_version": 1,
+    "created_at": "2026-05-30T02:57:54.245373Z",
+    "harbor": {
+        "version": "0.9.0",
+        "is_editable": false
+    },
+    "invocation": [
+        "/Users/dhruv/.local/bin/harbor",
+        "run",
+        "-p",
+        "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/samples/task-09-clothing-multiquery-merchandising-workflow",
+        "-a",
+        "terminus-2",
+        "-m",
+        "gemini/gemini-3.5-flash"
+    ],
+    "n_concurrent_trials": 4,
+    "retry": {
+        "max_retries": 0,
+        "exclude_exceptions": [
+            "RewardFileEmptyError",
+            "VerifierTimeoutError",
+            "AgentTimeoutError",
+            "VerifierOutputParseError",
+            "RewardFileNotFoundError"
+        ],
+        "wait_multiplier": 1.0,
+        "min_wait_sec": 1.0,
+        "max_wait_sec": 60.0
+    },
+    "trials": [
+        {
+            "task": {
+                "name": "task-09-clothing-multiquery-merchandising-workflow",
+                "type": "local",
+                "digest": "sha256:edd3644225d93f43005e0ad1244171f528865b1190168fde76f9ef38daaea6b1",
+                "path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/samples/task-09-clothing-multiquery-merchandising-workflow"
+            },
+            "timeout_multiplier": 1.0,
+            "agent": {
+                "name": "terminus-2",
+                "model_name": "gemini/gemini-3.5-flash",
+                "skills": [],
+                "kwargs": {},
+                "env": {},
+                "mcp_servers": []
+            },
+            "skills": [],
+            "environment": {
+                "type": "docker",
+                "force_build": false,
+                "delete": true,
+                "cpu_enforcement_policy": "auto",
+                "memory_enforcement_policy": "auto",
+                "extra_docker_compose": [],
+                "env": {},
+                "kwargs": {}
+            },
+            "verifier": {
+                "env": {},
+                "disable": false
+            }
+        }
+    ]
+}

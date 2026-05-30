@@ -1,0 +1,72 @@
+[
+  {
+    "id": "task-01-hotel-cancellation-segment-audit",
+    "type": "tabular",
+    "dataset_key": "hotel",
+    "title": "Hotel cancellation segment audit",
+    "description": "Compute a strict segment-level cancellation audit from the Hotel Booking Demand dataset."
+  },
+  {
+    "id": "task-02-hotel-leadtime-revenue-risk",
+    "type": "tabular",
+    "dataset_key": "hotel",
+    "title": "Hotel lead-time revenue risk",
+    "description": "Analyze lead-time bands and hotel type interactions without training or creating splits."
+  },
+  {
+    "id": "task-03-hotel-data-quality-contract",
+    "type": "tabular",
+    "dataset_key": "hotel",
+    "title": "Hotel data quality contract audit",
+    "description": "Produce a reproducible schema/data-quality report from the raw hotel booking file."
+  },
+  {
+    "id": "task-04-pokemon-image-inventory-audit",
+    "type": "multimodal",
+    "dataset_key": "pokemon",
+    "title": "Pokemon image inventory audit",
+    "description": "Build an image manifest and dataset summary from the raw Pokemon image files."
+  },
+  {
+    "id": "task-05-pokemon-image-quality-outliers",
+    "type": "multimodal",
+    "dataset_key": "pokemon",
+    "title": "Pokemon image quality outlier audit",
+    "description": "Detect deterministic visual outliers from actual image pixels and file metadata."
+  },
+  {
+    "id": "task-06-clothing-review-contradiction-audit",
+    "type": "text+tabular",
+    "dataset_key": "clothing",
+    "title": "Clothing review contradiction audit",
+    "description": "Find structured/text mismatches in review ratings and recommendation labels."
+  },
+  {
+    "id": "task-07-clothing-keyword-rating-gap",
+    "type": "text+tabular",
+    "dataset_key": "clothing",
+    "title": "Clothing keyword/rating gap audit",
+    "description": "Measure complaint-keyword rates by product class and compare them to ratings."
+  },
+  {
+    "id": "task-08-hotel-multiquery-cancellation-workflow",
+    "type": "multi-query",
+    "dataset_key": "hotel",
+    "title": "Hotel multi-query cancellation workflow",
+    "description": "Answer a sequence of business-analysis questions from hotel bookings."
+  },
+  {
+    "id": "task-09-clothing-multiquery-merchandising-workflow",
+    "type": "multi-query",
+    "dataset_key": "clothing",
+    "title": "Clothing multi-query merchandising workflow",
+    "description": "Run a cumulative product-class investigation from review text and metadata."
+  },
+  {
+    "id": "task-10-crossdataset-readiness-workflow",
+    "type": "multi-query",
+    "dataset_key": "all",
+    "title": "Cross-dataset readiness workflow",
+    "description": "Audit the downloaded datasets, schemas, files, and image inventory across all three Kaggle sources."
+  }
+]

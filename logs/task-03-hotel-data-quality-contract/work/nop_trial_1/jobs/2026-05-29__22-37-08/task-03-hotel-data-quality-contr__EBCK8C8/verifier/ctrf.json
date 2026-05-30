@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1780119437.7654204,
+            "stop": 1780119438.285299
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.21117079199999722,
+                "start": 1780119438.0535042,
+                "stop": 1780119438.2851803,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": ">   def test_outputs(): compare_json(WORK/'data_quality_report.json', expected())\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:352: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nactual_path = PosixPath('/workspace/data_quality_report.json')\nexpected = {'arrival_date_max': '2017-08-31', 'arrival_date_min': '2015-07-01', 'column_count': 32, 'columns': ['hotel', 'is_canceled', 'lead_time', 'arrival_date_year', 'arrival_date_month', 'arrival_date_week_number', ...], ...}\ntol = 0.0001\n\n    def compare_json(actual_path, expected, tol=1e-4):\n        actual_path = Path(actual_path)\n        if not actual_path.exists():\n>           _score('artifacts_present', 0); _fail(f'Missing required JSON artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]\n                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AssertionError: Missing required JSON artifact: data_quality_report.json\nE           assert False\n\n/tests/test_outputs.py:270: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

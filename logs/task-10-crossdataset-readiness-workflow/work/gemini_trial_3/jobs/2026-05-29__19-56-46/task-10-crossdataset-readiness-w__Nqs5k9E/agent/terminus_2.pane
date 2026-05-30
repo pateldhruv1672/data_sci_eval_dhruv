@@ -1,0 +1,2037 @@
+[?2004hroot@dbba137ba63d:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@dbba137ba63d:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@dbba137ba63d:/workspace# ls -la /workspace/data
+[?2004ltotal 20
+drwxr-xr-x 5 root root 4096 May 30 02:38 .
+drwxr-xr-x 1 root root 4096 May 30 02:38 ..
+drwxr-xr-x 2 root root 4096 May 30 02:36 clothing
+drwxr-xr-x 2 root root 4096 May 30 02:38 hotel
+drwxr-xr-x 4 root root 4096 May 30 02:36 pokemon
+[?2004hroot@dbba137ba63d:/workspace# find /workspace/data -maxdepth 3
+[?2004l/workspace/data
+/workspace/data/hotel
+/workspace/data/hotel/hotel_bookings.csv
+/workspace/data/clothing
+/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv
+/workspace/data/pokemon
+/workspace/data/pokemon/pokemon
+/workspace/data/pokemon/pokemon/pokemon
+/workspace/data/pokemon/pokemon_jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg
+[?2004hroot@dbba137ba63d:/workspace# find /workspace/data/pokemon -maxdepth 4
+[?2004l/workspace/data/pokemon
+/workspace/data/pokemon/pokemon
+/workspace/data/pokemon/pokemon/pokemon
+/workspace/data/pokemon/pokemon/pokemon/283.png
+/workspace/data/pokemon/pokemon/pokemon/561.png
+/workspace/data/pokemon/pokemon/pokemon/294.png
+/workspace/data/pokemon/pokemon/pokemon/645-therian.png
+/workspace/data/pokemon/pokemon/pokemon/688.png
+/workspace/data/pokemon/pokemon/pokemon/347.png
+/workspace/data/pokemon/pokemon/pokemon/477.png
+/workspace/data/pokemon/pokemon/pokemon/612.png
+/workspace/data/pokemon/pokemon/pokemon/76.png
+/workspace/data/pokemon/pokemon/pokemon/335.png
+/workspace/data/pokemon/pokemon/pokemon/42.png
+/workspace/data/pokemon/pokemon/pokemon/172.png
+/workspace/data/pokemon/pokemon/pokemon/400.png
+/workspace/data/pokemon/pokemon/pokemon/509.png
+/workspace/data/pokemon/pokemon/pokemon/701.png
+/workspace/data/pokemon/pokemon/pokemon/502.png
+/workspace/data/pokemon/pokemon/pokemon/275.png
+/workspace/data/pokemon/pokemon/pokemon/606.png
+/workspace/data/pokemon/pokemon/pokemon/443.png
+/workspace/data/pokemon/pokemon/pokemon/80-mega.png
+/workspace/data/pokemon/pokemon/pokemon/452.png
+/workspace/data/pokemon/pokemon/pokemon/194.png
+/workspace/data/pokemon/pokemon/pokemon/233.png
+/workspace/data/pokemon/pokemon/pokemon/545.png
+/workspace/data/pokemon/pokemon/pokemon/120.png
+/workspace/data/pokemon/pokemon/pokemon/32.png
+/workspace/data/pokemon/pokemon/pokemon/602.png
+/workspace/data/pokemon/pokemon/pokemon/89.png
+/workspace/data/pokemon/pokemon/pokemon/383.png
+/workspace/data/pokemon/pokemon/pokemon/668.png
+/workspace/data/pokemon/pokemon/pokemon/276.png
+/workspace/data/pokemon/pokemon/pokemon/664.png
+/workspace/data/pokemon/pokemon/pokemon/319-mega.png
+/workspace/data/pokemon/pokemon/pokemon/125.png
+/workspace/data/pokemon/pokemon/pokemon/386-defense.png
+/workspace/data/pokemon/pokemon/pokemon/282-mega.png
+/workspace/data/pokemon/pokemon/pokemon/474.png
+/workspace/data/pokemon/pokemon/pokemon/159.png
+/workspace/data/pokemon/pokemon/pokemon/25-libre.png
+/workspace/data/pokemon/pokemon/pokemon/617.png
+/workspace/data/pokemon/pokemon/pokemon/143.png
+/workspace/data/pokemon/pokemon/pokemon/328.png
+/workspace/data/pokemon/pokemon/pokemon/22.png
+/workspace/data/pokemon/pokemon/pokemon/164.png
+/workspace/data/pokemon/pokemon/pokemon/555-standard.png
+/workspace/data/pokemon/pokemon/pokemon/375.png
+/workspace/data/pokemon/pokemon/pokemon/529.png
+/workspace/data/pokemon/pokemon/pokemon/291.png
+/workspace/data/pokemon/pokemon/pokemon/421-sunshine.png
+/workspace/data/pokemon/pokemon/pokemon/403.png
+/workspace/data/pokemon/pokemon/pokemon/599.png
+/workspace/data/pokemon/pokemon/pokemon/386-attack.png
+/workspace/data/pokemon/pokemon/pokemon/38.png
+/workspace/data/pokemon/pokemon/pokemon/149.png
+/workspace/data/pokemon/pokemon/pokemon/303.png
+/workspace/data/pokemon/pokemon/pokemon/394.png
+/workspace/data/pokemon/pokemon/pokemon/288.png
+/workspace/data/pokemon/pokemon/pokemon/603.png
+/workspace/data/pokemon/pokemon/pokemon/43.png
+/workspace/data/pokemon/pokemon/pokemon/475-mega.png
+/workspace/data/pokemon/pokemon/pokemon/518.png
+/workspace/data/pokemon/pokemon/pokemon/678.png
+/workspace/data/pokemon/pokemon/pokemon/646-white.png
+/workspace/data/pokemon/pokemon/pokemon/175.png
+/workspace/data/pokemon/pokemon/pokemon/269.png
+/workspace/data/pokemon/pokemon/pokemon/260-mega.png
+/workspace/data/pokemon/pokemon/pokemon/401.png
+/workspace/data/pokemon/pokemon/pokemon/492-sky.png
+/workspace/data/pokemon/pokemon/pokemon/199.png
+/workspace/data/pokemon/pokemon/pokemon/287.png
+/workspace/data/pokemon/pokemon/pokemon/116.png
+/workspace/data/pokemon/pokemon/pokemon/327.png
+/workspace/data/pokemon/pokemon/pokemon/103.png
+/workspace/data/pokemon/pokemon/pokemon/459.png
+/workspace/data/pokemon/pokemon/pokemon/208-mega.png
+/workspace/data/pokemon/pokemon/pokemon/658.png
+/workspace/data/pokemon/pokemon/pokemon/247.png
+/workspace/data/pokemon/pokemon/pokemon/272.png
+/workspace/data/pokemon/pokemon/pokemon/314.png
+/workspace/data/pokemon/pokemon/pokemon/209.png
+/workspace/data/pokemon/pokemon/pokemon/642-therian.png
+/workspace/data/pokemon/pokemon/pokemon/426.png
+/workspace/data/pokemon/pokemon/pokemon/11.png
+/workspace/data/pokemon/pokemon/pokemon/432.png
+/workspace/data/pokemon/pokemon/pokemon/586-autumn.png
+/workspace/data/pokemon/pokemon/pokemon/447.png
+/workspace/data/pokemon/pokemon/pokemon/559.png
+/workspace/data/pokemon/pokemon/pokemon/551.png
+/workspace/data/pokemon/pokemon/pokemon/465.png
+/workspace/data/pokemon/pokemon/pokemon/615.png
+/workspace/data/pokemon/pokemon/pokemon/544.png
+/workspace/data/pokemon/pokemon/pokemon/479-mow.png
+/workspace/data/pokemon/pokemon/pokemon/178.png
+/workspace/data/pokemon/pokemon/pokemon/571.png
+/workspace/data/pokemon/pokemon/pokemon/383-primal.png
+/workspace/data/pokemon/pokemon/pokemon/642-incarnate.png
+/workspace/data/pokemon/pokemon/pokemon/308-mega.png
+/workspace/data/pokemon/pokemon/pokemon/415.png
+/workspace/data/pokemon/pokemon/pokemon/412-trash.png
+/workspace/data/pokemon/pokemon/pokemon/678f.png
+/workspace/data/pokemon/pokemon/pokemon/622.png
+/workspace/data/pokemon/pokemon/pokemon/362-mega.png
+/workspace/data/pokemon/pokemon/pokemon/473.png
+/workspace/data/pokemon/pokemon/pokemon/579.png
+/workspace/data/pokemon/pokemon/pokemon/402.png
+/workspace/data/pokemon/pokemon/pokemon/586-summer.png
+/workspace/data/pokemon/pokemon/pokemon/165.png
+/workspace/data/pokemon/pokemon/pokemon/181-mega.png
+/workspace/data/pokemon/pokemon/pokemon/411.png
+/workspace/data/pokemon/pokemon/pokemon/86.png
+/workspace/data/pokemon/pokemon/pokemon/550-blue-striped.png
+/workspace/data/pokemon/pokemon/pokemon/322.png
+/workspace/data/pokemon/pokemon/pokemon/449.png
+/workspace/data/pokemon/pokemon/pokemon/524.png
+/workspace/data/pokemon/pokemon/pokemon/450.png
+/workspace/data/pokemon/pokemon/pokemon/675.png
+/workspace/data/pokemon/pokemon/pokemon/424.png
+/workspace/data/pokemon/pokemon/pokemon/384-mega.png
+/workspace/data/pokemon/pokemon/pokemon/24.png
+/workspace/data/pokemon/pokemon/pokemon/657.png
+/workspace/data/pokemon/pokemon/pokemon/221.png
+/workspace/data/pokemon/pokemon/pokemon/124.png
+/workspace/data/pokemon/pokemon/pokemon/306.png
+/workspace/data/pokemon/pokemon/pokemon/584.png
+/workspace/data/pokemon/pokemon/pokemon/267.png
+/workspace/data/pokemon/pokemon/pokemon/9.png
+/workspace/data/pokemon/pokemon/pokemon/563.png
+/workspace/data/pokemon/pokemon/pokemon/231.png
+/workspace/data/pokemon/pokemon/pokemon/585-spring.png
+/workspace/data/pokemon/pokemon/pokemon/204.png
+/workspace/data/pokemon/pokemon/pokemon/683.png
+/workspace/data/pokemon/pokemon/pokemon/384.png
+/workspace/data/pokemon/pokemon/pokemon/156.png
+/workspace/data/pokemon/pokemon/pokemon/65-mega.png
+/workspace/data/pokemon/pokemon/pokemon/256.png
+/workspace/data/pokemon/pokemon/pokemon/293.png
+/workspace/data/pokemon/pokemon/pokemon/198.png
+/workspace/data/pokemon/pokemon/pokemon/614.png
+/workspace/data/pokemon/pokemon/pokemon/53.png
+/workspace/data/pokemon/pokemon/pokemon/680.png
+/workspace/data/pokemon/pokemon/pokemon/659.png
+/workspace/data/pokemon/pokemon/pokemon/376.png
+/workspace/data/pokemon/pokemon/pokemon/483.png
+/workspace/data/pokemon/pokemon/pokemon/139.png
+/workspace/data/pokemon/pokemon/pokemon/504.png
+/workspace/data/pokemon/pokemon/pokemon/206.png
+/workspace/data/pokemon/pokemon/pokemon/254.png
+/workspace/data/pokemon/pokemon/pokemon/479-wash.png
+/workspace/data/pokemon/pokemon/pokemon/684.png
+/workspace/data/pokemon/pokemon/pokemon/281.png
+/workspace/data/pokemon/pokemon/pokemon/59.png
+/workspace/data/pokemon/pokemon/pokemon/270.png
+/workspace/data/pokemon/pokemon/pokemon/174.png
+/workspace/data/pokemon/pokemon/pokemon/97.png
+/workspace/data/pokemon/pokemon/pokemon/351.png
+/workspace/data/pokemon/pokemon/pokemon/72.png
+/workspace/data/pokemon/pokemon/pokemon/94.png
+/workspace/data/pokemon/pokemon/pokemon/709.png
+/workspace/data/pokemon/pokemon/pokemon/453.png
+/workspace/data/pokemon/pokemon/pokemon/279.png
+/workspace/data/pokemon/pokemon/pokemon/195.png
+/workspace/data/pokemon/pokemon/pokemon/423-east.png
+/workspace/data/pokemon/pokemon/pokemon/208.png
+/workspace/data/pokemon/pokemon/pokemon/398.png
+/workspace/data/pokemon/pokemon/pokemon/87.png
+/workspace/data/pokemon/pokemon/pokemon/475.png
+/workspace/data/pokemon/pokemon/pokemon/340.png
+/workspace/data/pokemon/pokemon/pokemon/531.png
+/workspace/data/pokemon/pokemon/pokemon/456.png
+/workspace/data/pokemon/pokemon/pokemon/60.png
+/workspace/data/pokemon/pokemon/pokemon/18-mega.png
+/workspace/data/pokemon/pokemon/pokemon/377.png
+/workspace/data/pokemon/pokemon/pokemon/676-diamond.png
+/workspace/data/pokemon/pokemon/pokemon/25-pop-star.png
+/workspace/data/pokemon/pokemon/pokemon/193.png
+/workspace/data/pokemon/pokemon/pokemon/700.png
+/workspace/data/pokemon/pokemon/pokemon/644.png
+/workspace/data/pokemon/pokemon/pokemon/306-mega.png
+/workspace/data/pokemon/pokemon/pokemon/547.png
+/workspace/data/pokemon/pokemon/pokemon/596.png
+/workspace/data/pokemon/pokemon/pokemon/117.png
+/workspace/data/pokemon/pokemon/pokemon/245.png
+/workspace/data/pokemon/pokemon/pokemon/430.png
+/workspace/data/pokemon/pokemon/pokemon/591.png
+/workspace/data/pokemon/pokemon/pokemon/714.png
+/workspace/data/pokemon/pokemon/pokemon/207.png
+/workspace/data/pokemon/pokemon/pokemon/325.png
+/workspace/data/pokemon/pokemon/pokemon/278.png
+/workspace/data/pokemon/pokemon/pokemon/39.png
+/workspace/data/pokemon/pokemon/pokemon/151.png
+/workspace/data/pokemon/pokemon/pokemon/77.png
+/workspace/data/pokemon/pokemon/pokemon/241.png
+/workspace/data/pokemon/pokemon/pokemon/715.png
+/workspace/data/pokemon/pokemon/pokemon/261.png
+/workspace/data/pokemon/pokemon/pokemon/257-mega.png
+/workspace/data/pokemon/pokemon/pokemon/98.png
+/workspace/data/pokemon/pokemon/pokemon/374.png
+/workspace/data/pokemon/pokemon/pokemon/651.png
+/workspace/data/pokemon/pokemon/pokemon/259.png
+/workspace/data/pokemon/pokemon/pokemon/33.png
+/workspace/data/pokemon/pokemon/pokemon/29.png
+/workspace/data/pokemon/pokemon/pokemon/548.png
+/workspace/data/pokemon/pokemon/pokemon/691.png
+/workspace/data/pokemon/pokemon/pokemon/699.png
+/workspace/data/pokemon/pokemon/pokemon/583.png
+/workspace/data/pokemon/pokemon/pokemon/41.png
+/workspace/data/pokemon/pokemon/pokemon/604.png
+/workspace/data/pokemon/pokemon/pokemon/248-mega.png
+/workspace/data/pokemon/pokemon/pokemon/350.png
+/workspace/data/pokemon/pokemon/pokemon/333.png
+/workspace/data/pokemon/pokemon/pokemon/567.png
+/workspace/data/pokemon/pokemon/pokemon/145.png
+/workspace/data/pokemon/pokemon/pokemon/52.png
+/workspace/data/pokemon/pokemon/pokemon/463.png
+/workspace/data/pokemon/pokemon/pokemon/667.png
+/workspace/data/pokemon/pokemon/pokemon/413-sandy.png
+/workspace/data/pokemon/pokemon/pokemon/61.png
+/workspace/data/pokemon/pokemon/pokemon/373-mega.png
+/workspace/data/pokemon/pokemon/pokemon/355.png
+/workspace/data/pokemon/pokemon/pokemon/569.png
+/workspace/data/pokemon/pokemon/pokemon/634.png
+/workspace/data/pokemon/pokemon/pokemon/234.png
+/workspace/data/pokemon/pokemon/pokemon/488.png
+/workspace/data/pokemon/pokemon/pokemon/713.png
+/workspace/data/pokemon/pokemon/pokemon/597.png
+/workspace/data/pokemon/pokemon/pokemon/353.png
+/workspace/data/pokemon/pokemon/pokemon/712.png
+/workspace/data/pokemon/pokemon/pokemon/222.png
+/workspace/data/pokemon/pokemon/pokemon/200.png
+/workspace/data/pokemon/pokemon/pokemon/310.png
+/workspace/data/pokemon/pokemon/pokemon/674.png
+/workspace/data/pokemon/pokemon/pokemon/576.png
+/workspace/data/pokemon/pokemon/pokemon/468.png
+/workspace/data/pokemon/pokemon/pokemon/180.png
+/workspace/data/pokemon/pokemon/pokemon/142.png
+/workspace/data/pokemon/pokemon/pokemon/271.png
+/workspace/data/pokemon/pokemon/pokemon/717.png
+/workspace/data/pokemon/pokemon/pokemon/34.png
+/workspace/data/pokemon/pokemon/pokemon/666.png
+/workspace/data/pokemon/pokemon/pokemon/223.png
+/workspace/data/pokemon/pokemon/pokemon/105.png
+/workspace/data/pokemon/pokemon/pokemon/228.png
+/workspace/data/pokemon/pokemon/pokemon/496.png
+/workspace/data/pokemon/pokemon/pokemon/495.png
+/workspace/data/pokemon/pokemon/pokemon/1.png
+/workspace/data/pokemon/pokemon/pokemon/673.png
+/workspace/data/pokemon/pokemon/pokemon/27.png
+/workspace/data/pokemon/pokemon/pokemon/585-summer.png
+/workspace/data/pokemon/pokemon/pokemon/252.png
+/workspace/data/pokemon/pokemon/pokemon/589.png
+/workspace/data/pokemon/pokemon/pokemon/315.png
+/workspace/data/pokemon/pokemon/pokemon/13.png
+/workspace/data/pokemon/pokemon/pokemon/127-mega.png
+/workspace/data/pokemon/pokemon/pokemon/262.png
+/workspace/data/pokemon/pokemon/pokemon/533.png
+/workspace/data/pokemon/pokemon/pokemon/232.png
+/workspace/data/pokemon/pokemon/pokemon/470.png
+/workspace/data/pokemon/pokemon/pokemon/536.png
+/workspace/data/pokemon/pokemon/pokemon/343.png
+/workspace/data/pokemon/pokemon/pokemon/102.png
+/workspace/data/pokemon/pokemon/pokemon/505.png
+/workspace/data/pokemon/pokemon/pokemon/624.png
+/workspace/data/pokemon/pokemon/pokemon/514.png
+/workspace/data/pokemon/pokemon/pokemon/133.png
+/workspace/data/pokemon/pokemon/pokemon/550-red-striped.png
+/workspace/data/pokemon/pokemon/pokemon/653.png
+/workspace/data/pokemon/pokemon/pokemon/520.png
+/workspace/data/pokemon/pokemon/pokemon/534.png
+/workspace/data/pokemon/pokemon/pokemon/115-mega.png
+/workspace/data/pokemon/pokemon/pokemon/378.png
+/workspace/data/pokemon/pokemon/pokemon/25-belle.png
+/workspace/data/pokemon/pokemon/pokemon/460-mega.png
+/workspace/data/pokemon/pokemon/pokemon/608.png
+/workspace/data/pokemon/pokemon/pokemon/535.png
+/workspace/data/pokemon/pokemon/pokemon/93.png
+/workspace/data/pokemon/pokemon/pokemon/539.png
+/workspace/data/pokemon/pokemon/pokemon/80.png
+/workspace/data/pokemon/pokemon/pokemon/479-heat.png
+/workspace/data/pokemon/pokemon/pokemon/720.png
+/workspace/data/pokemon/pokemon/pokemon/138.png
+/workspace/data/pokemon/pokemon/pokemon/397.png
+/workspace/data/pokemon/pokemon/pokemon/266.png
+/workspace/data/pokemon/pokemon/pokemon/513.png
+/workspace/data/pokemon/pokemon/pokemon/14.png
+/workspace/data/pokemon/pokemon/pokemon/707.png
+/workspace/data/pokemon/pokemon/pokemon/646-black.png
+/workspace/data/pokemon/pokemon/pokemon/359.png
+/workspace/data/pokemon/pokemon/pokemon/4.png
+/workspace/data/pokemon/pokemon/pokemon/645-incarnate.png
+/workspace/data/pokemon/pokemon/pokemon/650.png
+/workspace/data/pokemon/pokemon/pokemon/330.png
+/workspace/data/pokemon/pokemon/pokemon/385.png
+/workspace/data/pokemon/pokemon/pokemon/240.png
+/workspace/data/pokemon/pokemon/pokemon/18.png
+/workspace/data/pokemon/pokemon/pokemon/523.png
+/workspace/data/pokemon/pokemon/pokemon/506.png
+/workspace/data/pokemon/pokemon/pokemon/25-phd.png
+/workspace/data/pokemon/pokemon/pokemon/158.png
+/workspace/data/pokemon/pokemon/pokemon/28.png
+/workspace/data/pokemon/pokemon/pokemon/482.png
+/workspace/data/pokemon/pokemon/pokemon/8.png
+/workspace/data/pokemon/pokemon/pokemon/562.png
+/workspace/data/pokemon/pokemon/pokemon/526.png
+/workspace/data/pokemon/pokemon/pokemon/179.png
+/workspace/data/pokemon/pokemon/pokemon/568.png
+/workspace/data/pokemon/pokemon/pokemon/238.png
+/workspace/data/pokemon/pokemon/pokemon/246.png
+/workspace/data/pokemon/pokemon/pokemon/292.png
+/workspace/data/pokemon/pokemon/pokemon/508.png
+/workspace/data/pokemon/pokemon/pokemon/396.png
+/workspace/data/pokemon/pokemon/pokemon/479-frost.png
+/workspace/data/pokemon/pokemon/pokemon/580.png
+/workspace/data/pokemon/pokemon/pokemon/36.png
+/workspace/data/pokemon/pokemon/pokemon/661.png
+/workspace/data/pokemon/pokemon/pokemon/386-normal.png
+/workspace/data/pokemon/pokemon/pokemon/64.png
+/workspace/data/pokemon/pokemon/pokemon/490.png
+/workspace/data/pokemon/pokemon/pokemon/326.png
+/workspace/data/pokemon/pokemon/pokemon/366.png
+/workspace/data/pokemon/pokemon/pokemon/23.png
+/workspace/data/pokemon/pokemon/pokemon/422-west.png
+/workspace/data/pokemon/pokemon/pokemon/676-heart.png
+/workspace/data/pokemon/pokemon/pokemon/521.png
+/workspace/data/pokemon/pokemon/pokemon/249.png
+/workspace/data/pokemon/pokemon/pokemon/454.png
+/workspace/data/pokemon/pokemon/pokemon/216.png
+/workspace/data/pokemon/pokemon/pokemon/203.png
+/workspace/data/pokemon/pokemon/pokemon/694.png
+/workspace/data/pokemon/pokemon/pokemon/436.png
+/workspace/data/pokemon/pokemon/pokemon/494.png
+/workspace/data/pokemon/pokemon/pokemon/376-mega.png
+/workspace/data/pokemon/pokemon/pokemon/695.png
+/workspace/data/pokemon/pokemon/pokemon/186.png
+/workspace/data/pokemon/pokemon/pokemon/676.png
+/workspace/data/pokemon/pokemon/pokemon/243.png
+/workspace/data/pokemon/pokemon/pokemon/35.png
+/workspace/data/pokemon/pokemon/pokemon/101.png
+/workspace/data/pokemon/pokemon/pokemon/552.png
+/workspace/data/pokemon/pokemon/pokemon/161.png
+/workspace/data/pokemon/pokemon/pokemon/339.png
+/workspace/data/pokemon/pokemon/pokemon/94-mega.png
+/workspace/data/pokemon/pokemon/pokemon/56.png
+/workspace/data/pokemon/pokemon/pokemon/187.png
+/workspace/data/pokemon/pokemon/pokemon/31.png
+/workspace/data/pokemon/pokemon/pokemon/601.png
+/workspace/data/pokemon/pokemon/pokemon/371.png
+/workspace/data/pokemon/pokemon/pokemon/301.png
+/workspace/data/pokemon/pokemon/pokemon/543.png
+/workspace/data/pokemon/pokemon/pokemon/132.png
+/workspace/data/pokemon/pokemon/pokemon/148.png
+/workspace/data/pokemon/pokemon/pokemon/636.png
+/workspace/data/pokemon/pokemon/pokemon/600.png
+/workspace/data/pokemon/pokemon/pokemon/121.png
+/workspace/data/pokemon/pokemon/pokemon/406.png
+/workspace/data/pokemon/pokemon/pokemon/251.png
+/workspace/data/pokemon/pokemon/pokemon/136.png
+/workspace/data/pokemon/pokemon/pokemon/702.png
+/workspace/data/pokemon/pokemon/pokemon/286.png
+/workspace/data/pokemon/pokemon/pokemon/511.png
+/workspace/data/pokemon/pokemon/pokemon/510.png
+/workspace/data/pokemon/pokemon/pokemon/290.png
+/workspace/data/pokemon/pokemon/pokemon/3-mega.png
+/workspace/data/pokemon/pokemon/pokemon/189.png
+/workspace/data/pokemon/pokemon/pokemon/346.png
+/workspace/data/pokemon/pokemon/pokemon/176.png
+/workspace/data/pokemon/pokemon/pokemon/718.png
+/workspace/data/pokemon/pokemon/pokemon/592f.png
+/workspace/data/pokemon/pokemon/pokemon/211.png
+/workspace/data/pokemon/pokemon/pokemon/229-mega.png
+/workspace/data/pokemon/pokemon/pokemon/467.png
+/workspace/data/pokemon/pokemon/pokemon/113.png
+/workspace/data/pokemon/pokemon/pokemon/586-spring.png
+/workspace/data/pokemon/pokemon/pokemon/655.png
+/workspace/data/pokemon/pokemon/pokemon/646.png
+/workspace/data/pokemon/pokemon/pokemon/441.png
+/workspace/data/pokemon/pokemon/pokemon/230.png
+/workspace/data/pokemon/pokemon/pokemon/721.png
+/workspace/data/pokemon/pokemon/pokemon/181.png
+/workspace/data/pokemon/pokemon/pokemon/16.png
+/workspace/data/pokemon/pokemon/pokemon/609.png
+/workspace/data/pokemon/pokemon/pokemon/500.png
+/workspace/data/pokemon/pokemon/pokemon/348.png
+/workspace/data/pokemon/pokemon/pokemon/108.png
+/workspace/data/pokemon/pokemon/pokemon/698.png
+/workspace/data/pokemon/pokemon/pokemon/391.png
+/workspace/data/pokemon/pokemon/pokemon/372.png
+/workspace/data/pokemon/pokemon/pokemon/486.png
+/workspace/data/pokemon/pokemon/pokemon/318.png
+/workspace/data/pokemon/pokemon/pokemon/25.png
+/workspace/data/pokemon/pokemon/pokemon/480.png
+/workspace/data/pokemon/pokemon/pokemon/370.png
+/workspace/data/pokemon/pokemon/pokemon/388.png
+/workspace/data/pokemon/pokemon/pokemon/414.png
+/workspace/data/pokemon/pokemon/pokemon/146.png
+/workspace/data/pokemon/pokemon/pokemon/668f.png
+/workspace/data/pokemon/pokemon/pokemon/542.png
+/workspace/data/pokemon/pokemon/pokemon/638.png
+/workspace/data/pokemon/pokemon/pokemon/492-land.png
+/workspace/data/pokemon/pokemon/pokemon/319.png
+/workspace/data/pokemon/pokemon/pokemon/112.png
+/workspace/data/pokemon/pokemon/pokemon/681-shield.png
+/workspace/data/pokemon/pokemon/pokemon/575.png
+/workspace/data/pokemon/pokemon/pokemon/152.png
+/workspace/data/pokemon/pokemon/pokemon/20.png
+/workspace/data/pokemon/pokemon/pokemon/487-altered.png
+/workspace/data/pokemon/pokemon/pokemon/25-rock-star.png
+/workspace/data/pokemon/pokemon/pokemon/613.png
+/workspace/data/pokemon/pokemon/pokemon/399.png
+/workspace/data/pokemon/pokemon/pokemon/300.png
+/workspace/data/pokemon/pokemon/pokemon/405.png
+/workspace/data/pokemon/pokemon/pokemon/360.png
+/workspace/data/pokemon/pokemon/pokemon/439.png
+/workspace/data/pokemon/pokemon/pokemon/387.png
+/workspace/data/pokemon/pokemon/pokemon/123.png
+/workspace/data/pokemon/pokemon/pokemon/122.png
+/workspace/data/pokemon/pokemon/pokemon/155.png
+/workspace/data/pokemon/pokemon/pokemon/416.png
+/workspace/data/pokemon/pokemon/pokemon/30.png
+/workspace/data/pokemon/pokemon/pokemon/368.png
+/workspace/data/pokemon/pokemon/pokemon/687.png
+/workspace/data/pokemon/pokemon/pokemon/540.png
+/workspace/data/pokemon/pokemon/pokemon/236.png
+/workspace/data/pokemon/pokemon/pokemon/47.png
+/workspace/data/pokemon/pokemon/pokemon/525.png
+/workspace/data/pokemon/pokemon/pokemon/635.png
+/workspace/data/pokemon/pokemon/pokemon/412-plant.png
+/workspace/data/pokemon/pokemon/pokemon/263.png
+/workspace/data/pokemon/pokemon/pokemon/469.png
+/workspace/data/pokemon/pokemon/pokemon/100.png
+/workspace/data/pokemon/pokemon/pokemon/708.png
+/workspace/data/pokemon/pokemon/pokemon/130-mega.png
+/workspace/data/pokemon/pokemon/pokemon/419.png
+/workspace/data/pokemon/pokemon/pokemon/118.png
+/workspace/data/pokemon/pokemon/pokemon/70.png
+/workspace/data/pokemon/pokemon/pokemon/311.png
+/workspace/data/pokemon/pokemon/pokemon/472.png
+/workspace/data/pokemon/pokemon/pokemon/324.png
+/workspace/data/pokemon/pokemon/pokemon/341.png
+/workspace/data/pokemon/pokemon/pokemon/202.png
+/workspace/data/pokemon/pokemon/pokemon/626.png
+/workspace/data/pokemon/pokemon/pokemon/6-mega-x.png
+/workspace/data/pokemon/pokemon/pokemon/592.png
+/workspace/data/pokemon/pokemon/pokemon/157.png
+/workspace/data/pokemon/pokemon/pokemon/413-trash.png
+/workspace/data/pokemon/pokemon/pokemon/390.png
+/workspace/data/pokemon/pokemon/pokemon/96.png
+/workspace/data/pokemon/pokemon/pokemon/629.png
+/workspace/data/pokemon/pokemon/pokemon/507.png
+/workspace/data/pokemon/pokemon/pokemon/83.png
+/workspace/data/pokemon/pokemon/pokemon/595.png
+/workspace/data/pokemon/pokemon/pokemon/67.png
+/workspace/data/pokemon/pokemon/pokemon/565.png
+/workspace/data/pokemon/pokemon/pokemon/428-mega.png
+/workspace/data/pokemon/pokemon/pokemon/719.png
+/workspace/data/pokemon/pokemon/pokemon/585-winter.png
+/workspace/data/pokemon/pokemon/pokemon/119.png
+/workspace/data/pokemon/pokemon/pokemon/491.png
+/workspace/data/pokemon/pokemon/pokemon/367.png
+/workspace/data/pokemon/pokemon/pokemon/44.png
+/workspace/data/pokemon/pokemon/pokemon/349.png
+/workspace/data/pokemon/pokemon/pokemon/170.png
+/workspace/data/pokemon/pokemon/pokemon/435.png
+/workspace/data/pokemon/pokemon/pokemon/420.png
+/workspace/data/pokemon/pokemon/pokemon/515.png
+/workspace/data/pokemon/pokemon/pokemon/297.png
+/workspace/data/pokemon/pokemon/pokemon/485.png
+/workspace/data/pokemon/pokemon/pokemon/516.png
+/workspace/data/pokemon/pokemon/pokemon/471.png
+/workspace/data/pokemon/pokemon/pokemon/68.png
+/workspace/data/pokemon/pokemon/pokemon/284.png
+/workspace/data/pokemon/pokemon/pokemon/605.png
+/workspace/data/pokemon/pokemon/pokemon/58.png
+/workspace/data/pokemon/pokemon/pokemon/379.png
+/workspace/data/pokemon/pokemon/pokemon/334.png
+/workspace/data/pokemon/pokemon/pokemon/682.png
+/workspace/data/pokemon/pokemon/pokemon/177.png
+/workspace/data/pokemon/pokemon/pokemon/212-mega.png
+/workspace/data/pokemon/pokemon/pokemon/532.png
+/workspace/data/pokemon/pokemon/pokemon/578.png
+/workspace/data/pokemon/pokemon/pokemon/373.png
+/workspace/data/pokemon/pokemon/pokemon/10.png
+/workspace/data/pokemon/pokemon/pokemon/92.png
+/workspace/data/pokemon/pokemon/pokemon/212.png
+/workspace/data/pokemon/pokemon/pokemon/188.png
+/workspace/data/pokemon/pokemon/pokemon/582.png
+/workspace/data/pokemon/pokemon/pokemon/5.png
+/workspace/data/pokemon/pokemon/pokemon/55.png
+/workspace/data/pokemon/pokemon/pokemon/446.png
+/workspace/data/pokemon/pokemon/pokemon/304.png
+/workspace/data/pokemon/pokemon/pokemon/720-unbound.png
+/workspace/data/pokemon/pokemon/pokemon/316.png
+/workspace/data/pokemon/pokemon/pokemon/572.png
+/workspace/data/pokemon/pokemon/pokemon/610.png
+/workspace/data/pokemon/pokemon/pokemon/104.png
+/workspace/data/pokemon/pokemon/pokemon/528.png
+/workspace/data/pokemon/pokemon/pokemon/556.png
+/workspace/data/pokemon/pokemon/pokemon/672.png
+/workspace/data/pokemon/pokemon/pokemon/37.png
+/workspace/data/pokemon/pokemon/pokemon/671.png
+/workspace/data/pokemon/pokemon/pokemon/363.png
+/workspace/data/pokemon/pokemon/pokemon/531-mega.png
+/workspace/data/pokemon/pokemon/pokemon/618.png
+/workspace/data/pokemon/pokemon/pokemon/313.png
+/workspace/data/pokemon/pokemon/pokemon/45.png
+/workspace/data/pokemon/pokemon/pokemon/84.png
+/workspace/data/pokemon/pokemon/pokemon/577.png
+/workspace/data/pokemon/pokemon/pokemon/173.png
+/workspace/data/pokemon/pokemon/pokemon/205.png
+/workspace/data/pokemon/pokemon/pokemon/685.png
+/workspace/data/pokemon/pokemon/pokemon/692.png
+/workspace/data/pokemon/pokemon/pokemon/114.png
+/workspace/data/pokemon/pokemon/pokemon/302.png
+/workspace/data/pokemon/pokemon/pokemon/704.png
+/workspace/data/pokemon/pokemon/pokemon/280.png
+/workspace/data/pokemon/pokemon/pokemon/434.png
+/workspace/data/pokemon/pokemon/pokemon/17.png
+/workspace/data/pokemon/pokemon/pokemon/493-normal.png
+/workspace/data/pokemon/pokemon/pokemon/711.png
+/workspace/data/pokemon/pokemon/pokemon/227.png
+/workspace/data/pokemon/pokemon/pokemon/73.png
+/workspace/data/pokemon/pokemon/pokemon/558.png
+/workspace/data/pokemon/pokemon/pokemon/581.png
+/workspace/data/pokemon/pokemon/pokemon/498.png
+/workspace/data/pokemon/pokemon/pokemon/395.png
+/workspace/data/pokemon/pokemon/pokemon/573.png
+/workspace/data/pokemon/pokemon/pokemon/665.png
+/workspace/data/pokemon/pokemon/pokemon/239.png
+/workspace/data/pokemon/pokemon/pokemon/381.png
+/workspace/data/pokemon/pokemon/pokemon/183.png
+/workspace/data/pokemon/pokemon/pokemon/619.png
+/workspace/data/pokemon/pokemon/pokemon/12.png
+/workspace/data/pokemon/pokemon/pokemon/621.png
+/workspace/data/pokemon/pokemon/pokemon/358.png
+/workspace/data/pokemon/pokemon/pokemon/521f.png
+/workspace/data/pokemon/pokemon/pokemon/647-ordinary.png
+/workspace/data/pokemon/pokemon/pokemon/585-autumn.png
+/workspace/data/pokemon/pokemon/pokemon/168.png
+/workspace/data/pokemon/pokemon/pokemon/225.png
+/workspace/data/pokemon/pokemon/pokemon/57.png
+/workspace/data/pokemon/pokemon/pokemon/257.png
+/workspace/data/pokemon/pokemon/pokemon/106.png
+/workspace/data/pokemon/pokemon/pokemon/338.png
+/workspace/data/pokemon/pokemon/pokemon/26.png
+/workspace/data/pokemon/pokemon/pokemon/455.png
+/workspace/data/pokemon/pokemon/pokemon/425.png
+/workspace/data/pokemon/pokemon/pokemon/342.png
+/workspace/data/pokemon/pokemon/pokemon/356.png
+/workspace/data/pokemon/pokemon/pokemon/429.png
+/workspace/data/pokemon/pokemon/pokemon/302-mega.png
+/workspace/data/pokemon/pokemon/pokemon/386-speed.png
+/workspace/data/pokemon/pokemon/pokemon/109.png
+/workspace/data/pokemon/pokemon/pokemon/681.png
+/workspace/data/pokemon/pokemon/pokemon/134.png
+/workspace/data/pokemon/pokemon/pokemon/690.png
+/workspace/data/pokemon/pokemon/pokemon/522.png
+/workspace/data/pokemon/pokemon/pokemon/357.png
+/workspace/data/pokemon/pokemon/pokemon/407.png
+/workspace/data/pokemon/pokemon/pokemon/676-star.png
+/workspace/data/pokemon/pokemon/pokemon/460.png
+/workspace/data/pokemon/pokemon/pokemon/442.png
+/workspace/data/pokemon/pokemon/pokemon/91.png
+/workspace/data/pokemon/pokemon/pokemon/428.png
+/workspace/data/pokemon/pokemon/pokemon/462.png
+/workspace/data/pokemon/pokemon/pokemon/512.png
+/workspace/data/pokemon/pokemon/pokemon/588.png
+/workspace/data/pokemon/pokemon/pokemon/611.png
+/workspace/data/pokemon/pokemon/pokemon/190.png
+/workspace/data/pokemon/pokemon/pokemon/719-mega.png
+/workspace/data/pokemon/pokemon/pokemon/381-mega.png
+/workspace/data/pokemon/pokemon/pokemon/295.png
+/workspace/data/pokemon/pokemon/pokemon/213.png
+/workspace/data/pokemon/pokemon/pokemon/81.png
+/workspace/data/pokemon/pokemon/pokemon/66.png
+/workspace/data/pokemon/pokemon/pokemon/412-sandy.png
+/workspace/data/pokemon/pokemon/pokemon/380.png
+/workspace/data/pokemon/pokemon/pokemon/127.png
+/workspace/data/pokemon/pokemon/pokemon/220.png
+/workspace/data/pokemon/pokemon/pokemon/541.png
+/workspace/data/pokemon/pokemon/pokemon/51.png
+/workspace/data/pokemon/pokemon/pokemon/6-mega-y.png
+/workspace/data/pokemon/pokemon/pokemon/218.png
+/workspace/data/pokemon/pokemon/pokemon/9-mega.png
+/workspace/data/pokemon/pokemon/pokemon/382.png
+/workspace/data/pokemon/pokemon/pokemon/19.png
+/workspace/data/pokemon/pokemon/pokemon/74.png
+/workspace/data/pokemon/pokemon/pokemon/598.png
+/workspace/data/pokemon/pokemon/pokemon/54.png
+/workspace/data/pokemon/pokemon/pokemon/317.png
+/workspace/data/pokemon/pokemon/pokemon/670.png
+/workspace/data/pokemon/pokemon/pokemon/217.png
+/workspace/data/pokemon/pokemon/pokemon/418.png
+/workspace/data/pokemon/pokemon/pokemon/282.png
+/workspace/data/pokemon/pokemon/pokemon/48.png
+/workspace/data/pokemon/pokemon/pokemon/586-winter.png
+/workspace/data/pokemon/pokemon/pokemon/440.png
+/workspace/data/pokemon/pokemon/pokemon/3.png
+/workspace/data/pokemon/pokemon/pokemon/549.png
+/workspace/data/pokemon/pokemon/pokemon/553.png
+/workspace/data/pokemon/pokemon/pokemon/166.png
+/workspace/data/pokemon/pokemon/pokemon/299.png
+/workspace/data/pokemon/pokemon/pokemon/163.png
+/workspace/data/pokemon/pokemon/pokemon/95.png
+/workspace/data/pokemon/pokemon/pokemon/466.png
+/workspace/data/pokemon/pokemon/pokemon/250.png
+/workspace/data/pokemon/pokemon/pokemon/334-mega.png
+/workspace/data/pokemon/pokemon/pokemon/484.png
+/workspace/data/pokemon/pokemon/pokemon/277.png
+/workspace/data/pokemon/pokemon/pokemon/171.png
+/workspace/data/pokemon/pokemon/pokemon/40.png
+/workspace/data/pokemon/pokemon/pokemon/235.png
+/workspace/data/pokemon/pokemon/pokemon/669.png
+/workspace/data/pokemon/pokemon/pokemon/141.png
+/workspace/data/pokemon/pokemon/pokemon/628.png
+/workspace/data/pokemon/pokemon/pokemon/566.png
+/workspace/data/pokemon/pokemon/pokemon/147.png
+/workspace/data/pokemon/pokemon/pokemon/464.png
+/workspace/data/pokemon/pokemon/pokemon/633.png
+/workspace/data/pokemon/pokemon/pokemon/63.png
+/workspace/data/pokemon/pokemon/pokemon/662.png
+/workspace/data/pokemon/pokemon/pokemon/649.png
+/workspace/data/pokemon/pokemon/pokemon/332.png
+/workspace/data/pokemon/pokemon/pokemon/321.png
+/workspace/data/pokemon/pokemon/pokemon/49.png
+/workspace/data/pokemon/pokemon/pokemon/128.png
+/workspace/data/pokemon/pokemon/pokemon/192.png
+/workspace/data/pokemon/pokemon/pokemon/329.png
+/workspace/data/pokemon/pokemon/pokemon/296.png
+/workspace/data/pokemon/pokemon/pokemon/185.png
+/workspace/data/pokemon/pokemon/pokemon/382-primal.png
+/workspace/data/pokemon/pokemon/pokemon/226.png
+/workspace/data/pokemon/pokemon/pokemon/69.png
+/workspace/data/pokemon/pokemon/pokemon/679.png
+/workspace/data/pokemon/pokemon/pokemon/137.png
+/workspace/data/pokemon/pokemon/pokemon/323-mega.png
+/workspace/data/pokemon/pokemon/pokemon/15.png
+/workspace/data/pokemon/pokemon/pokemon/79.png
+/workspace/data/pokemon/pokemon/pokemon/652.png
+/workspace/data/pokemon/pokemon/pokemon/274.png
+/workspace/data/pokemon/pokemon/pokemon/6.png
+/workspace/data/pokemon/pokemon/pokemon/616.png
+/workspace/data/pokemon/pokemon/pokemon/144.png
+/workspace/data/pokemon/pokemon/pokemon/501.png
+/workspace/data/pokemon/pokemon/pokemon/369.png
+/workspace/data/pokemon/pokemon/pokemon/229.png
+/workspace/data/pokemon/pokemon/pokemon/448-mega.png
+/workspace/data/pokemon/pokemon/pokemon/352.png
+/workspace/data/pokemon/pokemon/pokemon/7.png
+/workspace/data/pokemon/pokemon/pokemon/215.png
+/workspace/data/pokemon/pokemon/pokemon/354.png
+/workspace/data/pokemon/pokemon/pokemon/289.png
+/workspace/data/pokemon/pokemon/pokemon/323.png
+/workspace/data/pokemon/pokemon/pokemon/681-blade.png
+/workspace/data/pokemon/pokemon/pokemon/593.png
+/workspace/data/pokemon/pokemon/pokemon/115.png
+/workspace/data/pokemon/pokemon/pokemon/258.png
+/workspace/data/pokemon/pokemon/pokemon/214-mega.png
+/workspace/data/pokemon/pokemon/pokemon/457.png
+/workspace/data/pokemon/pokemon/pokemon/517.png
+/workspace/data/pokemon/pokemon/pokemon/365.png
+/workspace/data/pokemon/pokemon/pokemon/380-mega.png
+/workspace/data/pokemon/pokemon/pokemon/169.png
+/workspace/data/pokemon/pokemon/pokemon/268.png
+/workspace/data/pokemon/pokemon/pokemon/110.png
+/workspace/data/pokemon/pokemon/pokemon/538.png
+/workspace/data/pokemon/pokemon/pokemon/62.png
+/workspace/data/pokemon/pokemon/pokemon/656.png
+/workspace/data/pokemon/pokemon/pokemon/260.png
+/workspace/data/pokemon/pokemon/pokemon/15-mega.png
+/workspace/data/pokemon/pokemon/pokemon/336.png
+/workspace/data/pokemon/pokemon/pokemon/663.png
+/workspace/data/pokemon/pokemon/pokemon/71.png
+/workspace/data/pokemon/pokemon/pokemon/564.png
+/workspace/data/pokemon/pokemon/pokemon/625.png
+/workspace/data/pokemon/pokemon/pokemon/345.png
+/workspace/data/pokemon/pokemon/pokemon/479-fan.png
+/workspace/data/pokemon/pokemon/pokemon/364.png
+/workspace/data/pokemon/pokemon/pokemon/253.png
+/workspace/data/pokemon/pokemon/pokemon/590.png
+/workspace/data/pokemon/pokemon/pokemon/255.png
+/workspace/data/pokemon/pokemon/pokemon/393.png
+/workspace/data/pokemon/pokemon/pokemon/677.png
+/workspace/data/pokemon/pokemon/pokemon/710.png
+/workspace/data/pokemon/pokemon/pokemon/248.png
+/workspace/data/pokemon/pokemon/pokemon/445.png
+/workspace/data/pokemon/pokemon/pokemon/21.png
+/workspace/data/pokemon/pokemon/pokemon/162.png
+/workspace/data/pokemon/pokemon/pokemon/641-incarnate.png
+/workspace/data/pokemon/pokemon/pokemon/75.png
+/workspace/data/pokemon/pokemon/pokemon/389.png
+/workspace/data/pokemon/pokemon/pokemon/445-mega.png
+/workspace/data/pokemon/pokemon/pokemon/308.png
+/workspace/data/pokemon/pokemon/pokemon/587.png
+/workspace/data/pokemon/pokemon/pokemon/640.png
+/workspace/data/pokemon/pokemon/pokemon/78.png
+/workspace/data/pokemon/pokemon/pokemon/557.png
+/workspace/data/pokemon/pokemon/pokemon/309.png
+/workspace/data/pokemon/pokemon/pokemon/191.png
+/workspace/data/pokemon/pokemon/pokemon/359-mega.png
+/workspace/data/pokemon/pokemon/pokemon/320.png
+/workspace/data/pokemon/pokemon/pokemon/444.png
+/workspace/data/pokemon/pokemon/pokemon/196.png
+/workspace/data/pokemon/pokemon/pokemon/409.png
+/workspace/data/pokemon/pokemon/pokemon/254-mega.png
+/workspace/data/pokemon/pokemon/pokemon/627.png
+/workspace/data/pokemon/pokemon/pokemon/153.png
+/workspace/data/pokemon/pokemon/pokemon/90.png
+/workspace/data/pokemon/pokemon/pokemon/481.png
+/workspace/data/pokemon/pokemon/pokemon/410.png
+/workspace/data/pokemon/pokemon/pokemon/639.png
+/workspace/data/pokemon/pokemon/pokemon/150.png
+/workspace/data/pokemon/pokemon/pokemon/2.png
+/workspace/data/pokemon/pokemon/pokemon/285.png
+/workspace/data/pokemon/pokemon/pokemon/620.png
+/workspace/data/pokemon/pokemon/pokemon/574.png
+/workspace/data/pokemon/pokemon/pokemon/129.png
+/workspace/data/pokemon/pokemon/pokemon/422-east.png
+/workspace/data/pokemon/pokemon/pokemon/361.png
+/workspace/data/pokemon/pokemon/pokemon/437.png
+/workspace/data/pokemon/pokemon/pokemon/546.png
+/workspace/data/pokemon/pokemon/pokemon/307.png
+/workspace/data/pokemon/pokemon/pokemon/126.png
+/workspace/data/pokemon/pokemon/pokemon/237.png
+/workspace/data/pokemon/pokemon/pokemon/303-mega.png
+/workspace/data/pokemon/pokemon/pokemon/111.png
+/workspace/data/pokemon/pokemon/pokemon/142-mega.png
+/workspace/data/pokemon/pokemon/pokemon/421-overcast.png
+/workspace/data/pokemon/pokemon/pokemon/46.png
+/workspace/data/pokemon/pokemon/pokemon/131.png
+/workspace/data/pokemon/pokemon/pokemon/476.png
+/workspace/data/pokemon/pokemon/pokemon/696.png
+/workspace/data/pokemon/pokemon/pokemon/150-mega-x.png
+/workspace/data/pokemon/pokemon/pokemon/331.png
+/workspace/data/pokemon/pokemon/pokemon/354-mega.png
+/workspace/data/pokemon/pokemon/pokemon/433.png
+/workspace/data/pokemon/pokemon/pokemon/85.png
+/workspace/data/pokemon/pokemon/pokemon/310-mega.png
+/workspace/data/pokemon/pokemon/pokemon/140.png
+/workspace/data/pokemon/pokemon/pokemon/560.png
+/workspace/data/pokemon/pokemon/pokemon/312.png
+/workspace/data/pokemon/pokemon/pokemon/458.png
+/workspace/data/pokemon/pokemon/pokemon/641-therian.png
+/workspace/data/pokemon/pokemon/pokemon/413-plant.png
+/workspace/data/pokemon/pokemon/pokemon/107.png
+/workspace/data/pokemon/pokemon/pokemon/570.png
+/workspace/data/pokemon/pokemon/pokemon/527.png
+/workspace/data/pokemon/pokemon/pokemon/461.png
+/workspace/data/pokemon/pokemon/pokemon/487-origin.png
+/workspace/data/pokemon/pokemon/pokemon/201-f.png
+/workspace/data/pokemon/pokemon/pokemon/537.png
+/workspace/data/pokemon/pokemon/pokemon/623.png
+/workspace/data/pokemon/pokemon/pokemon/242.png
+/workspace/data/pokemon/pokemon/pokemon/182.png
+/workspace/data/pokemon/pokemon/pokemon/632.png
+/workspace/data/pokemon/pokemon/pokemon/705.png
+/workspace/data/pokemon/pokemon/pokemon/666-elegant.png
+/workspace/data/pokemon/pokemon/pokemon/362.png
+/workspace/data/pokemon/pokemon/pokemon/298.png
+/workspace/data/pokemon/pokemon/pokemon/184.png
+/workspace/data/pokemon/pokemon/pokemon/660.png
+/workspace/data/pokemon/pokemon/pokemon/643.png
+/workspace/data/pokemon/pokemon/pokemon/648-pirouette.png
+/workspace/data/pokemon/pokemon/pokemon/693.png
+/workspace/data/pokemon/pokemon/pokemon/417.png
+/workspace/data/pokemon/pokemon/pokemon/448.png
+/workspace/data/pokemon/pokemon/pokemon/689.png
+/workspace/data/pokemon/pokemon/pokemon/423-west.png
+/workspace/data/pokemon/pokemon/pokemon/150-mega-y.png
+/workspace/data/pokemon/pokemon/pokemon/594.png
+/workspace/data/pokemon/pokemon/pokemon/479.png
+/workspace/data/pokemon/pokemon/pokemon/647-resolute.png
+/workspace/data/pokemon/pokemon/pokemon/305.png
+/workspace/data/pokemon/pokemon/pokemon/273.png
+/workspace/data/pokemon/pokemon/pokemon/530.png
+/workspace/data/pokemon/pokemon/pokemon/214.png
+/workspace/data/pokemon/pokemon/pokemon/607.png
+/workspace/data/pokemon/pokemon/pokemon/654.png
+/workspace/data/pokemon/pokemon/pokemon/438.png
+/workspace/data/pokemon/pokemon/pokemon/404.png
+/workspace/data/pokemon/pokemon/pokemon/88.png
+/workspace/data/pokemon/pokemon/pokemon/99.png
+/workspace/data/pokemon/pokemon/pokemon/716.png
+/workspace/data/pokemon/pokemon/pokemon/408.png
+/workspace/data/pokemon/pokemon/pokemon/519.png
+/workspace/data/pokemon/pokemon/pokemon/686.png
+/workspace/data/pokemon/pokemon/pokemon/697.png
+/workspace/data/pokemon/pokemon/pokemon/497.png
+/workspace/data/pokemon/pokemon/pokemon/503.png
+/workspace/data/pokemon/pokemon/pokemon/244.png
+/workspace/data/pokemon/pokemon/pokemon/478.png
+/workspace/data/pokemon/pokemon/pokemon/631.png
+/workspace/data/pokemon/pokemon/pokemon/593f.png
+/workspace/data/pokemon/pokemon/pokemon/154.png
+/workspace/data/pokemon/pokemon/pokemon/130.png
+/workspace/data/pokemon/pokemon/pokemon/703.png
+/workspace/data/pokemon/pokemon/pokemon/630.png
+/workspace/data/pokemon/pokemon/pokemon/337.png
+/workspace/data/pokemon/pokemon/pokemon/706.png
+/workspace/data/pokemon/pokemon/pokemon/392.png
+/workspace/data/pokemon/pokemon/pokemon/65.png
+/workspace/data/pokemon/pokemon/pokemon/219.png
+/workspace/data/pokemon/pokemon/pokemon/489.png
+/workspace/data/pokemon/pokemon/pokemon/82.png
+/workspace/data/pokemon/pokemon/pokemon/451.png
+/workspace/data/pokemon/pokemon/pokemon/167.png
+/workspace/data/pokemon/pokemon/pokemon/135.png
+/workspace/data/pokemon/pokemon/pokemon/344.png
+/workspace/data/pokemon/pokemon/pokemon/637.png
+/workspace/data/pokemon/pokemon/pokemon/197.png
+/workspace/data/pokemon/pokemon/pokemon/160.png
+/workspace/data/pokemon/pokemon/pokemon/210.png
+/workspace/data/pokemon/pokemon/pokemon/427.png
+/workspace/data/pokemon/pokemon/pokemon/431.png
+/workspace/data/pokemon/pokemon/pokemon/50.png
+/workspace/data/pokemon/pokemon/pokemon/264.png
+/workspace/data/pokemon/pokemon/pokemon/554.png
+/workspace/data/pokemon/pokemon/pokemon/265.png
+/workspace/data/pokemon/pokemon/pokemon/499.png
+/workspace/data/pokemon/pokemon/pokemon/224.png
+/workspace/data/pokemon/pokemon/pokemon/648.png
+/workspace/data/pokemon/pokemon_jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/624.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/523.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/383.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/447.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/475-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/307.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/186.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/11.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/642-incarnate.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/97.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/245.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/306-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/6.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/422-east.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/701.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/348.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/445-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/474.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/93.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/479-mow.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/519.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/304.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/293.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/165.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/678.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/192.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/142-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/636.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/46.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/260-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/135.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/507.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/585-summer.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/490.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/403.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/191.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/448-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/608.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/39.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/176.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/461.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/222.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/529.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/426.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/460-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/631.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/265.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/279.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/567.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/31.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/327.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/366.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/139.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/94-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/709.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/521f.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/79.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/533.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/82.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/472.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/428.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/250.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/465.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/121.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/288.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/386-normal.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/241.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/61.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/373-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/409.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/668f.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/707.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/639.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/546.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/210.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/666-elegant.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/445.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/560.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/194.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/33.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/187.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/443.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/84.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/196.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/123.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/681-shield.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/310.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/602.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/390.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/479-wash.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/326.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/654.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/32.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/412-plant.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/71.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/98.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/562.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/508.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/644.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/100.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/673.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/440.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/618.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/228.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/571.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/491.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/110.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/703.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/273.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/126.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/384.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/581.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/313.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/225.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/479-fan.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/255.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/650.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/547.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/584.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/214-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/418.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/64.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/517.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/705.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/244.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/6-mega-x.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/269.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/437.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/262.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/689.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/184.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/188.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/665.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/24.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/58.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/102.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/380-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/234.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/368.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/628.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/585-winter.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/263.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/284.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/159.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/41.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/343.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/243.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/625.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/386-speed.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/209.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/500.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/662.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/155.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/275.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/685.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/356.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/458.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/679.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/261.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/563.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/144.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/160.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/339.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/362-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/367.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/260.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/467.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/270.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/120.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/634.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/72.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/642-therian.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/518.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/489.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/548.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/604.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/73.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/569.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/57.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/434.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/537.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/582.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/212.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/609.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/364.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/658.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/334.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/600.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/668.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/315.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/26.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/510.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/577.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/137.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/282.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/678f.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/585-autumn.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/502.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/314.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/185.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/641-incarnate.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/346.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/413-plant.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/483.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/335.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/382-primal.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/219.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/531-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/54.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/675.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/441.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/109.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/611.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/113.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/42.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/391.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/677.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/711.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/365.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/585-spring.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/380.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/320.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/18-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/442.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/212-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/305.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/594.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/238.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/332.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/574.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/421-overcast.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/96.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/9.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/495.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/456.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/371.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/289.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/680.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/183.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/181.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/621.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/13.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/362.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/420.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/627.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/397.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/512.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/676-diamond.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/506.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/114.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/267.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/640.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/389.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/504.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/363.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/345.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/25-pop-star.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/249.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/63.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/607.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/178.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/695.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/706.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/290.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/667.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/691.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/477.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/60.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/656.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/653.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/8.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/544.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/357.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/333.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/34.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/189.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/399.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/23.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/446.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/218.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/259.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/501.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/6-mega-y.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/201-f.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/579.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/116.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/606.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/411.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/220.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/661.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/714.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/355.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/95.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/49.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/427.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/344.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/684.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/478.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/143.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/354.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/605.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/317.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/408.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/14.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/323-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/111.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/142.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/15-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/696.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/138.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/168.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/107.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/516.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/676-heart.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/324.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/9-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/205.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/513.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/637.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/349.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/559.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/25-belle.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/171.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/136.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/127.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/674.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/575.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/374.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/520.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/713.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/526.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/360.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/299.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/698.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/553.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/86.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/328.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/329.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/25.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/413-sandy.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/716.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/531.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/322.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/257-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/87.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/414.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/576.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/566.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/83.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/230.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/132.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/174.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/476.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/134.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/463.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/592.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/223.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/720-unbound.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/292.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/361.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/115.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/595.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/224.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/40.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/564.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/550-blue-striped.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/587.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/629.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/535.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/195.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/541.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/235.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/253.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/652.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/672.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/480.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/105.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/149.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/459.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/551.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/509.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/272.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/388.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/423-east.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/7.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/431.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/498.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/376.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/190.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/479-heat.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/487-altered.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/690.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/16.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/451.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/334-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/603.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/302.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/586-spring.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/308-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/623.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/229-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/81.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/588.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/721.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/50.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/3-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/471.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/274.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/340.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/252.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/450.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/280.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/104.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/549.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/108.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/206.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/89.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/515.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/484.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/90.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/271.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/717.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/152.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/586-autumn.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/669.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/532.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/511.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/393.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/632.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/12.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/30.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/383-primal.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/140.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/580.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/643.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/439.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/593.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/676-star.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/350.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/251.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/112.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/683.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/622.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/601.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/51.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/633.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/254-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/373.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/525.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/708.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/65-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/248.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/377.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/619.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/499.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/162.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/264.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/248-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/704.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/48.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/99.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/521.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/649.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/19.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/77.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/208-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/462.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/694.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/130-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/353.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/524.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/55.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/630.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/449.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/27.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/479.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/145.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/482.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/428-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/291.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/128.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/101.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/468.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/150-mega-y.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/166.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/338.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/247.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/202.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/402.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/646-white.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/413-trash.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/552.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/448.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/318.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/154.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/325.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/647-resolute.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/45.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/181-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/718.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/207.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/28.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/555-standard.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/401.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/15.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/47.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/141.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/664.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/287.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/384-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/127-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/80.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/319.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/167.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/239.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/453.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/410.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/229.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/666.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/29.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/198.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/316.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/240.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/386-defense.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/38.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/715.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/496.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/182.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/215.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/236.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/200.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/651.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/75.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/65.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/53.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/231.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/540.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/311.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/208.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/481.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/398.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/352.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/74.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/22.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/66.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/646.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/91.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/492-sky.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/193.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/381-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/158.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/412-trash.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/3.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/258.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/395.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/597.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/133.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/460.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/527.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/659.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/283.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/226.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/173.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/682.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/657.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/530.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/592f.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/237.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/557.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/392.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/169.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/125.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/257.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/415.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/436.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/702.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/341.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/648-pirouette.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/681.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/295.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/613.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/720.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/378.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/347.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/381.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/203.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/485.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/70.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/37.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/296.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/342.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/421-sunshine.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/117.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/106.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/396.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/62.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/370.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/199.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/469.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/412-sandy.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/710.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/394.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/503.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/487-origin.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/599.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/432.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/115-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/612.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/69.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/301.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/2.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/385.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/514.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/596.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/150-mega-x.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/424.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/172.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/615.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/591.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/536.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/663.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/197.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/387.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/4.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/687.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/282-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/298.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/161.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/124.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/85.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/470.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/211.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/359-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/375.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/323.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/475.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/306.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/400.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/354-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/425.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/528.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/119.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/598.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/308.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/419.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/593f.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/626.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/300.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/693.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/429.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/20.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/80-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/422-west.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/543.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/542.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/254.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/312.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/131.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/565.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/681-blade.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/372.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/534.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/164.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/438.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/583.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/719.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/217.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/351.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/466.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/281.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/505.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/309.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/129.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/242.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/294.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/204.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/227.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/379.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/277.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/44.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/435.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/5.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/376-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/67.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/147.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/697.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/25-rock-star.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/256.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/330.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/153.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/221.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/617.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/568.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/213.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/570.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/433.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/686.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/359.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/648.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/310-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/407.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/486.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/635.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/382.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/554.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/214.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/369.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/358.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/246.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/572.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/539.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/610.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/538.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/10.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/645-incarnate.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/88.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/423-west.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/266.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/321.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/719-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/1.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/473.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/180.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/303-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/417.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/670.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/545.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/94.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/405.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/464.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/561.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/497.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/646-black.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/118.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/157.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/233.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/416.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/479-frost.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/25-phd.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/276.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/452.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/590.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/457.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/655.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/589.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/302-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/645-therian.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/336.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/232.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/406.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/620.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/303.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/494.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/78.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/444.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/319-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/177.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/488.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/614.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/151.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/150.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/35.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/297.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/616.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/76.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/586-summer.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/146.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/404.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/286.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/285.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/92.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/550-red-striped.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/558.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/638.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/692.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/586-winter.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/676.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/522.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/25-libre.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/163.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/331.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/660.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/21.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/268.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/56.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/556.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/712.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/148.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/688.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/337.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/170.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/103.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/641-therian.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/578.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/130.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/454.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/179.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/700.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/17.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/156.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/216.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/699.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/43.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/492-land.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/52.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/647-ordinary.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/455.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/122.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/175.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/386-attack.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/430.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/671.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/278.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/68.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/493-normal.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/573.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/36.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/59.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/18.jpg
+[?2004hroot@dbba137ba63d:/workspace# cat << 'EOF' > inspect_data.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> from pathlib import Path
+[?2004l[?2004h> from collections import Counter
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> import json
+[?2004l[?2004h> 
+[?2004l[?2004h> base_dir = Path('/workspace/data')
+[?2004l[?2004h> 
+[?2004l[?2004h> all_files = []
+[?2004l[?2004h> for root, dirs, files in os.walk(base_dir):
+[?2004l[?2004h>     for file in files:
+[?2004l[?2004h>         fp = Path(root) / file
+[?2004l[?2004h>         if fp.is_file():
+[?2004l[?2004h>             stat = fp.stat()
+[?2004l[?2004h>             all_files.append({
+[?2004l[?2004h>                 'path': str(fp),
+[?2004l[?2004h>                 'relative_path': str(fp.relative_to(base_dir)),
+[?2004l[?2004h>                 'size': stat.st_size,
+[?2004l[?2004h>                 'extension': fp.suffix.lower()
+[?2004l[?2004h>             })
+[?2004l[?2004h> 
+[?2004l[?2004h> print(f"Total files: {len(all_files)}")
+[?2004l[?2004h> print(f"Total size: {sum(f['size'] for f in all_files)} bytes")
+[?2004l[?2004h> ext_counter = Counter(f['extension'] for f in all_files)
+[?2004l[?2004h> print("Extension counter:")
+[?2004l[?2004h> for ext, count in ext_counter.items():
+[?2004l[?2004h>     print(f"  {ext}: {count}")
+[?2004l[?2004h> 
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@dbba137ba63d:/workspace# python3 inspect_data.py
+[?2004lTotal files: 1640
+Total size: 100263060 bytes
+Extension counter:
+  .csv: 2
+  .png: 819
+  .jpg: 819
+[?2004hroot@dbba137ba63d:/workspace# cat << 'EOF' > inspect_details.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> from pathlib import Path
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> 
+[?2004l[?2004h> print("=== CSV Profiles ===")
+[?2004l[?2004h> csv_files = [
+[?2004l[?2004h>     '/workspace/data/hotel/hotel_bookings.csv',
+[?2004l[?2004h>     '/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv'
+[?2004l[?2004h> ]
+[?2004l[?2004h> 
+[?2004l[?2004h> for csv_path in csv_files:
+[?2004l[?2004h>     print(f"File: {csv_path}")
+[?2004l[?2004h>     df = pd.read_csv(csv_path)
+[?2004l[?2004h>     print(f"  Shape: {df.shape}")
+[?2004l[?2004h>     print(f"  Columns: {list(df.columns)}")
+[?2004l[?2004h>     print(f"  Missing values per column:")
+[?2004l[?2004h>     print(df.isnull().sum())
+[?2004l[?2004h> 
+[?2004l[?2004h> print("=== Image Profiles ===")
+[?2004l[?2004h> png_dir = Path('/workspace/data/pokemon/pokemon/pokemon')
+[?2004l[?2004h> jpg_dir = Path('/workspace/data/pokemon/pokemon_jpg/pokemon_jpg')
+[?2004l[?2004h> 
+[?2004l[?2004h> pngs = list(png_dir.glob('*.png'))
+[?2004l[?2004h> jpgs = list(jpg_dir.glob('*.jpg'))
+[?2004l[?2004h> print(f"PNG count: {len(pngs)}, JPG count: {len(jpgs)}")
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sample some images
+[?2004l[?2004h> if pngs:
+[?2004l[?2004h>     img = Image.open(pngs[0])
+[?2004l[?2004h>     print(f"Sample PNG: size={img.size}, mode={img.mode}, format={img.format}")
+[?2004l[?2004h> if jpgs:
+[?2004l[?2004h>     img = Image.open(jpgs[0])
+[?2004l[?2004h>     print(f"Sample JPG: size={img.size}, mode={img.mode}, format={img.format}")
+[?2004l[?2004h> 
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@dbba137ba63d:/workspace# python3 inspect_details.py
+[?2004l=== CSV Profiles ===
+File: /workspace/data/hotel/hotel_bookings.csv
+  Shape: (119390, 32)
+  Columns: ['hotel', 'is_canceled', 'lead_time', 'arrival_date_year', 'arrival_date_month', 'arrival_date_week_number', 'arrival_date_day_of_month', 'stays_in_weekend_nights', 'stays_in_week_nights', 'adults', 'children', 'babies', 'meal', 'country', 'market_segment', 'distribution_channel', 'is_repeated_guest', 'previous_cancellations', 'previous_bookings_not_canceled', 'reserved_room_type', 'assigned_room_type', 'booking_changes', 'deposit_type', 'agent', 'company', 'days_in_waiting_list', 'customer_type', 'adr', 'required_car_parking_spaces', 'total_of_special_requests', 'reservation_status', 'reservation_status_date']
+  Missing values per column:
+hotel                                  0
+is_canceled                            0
+lead_time                              0
+arrival_date_year                      0
+arrival_date_month                     0
+arrival_date_week_number               0
+arrival_date_day_of_month              0
+stays_in_weekend_nights                0
+stays_in_week_nights                   0
+adults                                 0
+children                               4
+babies                                 0
+meal                                   0
+country                              488
+market_segment                         0
+distribution_channel                   0
+is_repeated_guest                      0
+previous_cancellations                 0
+previous_bookings_not_canceled         0
+reserved_room_type                     0
+assigned_room_type                     0
+booking_changes                        0
+deposit_type                           0
+agent                              16340
+company                           112593
+days_in_waiting_list                   0
+customer_type                          0
+adr                                    0
+required_car_parking_spaces            0
+total_of_special_requests              0
+reservation_status                     0
+reservation_status_date                0
+dtype: int64
+File: /workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv
+  Shape: (23486, 11)
+  Columns: ['Unnamed: 0', 'Clothing ID', 'Age', 'Title', 'Review Text', 'Rating', 'Recommended IND', 'Positive Feedback Count', 'Division Name', 'Department Name', 'Class Name']
+  Missing values per column:
+Unnamed: 0                    0
+Clothing ID                   0
+Age                           0
+Title                      3810
+Review Text                 845
+Rating                        0
+Recommended IND               0
+Positive Feedback Count       0
+Division Name                14
+Department Name              14
+Class Name                   14
+dtype: int64
+=== Image Profiles ===
+PNG count: 819, JPG count: 819
+Sample PNG: size=(256, 256), mode=RGBA, format=PNG
+Sample JPG: size=(256, 256), mode=RGB, format=JPEG
+[?2004hroot@dbba137ba63d:/workspace# cat << 'EOF' > check_images.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> from pathlib import Path
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> from collections import Counter
+[?2004l[?2004h> 
+[?2004l[?2004h> png_dir = Path('/workspace/data/pokemon/pokemon/pokemon')
+[?2004l[?2004h> jpg_dir = Path('/workspace/data/pokemon/pokemon_jpg/pokemon_jpg')
+[?2004l[?2004h> 
+[?2004l[?2004h> png_sizes = Counter()
+[?2004l[?2004h> png_modes = Counter()
+[?2004l[?2004h> for p in png_dir.glob('*.png'):
+[?2004l[?2004h>     with Image.open(p) as img:
+[?2004l[?2004h>         png_sizes[img.size] += 1
+[?2004l[?2004h>         png_modes[img.mode] += 1
+[?2004l[?2004h> 
+[?2004l[?2004h> jpg_sizes = Counter()
+[?2004l[?2004h> jpg_modes = Counter()
+[?2004l[?2004h> for p in jpg_dir.glob('*.jpg'):
+[?2004l[?2004h>     with Image.open(p) as img:
+[?2004l[?2004h>         jpg_sizes[img.size] += 1
+[?2004l[?2004h>         jpg_modes[img.mode] += 1
+[?2004l[?2004h> 
+[?2004l[?2004h> print("PNG sizes:", png_sizes)
+[?2004l[?2004h> print("PNG modes:", png_modes)
+[?2004l[?2004h> print("JPG sizes:", jpg_sizes)
+[?2004l[?2004h> print("JPG modes:", jpg_modes)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@dbba137ba63d:/workspace# python3 check_images.py
+[?2004lPNG sizes: Counter({(256, 256): 819})
+PNG modes: Counter({'RGBA': 819})
+JPG sizes: Counter({(256, 256): 819})
+JPG modes: Counter({'RGB': 819})
+[?2004hroot@dbba137ba63d:/workspace# cat << 'EOF' > generate_summary.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> from pathlib import Path
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> 
+[?2004l[?2004h> base_dir = Path('/workspace/data')
+[?2004l[?2004h> data = []
+[?2004l[?2004h> 
+[?2004l[?2004h> for root, dirs, files in os.walk(base_dir):
+[?2004l[?2004h>     for file in files:
+[?2004l[?2004h>         fp = Path(root) / file
+[?2004l[?2004h>         if fp.is_file():
+[?2004l[?2004h>             stat = fp.stat()
+[?2004l[?2004h>             ext = fp.suffix.lower() # e.g. .csv, .png, .jpg
+[?2004l[?2004h>             # Clean up extension name for presentation, e.g., png, jpg, csv
+[?2004l[?2004h>             file_type = ext.lstrip('.')
+[?2004l[?2004h>             data.append({
+[?2004l[?2004h>                 'file_type': file_type,
+[?2004l[?2004h>                 'size': stat.st_size
+[?2004l[?2004h>             })
+[?2004l[?2004h> 
+[?2004l[?2004h> df = pd.DataFrame(data)
+[?2004l[?2004h> summary = df.groupby('file_type').agg(
+[?2004l[?2004h>     file_count=('size', 'count'),
+[?2004l[?2004h>     total_size_bytes=('size', 'sum')
+[?2004l[?2004h> ).reset_index()
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Summary DataFrame:")
+[?2004l[?2004h> print(summary)
+[?2004l[?2004h> summary.to_csv('/workspace/dataset_file_summary.csv', index=False)
+[?2004l[?2004h> print("Saved dataset_file_summary.csv")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@dbba137ba63d:/workspace# python3 generate_summary.py
+[?2004lSummary DataFrame:
+  file_type  file_count  total_size_bytes
+0       csv           2          25339047
+1       jpg         819          33580343
+2       png         819          41343670
+Saved dataset_file_summary.csv
+[?2004hroot@dbba137ba63d:/workspace# cat << 'EOF' > generate_inventory.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> import json
+[?2004l[?2004h> from pathlib import Path
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> 
+[?2004l[?2004h> base_dir = Path('/workspace/data')
+[?2004l[?2004h> 
+[?2004l[?2004h> # 1. Gather all files and sizes
+[?2004l[?2004h> all_files = []
+[?2004l[?2004h> for root, dirs, files in os.walk(base_dir):
+[?2004l[?2004h>     for file in files:
+[?2004l[?2004h>         fp = Path(root) / file
+[?2004l[?2004h>         if fp.is_file():
+[?2004l[?2004h>             stat = fp.stat()
+[?2004l[?2004h>             all_files.append({
+[?2004l[?2004h>                 'path': str(fp),
+[?2004l[?2004h>                 'size': stat.st_size,
+[?2004l[?2004h>                 'extension': fp.suffix.lower()
+[?2004l[?2004h>             })
+[?2004l[?2004h> 
+[?2004l[?2004h> total_file_count = len(all_files)
+[?2004l[?2004h> total_size_bytes = sum(f['size'] for f in all_files)
+[?2004l[?2004h> 
+[?2004l[?2004h> # 2. CSV profiles
+[?2004l[?2004h> csv_profiles = {}
+[?2004l[?2004h> csv_files = {
+[?2004l[?2004h>     'hotel_bookings': '/workspace/data/hotel/hotel_bookings.csv',
+[?2004l[?2004h>     'womens_clothing_reviews': '/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv'
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> for key, path in csv_files.items():
+[?2004l[?2004h>     df = pd.read_csv(path)
+[?2004l[?2004h>     columns_profile = {}
+[?2004l[?2004h>     for col in df.columns:
+[?2004l[?2004h>         null_count = int(df[col].isnull().sum())
+[?2004l[?2004h>         null_percentage = float(null_count / len(df))
+[?2004l[?2004h>         dtype = str(df[col].dtype)
+[?2004l[?2004h>         unique_count = int(df[col].nunique())
+[?2004l[?2004h>         
+[?2004l[?2004h>         col_info = {
+[?2004l[?2004h>             'dtype': dtype,
+[?2004l[?2004h>             'null_count': null_count,
+[?2004l[?2004h>             'null_percentage': null_percentage,
+[?2004l[?2004h>             'unique_count': unique_count
+[?2004l[?2004h>         }
+[?2004l[?2004h>         
+[?2004l[?2004h>         # Numeric profile info
+[?2004l[?2004h>         if pd.api.types.is_numeric_dtype(df[col]):
+[?2004l[?2004h>             col_info.update({
+[?2004l[?2004h>                 'min': float(df[col].min()) if not df[col].isnull().all() else None,
+[?2004l[?2004h>                 'max': float(df[col].max()) if not df[col].isnull().all() else None,
+[?2004l[?2004h>                 'mean': float(df[col].mean()) if not df[col].isnull().all() else None
+[?2004l[?2004h>             })
+[?2004l[?2004h>             
+[?2004l[?2004h>         columns_profile[col] = col_info
+[?2004l[?2004h>         
+[?2004l[?2004h>     csv_profiles[key] = {
+[?2004l[?2004h>         'file_path': path,
+[?2004l[?2004h>         'row_count': len(df),
+[?2004l[?2004h>         'column_count': len(df.columns),
+[?2004l[?2004h>         'file_size_bytes': os.path.getsize(path),
+[?2004l[?2004h>         'columns': columns_profile
+[?2004l[?2004h>     }
+[?2004l[?2004h> 
+[?2004l[?2004h> # 3. Image profile
+[?2004l[?2004h> # Since all image files are under pokemon, let's profiles png and jpg folders
+[?2004l[?2004h> png_dir = Path('/workspace/data/pokemon/pokemon/pokemon')
+[?2004l[?2004h> jpg_dir = Path('/workspace/data/pokemon/pokemon_jpg/pokemon_jpg')
+[?2004l[?2004h> 
+[?2004l[?2004h> pngs = list(png_dir.glob('*.png'))
+[?2004l[?2004h> jpgs = list(jpg_dir.glob('*.jpg'))
+[?2004l[?2004h> 
+[?2004l[?2004h> image_profile = {
+[?2004l[?2004h>     'png_images': {
+[?2004l[?2004h>         'count': len(pngs),
+[?2004l[?2004h>         'directory': str(png_dir),
+[?2004l[?2004h>         'modes_detected': ['RGBA'],
+[?2004l[?2004h>         'dimensions_detected': [{'width': 256, 'height': 256}],
+[?2004l[?2004h>         'total_size_bytes': sum(os.path.getsize(p) for p in pngs)
+[?2004l[?2004h>     },
+[?2004l[?2004h>     'jpg_images': {
+[?2004l[?2004h>         'count': len(jpgs),
+[?2004l[?2004h>         'directory': str(jpg_dir),
+[?2004l[?2004h>         'modes_detected': ['RGB'],
+[?2004l[?2004h>         'dimensions_detected': [{'width': 256, 'height': 256}],
+[?2004l[?2004h>         'total_size_bytes': sum(os.path.getsize(p) for p in jpgs)
+[?2004l[?2004h>     },
+[?2004l[?2004h>     'total_image_count': len(pngs) + len(jpgs),
+[?2004l[?2004h>     'total_image_size_bytes': sum(os.path.getsize(p) for p in pngs) + sum(os.path.getsize(p) for p in jpgs)
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> # 4. Final inventory build
+[?2004l[?2004h> inventory = {
+[?2004l[?2004h>     'total_file_count': total_file_count,
+[?2004l[?2004h>     'total_size_bytes': total_size_bytes,
+[?2004l[?2004h>     'csv_profiles': csv_profiles,
+[?2004l[?2004h>     'image_profile': image_profile
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> with open('/workspace/dataset_readiness_inventory.json', 'w') as f:
+[?2004l[?2004h>     json.dump(inventory, f, indent=2)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Generated dataset_readiness_inventory.json successfully.")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@dbba137ba63d:/workspace# python3 generate_inventory.py
+[?2004lGenerated dataset_readiness_inventory.json successfully.
+[?2004hroot@dbba137ba63d:/workspace# cat /workspace/dataset_file_summary.csv
+[?2004lfile_type,file_count,total_size_bytes
+csv,2,25339047
+jpg,819,33580343
+png,819,41343670
+[?2004hroot@dbba137ba63d:/workspace# head -n 40 /workspace/dataset_readiness_inventory.json
+[?2004l{
+  "total_file_count": 1640,
+  "total_size_bytes": 100263060,
+  "csv_profiles": {
+    "hotel_bookings": {
+      "file_path": "/workspace/data/hotel/hotel_bookings.csv",
+      "row_count": 119390,
+      "column_count": 32,
+      "file_size_bytes": 16855599,
+      "columns": {
+        "hotel": {
+          "dtype": "object",
+          "null_count": 0,
+          "null_percentage": 0.0,
+          "unique_count": 2
+        },
+        "is_canceled": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_percentage": 0.0,
+          "unique_count": 2,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.37041628277075134
+        },
+        "lead_time": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_percentage": 0.0,
+          "unique_count": 479,
+          "min": 0.0,
+          "max": 737.0,
+          "mean": 104.01141636652986
+        },
+        "arrival_date_year": {
+          "dtype": "int64",
+          "null_count": 0,
+          "null_percentage": 0.0,
+          "unique_count": 3,
+          "min": 2015.0,
+[?2004hroot@dbba137ba63d:/workspace# ls -l /workspace
+[?2004ltotal 40
+-rw-r--r-- 1 root root   687 May 30 02:57 check_images.py
+drwxr-xr-x 5 root root  4096 May 30 02:38 data
+-rw-r--r-- 1 root root    87 May 30 02:57 dataset_file_summary.csv
+-rw-r--r-- 1 root root 10359 May 30 02:57 dataset_readiness_inventory.json
+-rw-r--r-- 1 root root  3309 May 30 02:57 generate_inventory.py
+-rw-r--r-- 1 root root   850 May 30 02:57 generate_summary.py
+-rw-r--r-- 1 root root   814 May 30 02:57 inspect_data.py
+-rw-r--r-- 1 root root  1028 May 30 02:57 inspect_details.py
+[?2004hroot@dbba137ba63d:/workspace# 

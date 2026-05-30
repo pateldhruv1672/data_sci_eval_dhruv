@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1780108678.1483762,
+            "stop": 1780108678.559211
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.15061654200000163,
+                "start": 1780108678.37772,
+                "stop": 1780108678.559119,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n        exp, summ = expected()\n>       compare_csv(WORK/'segment_cancellation_audit.csv', exp, key_cols=['hotel','deposit_type','market_segment'])\n\n/tests/test_outputs.py:360: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nactual_path = PosixPath('/workspace/segment_cancellation_audit.csv')\nexpected_df =            hotel deposit_type  ... avg_lead_time     avg_adr\n0     City Hotel   Non Refund  ...    187.763955  101.175...osit  ...     10.791513    2.600424\n18  Resort Hotel   Refundable  ...    164.604651   65.990543\n\n[19 rows x 8 columns]\nkey_cols = ['hotel', 'deposit_type', 'market_segment'], float_tol = 0.0001\n\n    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):\n        actual_path = Path(actual_path)\n        if not actual_path.exists():\n>           _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]\n                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AssertionError: Missing required CSV artifact: segment_cancellation_audit.csv\nE           assert False\n\n/tests/test_outputs.py:215: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

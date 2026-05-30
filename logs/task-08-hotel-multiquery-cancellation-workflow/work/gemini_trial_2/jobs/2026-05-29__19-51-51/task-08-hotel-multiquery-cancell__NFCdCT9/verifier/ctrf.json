@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1780109581.70687,
+            "stop": 1780109582.1159596
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.15830395800003316,
+                "start": 1780109581.937586,
+                "stop": 1780109582.1158774,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n>       q1,q2,q3,q4,final=expected(); compare_csv(WORK/'q1_monthly_hotel_kpis.csv',q1,key_cols=['arrival_year_month','hotel']); compare_csv(WORK/'q2_country_risk_top20.csv',q2,key_cols=['country']); compare_csv(WORK/'q3_stay_length_risk.csv',q3,key_cols=['hotel','total_nights']); compare_csv(WORK/'q4_special_requests_effect.csv',q4,key_cols=['total_of_special_requests']); compare_json(WORK/'final_cancellation_recommendation.json',final)\n                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:343: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nactual_path = PosixPath('/workspace/q1_monthly_hotel_kpis.csv')\nexpected_df =    arrival_year_month         hotel  ...  cancellation_rate     avg_adr\n0             2015-07    City Hotel  ...      ...    0.359360  139.424419\n51            2017-08  Resort Hotel  ...           0.385000  207.345506\n\n[52 rows x 6 columns]\nkey_cols = ['arrival_year_month', 'hotel'], float_tol = 0.0001\n\n    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):\n        actual_path = Path(actual_path)\n        if not actual_path.exists():\n            _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]\n        _score('artifacts_present', 1)\n        actual_raw = pd.read_csv(actual_path)\n        expected_df = expected_df.copy()\n        actual, mapping = _canonicalize_df(actual_raw, list(expected_df.columns))\n        _score('schema_coverage', len(mapping)/max(1, len(expected_df.columns)))\n        missing = [c for c in expected_df.columns if c not in mapping]\n        if missing:\n            _fail(f'{actual_path.name}: missing semantically required columns {missing}; present columns={list(actual_raw.columns)}')\n        if len(actual_raw) != len(expected_df):\n            _score('row_set_correctness', 0); _fail(f'{actual_path.name}: row count expected {len(expected_df)}, got {len(actual_raw)}')\n        else:\n            _score('row_set_correctness', 1)\n    \n        # Only compare columns that were mapped; missing required columns are already failures.\n        common = [c for c in expected_df.columns if c in actual.columns]\n        actual = actual[common].copy(); expected_common = expected_df[common].copy()\n        if key_cols:\n            mapped_key_cols = [k for k in key_cols if k in common]\n            if len(mapped_key_cols) == len(key_cols):\n                actual = actual.sort_values(mapped_key_cols).reset_index(drop=True)\n                expected_common = expected_common.sort_values(mapped_key_cols).reset_index(drop=True)\n            else:\n                _fail(f'{actual_path.name}: missing key columns for row alignment: {[k for k in key_cols if k not in common]}')\n                actual = actual.reset_index(drop=True); expected_common = expected_common.reset_index(drop=True)\n        else:\n            actual = actual.reset_index(drop=True); expected_common = expected_common.reset_index(drop=True)\n        n = min(len(actual), len(expected_common))\n        num_total = num_ok = cat_total = cat_ok = 0\n        for col in common:\n            exp_col = expected_common[col].iloc[:n]\n            act_col = actual[col].iloc[:n]\n            if pd.api.types.is_numeric_dtype(exp_col):\n                for a,b in zip(act_col, exp_col):\n                    num_total += 1\n                    if assert_close(a,b,float_tol): num_ok += 1\n            else:\n                for a,b in zip(act_col, exp_col):\n                    cat_total += 1\n                    if _text_norm(a) == _text_norm(b): cat_ok += 1\n        num_score = num_ok / num_total if num_total else 1.0\n        cat_score = cat_ok / cat_total if cat_total else 1.0\n        _score('numeric_correctness', num_score)\n        _score('categorical_correctness', cat_score)\n        _score('semantic_correctness', min(num_score, cat_score))\n        if missing or len(actual_raw) != len(expected_df) or num_score < 0.98 or cat_score < 0.95:\n            if num_score < 0.98: _fail(f'{actual_path.name}: numeric correctness {num_score:.3f} below threshold')\n            if cat_score < 0.95: _fail(f'{actual_path.name}: categorical/path correctness {cat_score:.3f} below threshold')\n            write_component_scores()\n>           assert False, '; '.join(FAILURES[-5:])\nE           AssertionError: q1_monthly_hotel_kpis.csv: missing semantically required columns ['arrival_year_month']; present columns=['hotel', 'arrival_date_year', 'arrival_date_month', 'bookings', 'cancellations', 'avg_adr', 'cancellation_rate']; q1_monthly_hotel_kpis.csv: missing key columns for row alignment: ['arrival_year_month']; q1_monthly_hotel_kpis.csv: numeric correctness 0.000 below threshold; q1_monthly_hotel_kpis.csv: categorical/path correctness 0.500 below threshold\nE           assert False\n\n/tests/test_outputs.py:264: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

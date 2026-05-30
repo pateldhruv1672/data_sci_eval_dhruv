@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1780108699.8512187,
+            "stop": 1780108700.2561023
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.15836195899998984,
+                "start": 1780108700.0780408,
+                "stop": 1780108700.2560117,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n>       s,e,r=expected(); compare_csv(WORK/'contradiction_summary.csv', s, key_cols=['Division Name','Department Name','Class Name','contradiction_type']); compare_csv(WORK/'contradiction_examples.csv', e, key_cols=['source_row_id']); compare_json(WORK/'contradiction_report.json', r)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:349: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nactual_path = PosixPath('/workspace/contradiction_summary.csv')\nexpected_df =      Division Name Department Name  ... cases avg_rating\n0          General         Dresses  ...    42   4.071429\n1   ...s        Intimate  ...     1   1.000000\n56       Initmates        Intimate  ...     1   2.000000\n\n[57 rows x 6 columns]\nkey_cols = ['Division Name', 'Department Name', 'Class Name', 'contradiction_type']\nfloat_tol = 0.0001\n\n    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):\n        actual_path = Path(actual_path)\n        if not actual_path.exists():\n>           _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]\n                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AssertionError: Missing required CSV artifact: contradiction_summary.csv\nE           assert False\n\n/tests/test_outputs.py:215: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

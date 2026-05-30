@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5, anyio-4.13.0
+collecting ... collected 1 item
+
+../tests/test_outputs.py::test_outputs FAILED                            [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_outputs _________________________________
+
+    def test_outputs():
+>       s,e,r=expected(); compare_csv(WORK/'contradiction_summary.csv', s, key_cols=['Division Name','Department Name','Class Name','contradiction_type']); compare_csv(WORK/'contradiction_examples.csv', e, key_cols=['source_row_id']); compare_json(WORK/'contradiction_report.json', r)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:349: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual_path = PosixPath('/workspace/contradiction_summary.csv')
+expected_df =      Division Name Department Name  ... cases avg_rating
+0          General         Dresses  ...    42   4.071429
+1   ...s        Intimate  ...     1   1.000000
+56       Initmates        Intimate  ...     1   2.000000
+
+[57 rows x 6 columns]
+key_cols = ['Division Name', 'Department Name', 'Class Name', 'contradiction_type']
+float_tol = 0.0001
+
+    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):
+        actual_path = Path(actual_path)
+        if not actual_path.exists():
+>           _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: Missing required CSV artifact: contradiction_summary.csv
+E           assert False
+
+/tests/test_outputs.py:215: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_outputs - AssertionError: Missing requi...
+============================== 1 failed in 0.40s ===============================

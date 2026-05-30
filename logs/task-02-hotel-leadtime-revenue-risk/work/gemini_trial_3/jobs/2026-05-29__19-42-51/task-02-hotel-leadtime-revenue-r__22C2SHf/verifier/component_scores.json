@@ -1,0 +1,19 @@
+{
+  "artifacts_present": 1.0,
+  "categorical_correctness": 0.5,
+  "failures": [
+    "lead_time_summary.json: did not find expected value for lead_time_bands[0]=00-07",
+    "lead_time_summary.json: did not find expected value for lead_time_bands[1]=08-30",
+    "lead_time_summary.json: did not find expected value for lead_time_bands[2]=31-90",
+    "lead_time_summary.json: did not find expected value for lead_time_bands[3]=91-180",
+    "lead_time_summary.json: did not find expected value for lead_time_bands[4]=181-plus",
+    "lead_time_summary.json: did not find expected value for highest_cancellation_band.hotel=City Hotel",
+    "lead_time_summary.json: did not find expected value for highest_cancellation_band.lead_time_band=181-plus",
+    "lead_time_summary.json: did not find expected value for highest_cancellation_band.cancellation_rate=0.640607"
+  ],
+  "numeric_correctness": 0.75,
+  "overall": 0.697222,
+  "row_set_correctness": 0.555556,
+  "schema_coverage": 0.555556,
+  "semantic_correctness": 0.555556
+}

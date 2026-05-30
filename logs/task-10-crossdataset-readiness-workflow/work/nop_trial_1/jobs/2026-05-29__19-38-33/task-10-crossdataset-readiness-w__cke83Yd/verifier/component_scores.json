@@ -1,0 +1,12 @@
+{
+  "artifacts_present": 0.0,
+  "categorical_correctness": 0.0,
+  "failures": [
+    "Missing required JSON artifact: dataset_readiness_inventory.json"
+  ],
+  "numeric_correctness": 0.0,
+  "overall": 0.0,
+  "row_set_correctness": 0.0,
+  "schema_coverage": 0.0,
+  "semantic_correctness": 0.0
+}

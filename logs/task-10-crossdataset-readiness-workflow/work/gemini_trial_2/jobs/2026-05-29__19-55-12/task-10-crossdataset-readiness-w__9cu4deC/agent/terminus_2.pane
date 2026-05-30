@@ -1,0 +1,372 @@
+[?2004hroot@21f1ffd83ae4:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@21f1ffd83ae4:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@21f1ffd83ae4:/workspace# ls -la /workspace/data
+[?2004ltotal 20
+drwxr-xr-x 5 root root 4096 May 30 02:38 .
+drwxr-xr-x 1 root root 4096 May 30 02:38 ..
+drwxr-xr-x 2 root root 4096 May 30 02:36 clothing
+drwxr-xr-x 2 root root 4096 May 30 02:38 hotel
+drwxr-xr-x 4 root root 4096 May 30 02:36 pokemon
+[?2004hroot@21f1ffd83ae4:/workspace# find /workspace/data -maxdepth 3 -type f | sort
+[?2004l/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv
+/workspace/data/hotel/hotel_bookings.csv
+[?2004hroot@21f1ffd83ae4:/workspace# find /workspace/data/pokemon -type f | head -n 20
+[?2004l/workspace/data/pokemon/pokemon/pokemon/283.png
+/workspace/data/pokemon/pokemon/pokemon/561.png
+/workspace/data/pokemon/pokemon/pokemon/294.png
+/workspace/data/pokemon/pokemon/pokemon/645-therian.png
+/workspace/data/pokemon/pokemon/pokemon/688.png
+/workspace/data/pokemon/pokemon/pokemon/347.png
+/workspace/data/pokemon/pokemon/pokemon/477.png
+/workspace/data/pokemon/pokemon/pokemon/612.png
+/workspace/data/pokemon/pokemon/pokemon/76.png
+/workspace/data/pokemon/pokemon/pokemon/335.png
+/workspace/data/pokemon/pokemon/pokemon/42.png
+/workspace/data/pokemon/pokemon/pokemon/172.png
+/workspace/data/pokemon/pokemon/pokemon/400.png
+/workspace/data/pokemon/pokemon/pokemon/509.png
+/workspace/data/pokemon/pokemon/pokemon/701.png
+/workspace/data/pokemon/pokemon/pokemon/502.png
+/workspace/data/pokemon/pokemon/pokemon/275.png
+/workspace/data/pokemon/pokemon/pokemon/606.png
+/workspace/data/pokemon/pokemon/pokemon/443.png
+/workspace/data/pokemon/pokemon/pokemon/80-mega.png
+[?2004hroot@21f1ffd83ae4:/workspace# find /workspace/data/pokemon -type f | wc -l
+[?2004l1638
+[?2004hroot@21f1ffd83ae4:/workspace# find /workspace/data -type f | sed 's/.*\.//' | sort | uniq -c
+[?2004l      2 csv
+    819 jpg
+    819 png
+[?2004hroot@21f1ffd83ae4:/workspace# find /workspace/data/pokemon -maxdepth 4 -type d
+[?2004l/workspace/data/pokemon
+/workspace/data/pokemon/pokemon
+/workspace/data/pokemon/pokemon/pokemon
+/workspace/data/pokemon/pokemon_jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg
+[?2004hroot@21f1ffd83ae4:/workspace# find /workspace -maxdepth 2 -type f
+[?2004l[?2004hroot@21f1ffd83ae4:/workspace# find / -name "*readiness*" -o -name "*dataset_readiness*" -o -name "*inventory*" 2>/dev/null
+[?2004l[?2004hroot@21f1ffd83ae4:/workspace# python3 --version
+[?2004lPython 3.11.15
+[?2004hroot@21f1ffd83ae4:/workspace# python3 -c "import pandas; print(pandas.__version__)" && python3 -c "import PIL; print(PIL.__version__)"
+[?2004l2.2.3
+10.4.0
+[?2004hroot@21f1ffd83ae4:/workspace# head -n 5 "/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv"
+[?2004l,Clothing ID,Age,Title,Review Text,Rating,Recommended IND,Positive Feedback Count,Division Name,Department Name,Class Name
+0,767,33,,Absolutely wonderful - silky and sexy and comfortable,4,1,0,Initmates,Intimate,Intimates
+1,1080,34,,"Love this dress!  it's sooo pretty.  i happened to find it in a store, and i'm glad i did bc i never would have ordered it online bc it's petite.  i bought a petite and am 5'8"".  i love the length on me- hits just a little below the knee.  would definitely be a true midi on someone who is truly petite.",5,1,4,General,Dresses,Dresses
+2,1077,60,Some major design flaws,"I had such high hopes for this dress and really wanted it to work for me. i initially ordered the petite small (my usual size) but i found this to be outrageously small. so small in fact that i could not zip it up! i reordered it in petite medium, which was just ok. overall, the top half was comfortable and fit nicely, but the bottom half had a very tight under layer and several somewhat cheap (net) over layers. imo, a major design flaw was the net over layer sewn directly into the zipper - it c",3,0,0,General,Dresses,Dresses
+3,1049,50,My favorite buy!,"I love, love, love this jumpsuit. it's fun, flirty, and fabulous! every time i wear it, i get nothing but great compliments!",5,1,0,General Petite,Bottoms,Pants
+[?2004hroot@21f1ffd83ae4:/workspace# head -n 5 "/workspace/data/hotel/hotel_bookings.csv"
+[?2004lhotel,is_canceled,lead_time,arrival_date_year,arrival_date_month,arrival_date_week_number,arrival_date_day_of_month,stays_in_weekend_nights,stays_in_week_nights,adults,children,babies,meal,country,market_segment,distribution_channel,is_repeated_guest,previous_cancellations,previous_bookings_not_canceled,reserved_room_type,assigned_room_type,booking_changes,deposit_type,agent,company,days_in_waiting_list,customer_type,adr,required_car_parking_spaces,total_of_special_requests,reservation_status,reservation_status_date
+Resort Hotel,0,342,2015,July,27,1,0,0,2,0,0,BB,PRT,Direct,Direct,0,0,0,C,C,3,No Deposit,NULL,NULL,0,Transient,0,0,0,Check-Out,2015-07-01
+Resort Hotel,0,737,2015,July,27,1,0,0,2,0,0,BB,PRT,Direct,Direct,0,0,0,C,C,4,No Deposit,NULL,NULL,0,Transient,0,0,0,Check-Out,2015-07-01
+Resort Hotel,0,7,2015,July,27,1,0,1,1,0,0,BB,GBR,Direct,Direct,0,0,0,A,C,0,No Deposit,NULL,NULL,0,Transient,75,0,0,Check-Out,2015-07-02
+Resort Hotel,0,13,2015,July,27,1,0,1,1,0,0,BB,GBR,Corporate,Corporate,0,0,0,A,A,0,No Deposit,304,NULL,0,Transient,75,0,0,Check-Out,2015-07-02
+[?2004hroot@21f1ffd83ae4:/workspace# python3 -c '
+[?2004l[?2004h> import os
+[?2004l[?2004h> from collections import Counter
+[?2004l[?2004h> files = []
+[?2004l[?2004h> for root, dirs, filenames in os.walk("/workspace/data"):
+[?2004l[?2004h>     for f in filenames:
+[?2004l[?2004h>         fp = os.path.join(root, f)
+[?2004l[?2004h>         ext = os.path.splitext(f)[1].lower()
+[?2004l[?2004h>         size = os.path.getsize(fp)
+[?2004l[?2004h>         files.append((fp, ext, size))
+[?2004l[?2004h> print("Total files:", len(files))
+[?2004l[?2004h> print("Total size (bytes):", sum(f[2] for f in files))
+[?2004l[?2004h> exts = Counter(f[1] for f in files)
+[?2004l[?2004h> print("Extensions:", dict(exts))
+[?2004l[?2004h> '
+[?2004lTotal files: 1640
+Total size (bytes): 100263060
+Extensions: {'.csv': 2, '.png': 819, '.jpg': 819}
+[?2004hroot@21f1ffd83ae4:/workspace# python3 -c '
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> for path in ["/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv", "/workspace/data/hotel/hotel_bookings.csv"]:
+[?2004l[?2004h>     df = pd.read_csv(path)
+[?2004l[?2004h>     print(path)
+[?2004l[?2004h>     print("Shape:", df.shape)
+[?2004l[?2004h>     print("Columns:", list(df.columns))
+[?2004l[?2004h>     print("Null counts:", df.isnull().sum().to_dict())
+[?2004l[?2004h>     print("="*40)
+[?2004l[?2004h> '
+[?2004l/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv
+Shape: (23486, 11)
+Columns: ['Unnamed: 0', 'Clothing ID', 'Age', 'Title', 'Review Text', 'Rating', 'Recommended IND', 'Positive Feedback Count', 'Division Name', 'Department Name', 'Class Name']
+Null counts: {'Unnamed: 0': 0, 'Clothing ID': 0, 'Age': 0, 'Title': 3810, 'Review Text': 845, 'Rating': 0, 'Recommended IND': 0, 'Positive Feedback Count': 0, 'Division Name': 14, 'Department Name': 14, 'Class Name': 14}
+========================================
+/workspace/data/hotel/hotel_bookings.csv
+Shape: (119390, 32)
+Columns: ['hotel', 'is_canceled', 'lead_time', 'arrival_date_year', 'arrival_date_month', 'arrival_date_week_number', 'arrival_date_day_of_month', 'stays_in_weekend_nights', 'stays_in_week_nights', 'adults', 'children', 'babies', 'meal', 'country', 'market_segment', 'distribution_channel', 'is_repeated_guest', 'previous_cancellations', 'previous_bookings_not_canceled', 'reserved_room_type', 'assigned_room_type', 'booking_changes', 'deposit_type', 'agent', 'company', 'days_in_waiting_list', 'customer_type', 'adr', 'required_car_parking_spaces', 'total_of_special_requests', 'reservation_status', 'reservation_status_date']
+Null counts: {'hotel': 0, 'is_canceled': 0, 'lead_time': 0, 'arrival_date_year': 0, 'arrival_date_month': 0, 'arrival_date_week_number': 0, 'arrival_date_day_of_month': 0, 'stays_in_weekend_nights': 0, 'stays_in_week_nights': 0, 'adults': 0, 'children': 4, 'babies': 0, 'meal': 0, 'country': 488, 'market_segment': 0, 'distribution_channel': 0, 'is_repeated_guest': 0, 'previous_cancellations': 0, 'previous_bookings_not_canceled': 0, 'reserved_room_type': 0, 'assigned_room_type': 0, 'booking_changes': 0, 'deposit_type': 0, 'agent': 16340, 'company': 112593, 'days_in_waiting_list': 0, 'customer_type': 0, 'adr': 0, 'required_car_parking_spaces': 0, 'total_of_special_requests': 0, 'reservation_status': 0, 'reservation_status_date': 0}
+========================================
+[?2004hroot@21f1ffd83ae4:/workspace# python3 -c '
+[?2004l[?2004h> import os
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> from collections import Counter
+[?2004l[?2004h> 
+[?2004l[?2004h> image_stats = []
+[?2004l[?2004h> for root, dirs, filenames in os.walk("/workspace/data/pokemon"):
+[?2004l[?2004h>     for f in filenames:
+[?2004l[?2004h>         fp = os.path.join(root, f)
+[?2004l[?2004h>         ext = os.path.splitext(f)[1].lower()
+[?2004l[?2004h>         if ext in [".png", ".jpg", ".jpeg"]:
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 with Image.open(fp) as img:
+[?2004l[?2004h>                     image_stats.append({
+[?2004l[?2004h>                         "path": fp,
+[?2004l[?2004h>                         "format": img.format,
+[?2004l[?2004h>                         "size_bytes": os.path.getsize(fp),
+[?2004l[?2004h>                         "width": img.width,
+[?2004l[?2004h>                         "height": img.height,
+[?2004l[?2004h>                         "mode": img.mode
+[?2004l[?2004h>                     })
+[?2004l[?2004h>             except Exception as e:
+[?2004l[?2004h>                 print(f"Error reading {fp}: {e}")
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Total images read:", len(image_stats))
+[?2004l[?2004h> formats = Counter(img["format"] for img in image_stats)
+[?2004l[?2004h> modes = Counter(img["mode"] for img in image_stats)
+[?2004l[?2004h> dimensions = Counter((img["width"], img["height"]) for img in image_stats)
+[?2004l[?2004h> print("Formats:", dict(formats))
+[?2004l[?2004h> print("Modes:", dict(modes))
+[?2004l[?2004h> print("Unique dimensions count:", len(dimensions))
+[?2004l[?2004h> print("Most common dimensions:", dimensions.most_common(10))
+[?2004l[?2004h> '
+[?2004lTotal images read: 1638
+Formats: {'PNG': 819, 'JPEG': 819}
+Modes: {'RGBA': 819, 'RGB': 819}
+Unique dimensions count: 1
+Most common dimensions: [((256, 256), 1638)]
+[?2004hroot@21f1ffd83ae4:/workspace# python3 -c '
+[?2004l[?2004h> import os
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> 
+[?2004l[?2004h> files = []
+[?2004l[?2004h> for root, dirs, filenames in os.walk("/workspace/data"):
+[?2004l[?2004h>     for f in filenames:
+[?2004l[?2004h>         fp = os.path.join(root, f)
+[?2004l[?2004h>         ext = os.path.splitext(f)[1].lower()
+[?2004l[?2004h>         size = os.path.getsize(fp)
+[?2004l[?2004h>         files.append((ext, size))
+[?2004l[?2004h> 
+[?2004l[?2004h> df = pd.DataFrame(files, columns=["file_type", "size_bytes"])
+[?2004l[?2004h> summary = df.groupby("file_type").agg(
+[?2004l[?2004h>     count=("size_bytes", "count"),
+[?2004l[?2004h>     total_size_bytes=("size_bytes", "sum")
+[?2004l[?2004h> ).reset_index()
+[?2004l[?2004h> 
+[?2004l[?2004h> summary.to_csv("/workspace/dataset_file_summary.csv", index=False)
+[?2004l[?2004h> print(summary)
+[?2004l[?2004h> '
+[?2004l  file_type  count  total_size_bytes
+0      .csv      2          25339047
+1      .jpg    819          33580343
+2      .png    819          41343670
+[?2004hroot@21f1ffd83ae4:/workspace# cat << 'EOF' > /workspace/generate_inventory.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> import json
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> from collections import Counter
+[?2004l[?2004h> 
+[?2004l[?2004h> # 1. Total statistics
+[?2004l[?2004h> total_files = 0
+[?2004l[?2004h> total_size = 0
+[?2004l[?2004h> file_types = {}
+[?2004l[?2004h> 
+[?2004l[?2004h> # 2. CSV profiles
+[?2004l[?2004h> csv_profiles = []
+[?2004l[?2004h> 
+[?2004l[?2004h> # 3. Image profile
+[?2004l[?2004h> image_stats = []
+[?2004l[?2004h> 
+[?2004l[?2004h> for root, dirs, filenames in os.walk("/workspace/data"):
+[?2004l[?2004h>     for f in filenames:
+[?2004l[?2004h>         fp = os.path.join(root, f)
+[?2004l[?2004h>         size = os.path.getsize(fp)
+[?2004l[?2004h>         ext = os.path.splitext(f)[1].lower()
+[?2004l[?2004h>         
+[?2004l[?2004h>         total_files += 1
+[?2004l[?2004h>         total_size += size
+[?2004l[?2004h>         file_types[ext] = file_types.get(ext, 0) + 1
+[?2004l[?2004h>         
+[?2004l[?2004h>         if ext == ".csv":
+[?2004l[?2004h>             df = pd.read_csv(fp)
+[?2004l[?2004h>             rows, cols = df.shape
+[?2004l[?2004h>             
+[?2004l[?2004h>             columns_info = []
+[?2004l[?2004h>             for col in df.columns:
+[?2004l[?2004h>                 non_null_count = int(df[col].notnull().sum())
+[?2004l[?2004h>                 null_count = int(df[col].isnull().sum())
+[?2004l[?2004h>                 dtype = str(df[col].dtype)
+[?2004l[?2004h>                 columns_info.append({
+[?2004l[?2004h>                     "column_name": col,
+[?2004l[?2004h>                     "data_type": dtype,
+[?2004l[?2004h>                     "non_null_count": non_null_count,
+[?2004l[?2004h>                     "null_count": null_count,
+[?2004l[?2004h>                     "null_percentage": float(null_count / rows) if rows > 0 else 0.0
+[?2004l[?2004h>                 })
+[?2004l[?2004h>                 
+[?2004l[?2004h>             csv_profiles.append({
+[?2004l[?2004h>                 "file_path": fp,
+[?2004l[?2004h>                 "dataset_name": os.path.basename(fp),
+[?2004l[?2004h>                 "file_size_bytes": size,
+[?2004l[?2004h>                 "row_count": rows,
+[?2004l[?2004h>                 "column_count": cols,
+[?2004l[?2004h>                 "columns": columns_info
+[?2004l[?2004h>             })
+[?2004l[?2004h>         elif ext in [".png", ".jpg", ".jpeg"]:
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 with Image.open(fp) as img:
+[?2004l[?2004h>                     image_stats.append({
+[?2004l[?2004h>                         "file_path": fp,
+[?2004l[?2004h>                         "format": img.format,
+[?2004l[?2004h>                         "file_size_bytes": size,
+[?2004l[?2004h>                         "width": img.width,
+[?2004l[?2004h>                         "height": img.height,
+[?2004l[?2004h>                         "mode": img.mode
+[?2004l[?2004h>                     })
+[?2004l[?2004h>             except Exception as e:
+[?2004l[?2004h>                 pass
+[?2004l[?2004h> 
+[?2004l[?2004h> # Summarize image profile
+[?2004l[?2004h> if image_stats:
+[?2004l[?2004h>     formats = dict(Counter(img["format"] for img in image_stats))
+[?2004l[?2004h>     modes = dict(Counter(img["mode"] for img in image_stats))
+[?2004l[?2004h>     resolutions = dict(Counter(f"{img['width']}x{img['height']}" for img in image_stats))
+[?2004l[?2004h>     avg_img_size = float(sum(img["file_size_bytes"] for img in image_stats) / len(image_stats))
+[?2004l[?2004h>     min_img_size = min(img["file_size_bytes"] for img in image_stats)
+[?2004l[?2004h>     max_img_size = max(img["file_size_bytes"] for img in image_stats)
+[?2004l[?2004h>     
+[?2004l[?2004h>     image_profile = {
+[?2004l[?2004h>         "total_images": len(image_stats),
+[?2004l[?2004h>         "formats_distribution": formats,
+[?2004l[?2004h>         "modes_distribution": modes,
+[?2004l[?2004h>         "resolutions_distribution": resolutions,
+[?2004l[?2004h>         "average_size_bytes": avg_img_size,
+[?2004l[?2004h>         "min_size_bytes": min_img_size,
+[?2004l[?2004h>         "max_size_bytes": max_img_size
+[?2004l[?2004h>     }
+[?2004l[?2004h> else:
+[?2004l[?2004h>     image_profile = {}
+[?2004l[?2004h> 
+[?2004l[?2004h> inventory = {
+[?2004l[?2004h>     "total_files": total_files,
+[?2004l[?2004h>     "total_size_bytes": total_size,
+[?2004l[?2004h>     "file_types_counts": file_types,
+[?2004l[?2004h>     "csv_profiles": csv_profiles,
+[?2004l[?2004h>     "image_profile": image_profile
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> with open("/workspace/dataset_readiness_inventory.json", "w") as f:
+[?2004l[?2004h>     json.dump(inventory, f, indent=2)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Inventory generated successfully!")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@21f1ffd83ae4:/workspace# python3 /workspace/generate_inventory.py
+[?2004lInventory generated successfully!
+[?2004hroot@21f1ffd83ae4:/workspace# cat /workspace/dataset_file_summary.csv
+[?2004lfile_type,count,total_size_bytes
+.csv,2,25339047
+.jpg,819,33580343
+.png,819,41343670
+[?2004hroot@21f1ffd83ae4:/workspace# head -n 50 /workspace/dataset_readiness_inventory.json
+[?2004l{
+  "total_files": 1640,
+  "total_size_bytes": 100263060,
+  "file_types_counts": {
+    ".csv": 2,
+    ".png": 819,
+    ".jpg": 819
+  },
+  "csv_profiles": [
+    {
+      "file_path": "/workspace/data/hotel/hotel_bookings.csv",
+      "dataset_name": "hotel_bookings.csv",
+      "file_size_bytes": 16855599,
+      "row_count": 119390,
+      "column_count": 32,
+      "columns": [
+        {
+          "column_name": "hotel",
+          "data_type": "object",
+          "non_null_count": 119390,
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "column_name": "is_canceled",
+          "data_type": "int64",
+          "non_null_count": 119390,
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "column_name": "lead_time",
+          "data_type": "int64",
+          "non_null_count": 119390,
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "column_name": "arrival_date_year",
+          "data_type": "int64",
+          "non_null_count": 119390,
+          "null_count": 0,
+          "null_percentage": 0.0
+        },
+        {
+          "column_name": "arrival_date_month",
+          "data_type": "object",
+          "non_null_count": 119390,
+          "null_count": 0,
+          "null_percentage": 0.0
+[?2004hroot@21f1ffd83ae4:/workspace# tail -n 30 /workspace/dataset_readiness_inventory.json
+[?2004l          "null_percentage": 0.0005960998041386358
+        },
+        {
+          "column_name": "Class Name",
+          "data_type": "object",
+          "non_null_count": 23472,
+          "null_count": 14,
+          "null_percentage": 0.0005960998041386358
+        }
+      ]
+    }
+  ],
+  "image_profile": {
+    "total_images": 1638,
+    "formats_distribution": {
+      "PNG": 819,
+      "JPEG": 819
+    },
+    "modes_distribution": {
+      "RGBA": 819,
+      "RGB": 819
+    },
+    "resolutions_distribution": {
+      "256x256": 1638
+    },
+    "average_size_bytes": 45741.155677655675,
+    "min_size_bytes": 16486,
+    "max_size_bytes": 88846
+  }
+}[?2004hroot@21f1ffd83ae4:/workspace# ls -la /workspace
+[?2004ltotal 32
+drwxr-xr-x 1 root root 4096 May 30 02:56 .
+drwxr-xr-x 1 root root 4096 May 30 02:55 ..
+drwxr-xr-x 5 root root 4096 May 30 02:38 data
+-rw-r--r-- 1 root root   85 May 30 02:56 dataset_file_summary.csv
+-rw-r--r-- 1 root root 9479 May 30 02:56 dataset_readiness_inventory.json
+-rw-r--r-- 1 root root 3210 May 30 02:56 generate_inventory.py
+[?2004hroot@21f1ffd83ae4:/workspace# rm /workspace/generate_inventory.py && ls -la /workspace
+[?2004ltotal 28
+drwxr-xr-x 1 root root 4096 May 30 02:56 .
+drwxr-xr-x 1 root root 4096 May 30 02:55 ..
+drwxr-xr-x 5 root root 4096 May 30 02:38 data
+-rw-r--r-- 1 root root   85 May 30 02:56 dataset_file_summary.csv
+-rw-r--r-- 1 root root 9479 May 30 02:56 dataset_readiness_inventory.json
+[?2004hroot@21f1ffd83ae4:/workspace# 

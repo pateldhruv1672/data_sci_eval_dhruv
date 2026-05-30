@@ -1,0 +1,39 @@
+{
+    "id": "7974c3e4-069c-4c28-9e96-5fbb8895b71a",
+    "started_at": "2026-05-29T19:40:14.264854",
+    "updated_at": "2026-05-29T19:41:45.293760",
+    "finished_at": "2026-05-29T19:41:45.293760",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "terminus-2__gemini-3.5-flash__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "task-01-hotel-cancellation-segme__2bsx94H"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 154141,
+        "n_cache_tokens": 52750,
+        "n_output_tokens": 10026,
+        "cost_usd": 0.25023300000000004
+    }
+}

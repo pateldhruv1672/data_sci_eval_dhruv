@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1780109060.1620169,
+            "stop": 1780109060.9650056
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.5842635830000518,
+                "start": 1780109060.3665133,
+                "stop": 1780109060.9649343,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": ">   def test_outputs(): compare_json(WORK/'data_quality_report.json', expected())\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:352: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nactual_path = PosixPath('/workspace/data_quality_report.json')\nexpected = {'arrival_date_max': '2017-08-31', 'arrival_date_min': '2015-07-01', 'column_count': 32, 'columns': ['hotel', 'is_canceled', 'lead_time', 'arrival_date_year', 'arrival_date_month', 'arrival_date_week_number', ...], ...}\ntol = 0.0001\n\n    def compare_json(actual_path, expected, tol=1e-4):\n        actual_path = Path(actual_path)\n        if not actual_path.exists():\n            _score('artifacts_present', 0); _fail(f'Missing required JSON artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]\n        _score('artifacts_present', 1)\n        try:\n            actual = json.loads(actual_path.read_text(encoding='utf-8'))\n        except Exception as e:\n            _score('schema_coverage', 0); _fail(f'{actual_path.name}: invalid JSON: {e}'); write_component_scores(); assert False, FAILURES[-1]\n        exp_leaves = _flatten_json(expected)\n        act_leaves = _flatten_json(actual)\n        # Ignore pure provenance fields as optional metadata; they are useful but not DS correctness.\n        optional_keys = {'dataset','source_dataset','data_source'}\n        exp_leaves = [(p,v) for p,v in exp_leaves if _canon_name(p.split('.')[-1]) not in optional_keys]\n        act_by_key = {}\n        for p,v in act_leaves:\n            last = re.sub(r'\\[\\d+\\]','',p.split('.')[-1])\n            act_by_key.setdefault(_canon_name(last), []).append((p,v))\n            act_by_key.setdefault(_canon_name(p), []).append((p,v))\n        matched = num_total = num_ok = cat_total = cat_ok = 0\n        for ep, ev in exp_leaves:\n            last = re.sub(r'\\[\\d+\\]','',ep.split('.')[-1])\n            keys = [_canon_name(last), _canon_name(ep)]\n            candidates = []\n            for k in keys:\n                candidates.extend(act_by_key.get(k, []))\n            # fallback: compare any leaf with same canonical suffix\n            if not candidates:\n                epcanon = _canon_name(ep)\n                candidates = [(p,v) for p,v in act_leaves if _canon_name(p).endswith(epcanon) or epcanon.endswith(_canon_name(p))]\n            ok = False\n            if isinstance(ev, (int,float,np.integer,np.floating)) and not isinstance(ev, bool):\n                num_total += 1\n                for _, av in candidates:\n                    if assert_close(av, ev, tol): ok = True; break\n                if ok: num_ok += 1\n            else:\n                cat_total += 1\n                for _, av in candidates:\n                    if _text_norm(av) == _text_norm(ev): ok = True; break\n                if ok: cat_ok += 1\n            if ok: matched += 1\n            else: _fail(f'{actual_path.name}: did not find expected value for {ep}={ev}')\n        coverage = matched / max(1, len(exp_leaves))\n        num_score = num_ok / num_total if num_total else 1.0\n        cat_score = cat_ok / cat_total if cat_total else 1.0\n        _score('schema_coverage', coverage)\n        _score('row_set_correctness', coverage)\n        _score('numeric_correctness', num_score)\n        _score('categorical_correctness', cat_score)\n        _score('semantic_correctness', coverage)\n        # JSON summaries are secondary artifacts. Require most fields and numeric values, but do\n        # not fail solely because the model nested fields differently or added extra keys.\n        if coverage < 0.80 or num_score < 0.90:\n            write_component_scores()\n>           assert False, '; '.join(FAILURES[-5:])\nE           AssertionError: data_quality_report.json: did not find expected value for columns[27]=adr; data_quality_report.json: did not find expected value for columns[28]=required_car_parking_spaces; data_quality_report.json: did not find expected value for columns[29]=total_of_special_requests; data_quality_report.json: did not find expected value for columns[30]=reservation_status; data_quality_report.json: did not find expected value for columns[31]=reservation_status_date\nE           assert False\n\n/tests/test_outputs.py:322: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

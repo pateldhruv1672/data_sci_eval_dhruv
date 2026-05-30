@@ -1,0 +1,106 @@
+{
+    "id": "ec9fd84d-a76d-42a0-8db3-c5b1ba227527",
+    "task_name": "task-03-hotel-data-quality-contract",
+    "trial_name": "task-03-hotel-data-quality-contr__EBCK8C8",
+    "trial_uri": "file:///Users/dhruv/SJSU/abundant/data_sci_eval_dhruv/logs/task-03-hotel-data-quality-contract/work/nop_trial_1/jobs/2026-05-29__22-37-08/task-03-hotel-data-quality-contr__EBCK8C8",
+    "task_id": {
+        "path": "/Users/dhruv/SJSU/abundant/data_sci_eval_dhruv/samples/task-03-hotel-data-quality-contract"
+    },
+    "source": null,
+    "task_checksum": "04c213a2f50835b05891b323c468fd57fac5f956f28a5497e77da19e8c1dc0de",
+    "config": {
+        "task": {
+            "path": "/Users/dhruv/SJSU/abundant/data_sci_eval_dhruv/samples/task-03-hotel-data-quality-contract",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task-03-hotel-data-quality-contr__EBCK8C8",
+        "trials_dir": "jobs/2026-05-29__22-37-08",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {},
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "3e7bbb5e-0ad1-41de-a9ba-dbab03fcd068"
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-05-30T05:37:10.186723Z",
+    "finished_at": "2026-05-30T05:37:20.655117Z",
+    "environment_setup": {
+        "started_at": "2026-05-30T05:37:10.221521Z",
+        "finished_at": "2026-05-30T05:37:17.151535Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-05-30T05:37:17.151740Z",
+        "finished_at": "2026-05-30T05:37:17.151872Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-05-30T05:37:17.152247Z",
+        "finished_at": "2026-05-30T05:37:17.152320Z"
+    },
+    "verifier": {
+        "started_at": "2026-05-30T05:37:17.433229Z",
+        "finished_at": "2026-05-30T05:37:18.579793Z"
+    },
+    "step_results": null
+}

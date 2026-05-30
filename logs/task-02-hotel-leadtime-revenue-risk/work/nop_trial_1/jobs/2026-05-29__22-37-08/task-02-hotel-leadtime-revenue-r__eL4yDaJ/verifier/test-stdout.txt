@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5, anyio-4.13.0
+collecting ... collected 1 item
+
+../tests/test_outputs.py::test_outputs FAILED                            [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_outputs _________________________________
+
+    def test_outputs():
+>       out, summary = expected(); compare_csv(WORK/'lead_time_risk.csv', out, key_cols=['hotel','lead_time_band']); compare_json(WORK/'lead_time_summary.json', summary)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual_path = PosixPath('/workspace/lead_time_risk.csv')
+expected_df =           hotel lead_time_band  ...     avg_adr  gross_room_value
+0    City Hotel          00-07  ...  101.915930     ...  106.844614        5073264.65
+9  Resort Hotel       181-plus  ...   90.937708        4449584.58
+
+[10 rows x 8 columns]
+key_cols = ['hotel', 'lead_time_band'], float_tol = 0.0001
+
+    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):
+        actual_path = Path(actual_path)
+        if not actual_path.exists():
+>           _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: Missing required CSV artifact: lead_time_risk.csv
+E           assert False
+
+/tests/test_outputs.py:215: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_outputs - AssertionError: Missing requi...
+============================== 1 failed in 0.46s ===============================

@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1780108714.9313793,
+            "stop": 1780108715.5879166
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.36659283300000567,
+                "start": 1780108715.1198416,
+                "stop": 1780108715.5877645,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n>       q1,q2,q3,final=expected(); compare_csv(WORK/'q1_department_health.csv',q1,key_cols=['Department Name']); compare_csv(WORK/'q2_low_recommendation_classes.csv',q2,key_cols=['Department Name','Class Name']); compare_csv(WORK/'q3_department_complaint_keywords.csv',q3,key_cols=['Department Name','keyword']); compare_json(WORK/'final_merchandising_audit.json',final)\n                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:351: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nactual_path = PosixPath('/workspace/q1_department_health.csv')\nexpected_df =   Department Name  n_reviews  ...  recommendation_rate  negative_signal_rate\n0           Trend        119  ...        ...            0.513545\n5         Bottoms       3799  ...             0.851277              0.451171\n\n[6 rows x 5 columns]\nkey_cols = ['Department Name'], float_tol = 0.0001\n\n    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):\n        actual_path = Path(actual_path)\n        if not actual_path.exists():\n>           _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]\n                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AssertionError: Missing required CSV artifact: q1_department_health.csv\nE           assert False\n\n/tests/test_outputs.py:215: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

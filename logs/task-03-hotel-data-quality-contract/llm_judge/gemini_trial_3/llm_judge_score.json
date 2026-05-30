@@ -1,0 +1,44 @@
+{
+  "status": "completed",
+  "overall_score": 0.6,
+  "pass_boolean": false,
+  "artifact_compliance": 0.5,
+  "numeric_correctness": 0.8,
+  "evidence_grounding": 0.8,
+  "reasoning_completeness": 0.7,
+  "data_science_validity": 0.8,
+  "primary_failure_mode": "schema_mismatch",
+  "strengths": [
+    "Correctly calculated all required metrics including row counts, duplicate counts, and date ranges.",
+    "Successfully identified the negative ADR row and zero-guest bookings."
+  ],
+  "weaknesses": [
+    "Used 'column_names' and 'exact_column_names' instead of the expected 'columns' key in the JSON schema, causing verifier failure."
+  ],
+  "rationale": "The agent successfully performed the data quality audit and calculated all metrics accurately. However, it named the column list key 'column_names' instead of 'columns', which led to a verifier failure.",
+  "raw_output": "{\n  \"status\": \"completed\",\n  \"overall_score\": 0.6,\n  \"pass_boolean\": false,\n  \"artifact_compliance\": 0.5,\n  \"numeric_correctness\": 0.8,\n  \"evidence_grounding\": 0.8,\n  \"reasoning_completeness\": 0.7,\n  \"data_science_validity\": 0.8,\n  \"primary_failure_mode\": \"schema_mismatch\",\n  \"strengths\": [\n    \"Correctly calculated all required metrics including row counts, duplicate counts, and date ranges.\",\n    \"Successfully identified the negative ADR row and zero-guest bookings.\"\n  ],\n  \"weaknesses\": [\n    \"Used 'column_names' and 'exact_column_names' instead of the expected 'columns' key in the JSON schema, causing verifier failure.\"\n  ],\n  \"rationale\": \"The agent successfully performed the data quality audit and calculated all metrics accurately. However, it named the column list key 'column_names' instead of 'columns', which led to a verifier failure.\"\n}",
+  "model": "gemini/gemini-3.5-flash",
+  "task": "task-03-hotel-data-quality-contract",
+  "trial": 3,
+  "deterministic_reward": "0",
+  "context_paths": {
+    "verifier_stdout_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-03-hotel-data-quality-contract/work/gemini_trial_3/jobs/2026-05-29__19-43-07/task-03-hotel-data-quality-contr__DYheGj2/verifier/test-stdout.txt",
+    "pane_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-03-hotel-data-quality-contract/work/gemini_trial_3/jobs/2026-05-29__19-43-07/task-03-hotel-data-quality-contr__DYheGj2/agent/terminus_2.pane",
+    "trajectory_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-03-hotel-data-quality-contract/work/gemini_trial_3/jobs/2026-05-29__19-43-07/task-03-hotel-data-quality-contr__DYheGj2/agent/trajectory.json"
+  },
+  "summary_row": {
+    "task": "task-03-hotel-data-quality-contract",
+    "trial": 3,
+    "deterministic_reward": "0",
+    "cmd_status": "0",
+    "overall_score": 0.6,
+    "judge_pass": false,
+    "artifact_compliance": 0.5,
+    "numeric_correctness": 0.8,
+    "evidence_grounding": 0.8,
+    "reasoning_completeness": 0.7,
+    "data_science_validity": 0.8,
+    "primary_failure_mode": "schema_mismatch",
+    "judge_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-03-hotel-data-quality-contract/llm_judge/gemini_trial_3/llm_judge_score.json"
+  }
+}

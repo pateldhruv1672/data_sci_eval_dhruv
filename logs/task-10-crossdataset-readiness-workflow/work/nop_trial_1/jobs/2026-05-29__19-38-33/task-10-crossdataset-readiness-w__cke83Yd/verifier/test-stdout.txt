@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5, anyio-4.13.0
+collecting ... collected 1 item
+
+../tests/test_outputs.py::test_outputs FAILED                            [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_outputs _________________________________
+
+    def test_outputs():
+>       inv,table=expected(); compare_json(WORK/'dataset_readiness_inventory.json',inv); compare_csv(WORK/'dataset_file_summary.csv',table,key_cols=['file_type'])
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:349: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual_path = PosixPath('/workspace/dataset_readiness_inventory.json')
+expected = {'csv_count': 2, 'csv_profiles': [{'column_names': ['Unnamed: 0', 'Clothing ID', 'Age', 'Title', 'Review Text', 'Ratin...ed': ['hotel-booking-demand', 'womens-ecommerce-clothing-reviews', 'pokemon-images-dataset'], 'image_count': 1638, ...}
+tol = 0.0001
+
+    def compare_json(actual_path, expected, tol=1e-4):
+        actual_path = Path(actual_path)
+        if not actual_path.exists():
+>           _score('artifacts_present', 0); _fail(f'Missing required JSON artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]
+                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: Missing required JSON artifact: dataset_readiness_inventory.json
+E           assert False
+
+/tests/test_outputs.py:271: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_outputs - AssertionError: Missing requi...
+============================== 1 failed in 0.52s ===============================

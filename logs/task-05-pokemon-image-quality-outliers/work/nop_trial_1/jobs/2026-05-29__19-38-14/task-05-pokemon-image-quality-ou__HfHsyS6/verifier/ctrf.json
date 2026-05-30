@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1780108700.874573,
+            "stop": 1780108702.291782
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 1.1538159590000063,
+                "start": 1780108701.1143954,
+                "stop": 1780108702.2916722,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n>       out,s=expected(); compare_csv(WORK/'image_quality_outliers.csv', out, key_cols=['outlier_type','relative_path']); compare_json(WORK/'image_quality_summary.json', s)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:349: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nactual_path = PosixPath('/workspace/image_quality_outliers.csv')\nexpected_df =    outlier_type  ... aspect_ratio\n0       darkest  ...          1.0\n1       darkest  ...          1.0\n2       darkest ... brightest  ...          1.0\n18    brightest  ...          1.0\n19    brightest  ...          1.0\n\n[20 rows x 7 columns]\nkey_cols = ['outlier_type', 'relative_path'], float_tol = 0.0001\n\n    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):\n        actual_path = Path(actual_path)\n        if not actual_path.exists():\n>           _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]\n                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AssertionError: Missing required CSV artifact: image_quality_outliers.csv\nE           assert False\n\n/tests/test_outputs.py:216: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

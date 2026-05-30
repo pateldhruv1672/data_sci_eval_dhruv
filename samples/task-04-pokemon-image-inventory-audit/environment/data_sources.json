@@ -1,0 +1,15 @@
+{
+  "task_id": "task-04-pokemon-image-inventory-audit",
+  "dataset_keys": [
+    "pokemon"
+  ],
+  "datasets": {
+    "pokemon": {
+      "slug": "kvpratama/pokemon-images-dataset",
+      "name": "Pokemon Images Dataset",
+      "type": "image",
+      "files_hint": "819 image files",
+      "notes": "Public Kaggle image dataset. Used as downloaded; no generated images or labels."
+    }
+  }
+}

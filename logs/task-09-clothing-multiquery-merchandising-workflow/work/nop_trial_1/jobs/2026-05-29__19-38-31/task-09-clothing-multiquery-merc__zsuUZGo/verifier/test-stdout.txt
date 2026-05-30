@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5, anyio-4.13.0
+collecting ... collected 1 item
+
+../tests/test_outputs.py::test_outputs FAILED                            [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_outputs _________________________________
+
+    def test_outputs():
+>       q1,q2,q3,final=expected(); compare_csv(WORK/'q1_department_health.csv',q1,key_cols=['Department Name']); compare_csv(WORK/'q2_low_recommendation_classes.csv',q2,key_cols=['Department Name','Class Name']); compare_csv(WORK/'q3_department_complaint_keywords.csv',q3,key_cols=['Department Name','keyword']); compare_json(WORK/'final_merchandising_audit.json',final)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:351: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual_path = PosixPath('/workspace/q1_department_health.csv')
+expected_df =   Department Name  n_reviews  ...  recommendation_rate  negative_signal_rate
+0           Trend        119  ...        ...            0.513545
+5         Bottoms       3799  ...             0.851277              0.451171
+
+[6 rows x 5 columns]
+key_cols = ['Department Name'], float_tol = 0.0001
+
+    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):
+        actual_path = Path(actual_path)
+        if not actual_path.exists():
+>           _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: Missing required CSV artifact: q1_department_health.csv
+E           assert False
+
+/tests/test_outputs.py:215: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_outputs - AssertionError: Missing requi...
+============================== 1 failed in 0.66s ===============================

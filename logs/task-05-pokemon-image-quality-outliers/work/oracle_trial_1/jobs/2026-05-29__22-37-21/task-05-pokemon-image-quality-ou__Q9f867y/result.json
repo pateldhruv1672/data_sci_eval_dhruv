@@ -1,0 +1,106 @@
+{
+    "id": "c7644ce8-1355-45dd-9ee8-3d6ab06bde94",
+    "task_name": "task-05-pokemon-image-quality-outliers",
+    "trial_name": "task-05-pokemon-image-quality-ou__Q9f867y",
+    "trial_uri": "file:///Users/dhruv/SJSU/abundant/data_sci_eval_dhruv/logs/task-05-pokemon-image-quality-outliers/work/oracle_trial_1/jobs/2026-05-29__22-37-21/task-05-pokemon-image-quality-ou__Q9f867y",
+    "task_id": {
+        "path": "/Users/dhruv/SJSU/abundant/data_sci_eval_dhruv/samples/task-05-pokemon-image-quality-outliers"
+    },
+    "source": null,
+    "task_checksum": "67095e4e6994cfa34021abaa8c1bdcacfa89fa7100d64eae91ddb8e07909344b",
+    "config": {
+        "task": {
+            "path": "/Users/dhruv/SJSU/abundant/data_sci_eval_dhruv/samples/task-05-pokemon-image-quality-outliers",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task-05-pokemon-image-quality-ou__Q9f867y",
+        "trials_dir": "jobs/2026-05-29__22-37-21",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {},
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "844c9db1-e64e-40c9-9b51-4ec49b32431e"
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-05-30T05:37:22.617655Z",
+    "finished_at": "2026-05-30T05:37:34.964553Z",
+    "environment_setup": {
+        "started_at": "2026-05-30T05:37:22.890168Z",
+        "finished_at": "2026-05-30T05:37:29.288021Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-05-30T05:37:29.288200Z",
+        "finished_at": "2026-05-30T05:37:29.288293Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-05-30T05:37:29.288480Z",
+        "finished_at": "2026-05-30T05:37:31.103893Z"
+    },
+    "verifier": {
+        "started_at": "2026-05-30T05:37:31.303857Z",
+        "finished_at": "2026-05-30T05:37:33.141679Z"
+    },
+    "step_results": null
+}

@@ -1,0 +1,13 @@
+{
+  "artifacts_present": 1.0,
+  "categorical_correctness": 0.269231,
+  "failures": [
+    "q1_monthly_hotel_kpis.csv: numeric correctness 0.038 below threshold",
+    "q1_monthly_hotel_kpis.csv: categorical/path correctness 0.269 below threshold"
+  ],
+  "numeric_correctness": 0.038462,
+  "overall": 0.590385,
+  "row_set_correctness": 1.0,
+  "schema_coverage": 1.0,
+  "semantic_correctness": 0.038462
+}

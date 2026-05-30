@@ -1,0 +1,31 @@
+{
+  "artifacts_present": 1.0,
+  "categorical_correctness": 0.0,
+  "failures": [
+    "data_quality_report.json: did not find expected value for source_file=hotel_bookings.csv",
+    "data_quality_report.json: did not find expected value for duplicate_full_rows=31994",
+    "data_quality_report.json: did not find expected value for negative_adr_rows=1",
+    "data_quality_report.json: did not find expected value for arrival_date_min=2015-07-01",
+    "data_quality_report.json: did not find expected value for arrival_date_max=2017-08-31",
+    "data_quality_report.json: did not find expected value for columns[0]=hotel",
+    "data_quality_report.json: did not find expected value for columns[1]=is_canceled",
+    "data_quality_report.json: did not find expected value for columns[2]=lead_time",
+    "data_quality_report.json: did not find expected value for columns[3]=arrival_date_year",
+    "data_quality_report.json: did not find expected value for columns[4]=arrival_date_month",
+    "data_quality_report.json: did not find expected value for columns[5]=arrival_date_week_number",
+    "data_quality_report.json: did not find expected value for columns[6]=arrival_date_day_of_month",
+    "data_quality_report.json: did not find expected value for columns[7]=stays_in_weekend_nights",
+    "data_quality_report.json: did not find expected value for columns[8]=stays_in_week_nights",
+    "data_quality_report.json: did not find expected value for columns[9]=adults",
+    "data_quality_report.json: did not find expected value for columns[10]=children",
+    "data_quality_report.json: did not find expected value for columns[11]=babies",
+    "data_quality_report.json: did not find expected value for columns[12]=meal",
+    "data_quality_report.json: did not find expected value for columns[13]=country",
+    "data_quality_report.json: did not find expected value for columns[14]=market_segment"
+  ],
+  "numeric_correctness": 0.888889,
+  "overall": 0.587422,
+  "row_set_correctness": 0.301887,
+  "schema_coverage": 0.301887,
+  "semantic_correctness": 0.301887
+}

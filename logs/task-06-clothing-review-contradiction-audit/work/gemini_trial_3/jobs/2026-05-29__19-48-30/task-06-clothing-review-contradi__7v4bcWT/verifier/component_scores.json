@@ -1,0 +1,15 @@
+{
+  "artifacts_present": 1.0,
+  "categorical_correctness": 0.333333,
+  "failures": [
+    "contradiction_summary.csv: missing semantically required columns ['Division Name', 'Department Name', 'Class Name', 'cases', 'avg_rating']; present columns=['contradiction_type', 'count', 'percentage_of_contradictions', 'percentage_of_total_reviews']",
+    "contradiction_summary.csv: row count expected 57, got 3",
+    "contradiction_summary.csv: missing key columns for row alignment: ['Division Name', 'Department Name', 'Class Name']",
+    "contradiction_summary.csv: categorical/path correctness 0.333 below threshold"
+  ],
+  "numeric_correctness": 1.0,
+  "overall": 0.575,
+  "row_set_correctness": 0.0,
+  "schema_coverage": 0.166667,
+  "semantic_correctness": 0.333333
+}

@@ -1,0 +1,15 @@
+{
+  "artifacts_present": 1.0,
+  "categorical_correctness": 0.914286,
+  "failures": [
+    "data_quality_report.json: did not find expected value for source_file=hotel_bookings.csv",
+    "data_quality_report.json: did not find expected value for duplicate_full_rows=31994",
+    "data_quality_report.json: did not find expected value for arrival_date_min=2015-07-01",
+    "data_quality_report.json: did not find expected value for arrival_date_max=2017-08-31"
+  ],
+  "numeric_correctness": 0.944444,
+  "overall": 0.944573,
+  "row_set_correctness": 0.924528,
+  "schema_coverage": 0.924528,
+  "semantic_correctness": 0.924528
+}

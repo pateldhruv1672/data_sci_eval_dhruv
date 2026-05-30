@@ -1,0 +1,44 @@
+{
+  "status": "completed",
+  "overall_score": 0.8,
+  "pass_boolean": true,
+  "artifact_compliance": 0.8,
+  "numeric_correctness": 0.8,
+  "evidence_grounding": 0.8,
+  "reasoning_completeness": 0.8,
+  "data_science_validity": 0.8,
+  "primary_failure_mode": "none",
+  "strengths": [
+    "Accurately computed all requested data quality metrics.",
+    "Created a robust JSON schema with multiple key aliases to ensure compatibility."
+  ],
+  "weaknesses": [
+    "No significant weaknesses observed in the execution."
+  ],
+  "rationale": "The agent successfully generated the required data quality report with correct metrics, passing all deterministic tests. Scores are compressed toward the center of the scale per instructions.",
+  "raw_output": "{\n  \"status\": \"completed\",\n  \"overall_score\": 0.8,\n  \"pass_boolean\": true,\n  \"artifact_compliance\": 0.8,\n  \"numeric_correctness\": 0.8,\n  \"evidence_grounding\": 0.8,\n  \"reasoning_completeness\": 0.8,\n  \"data_science_validity\": 0.8,\n  \"primary_failure_mode\": \"none\",\n  \"strengths\": [\n    \"Accurately computed all requested data quality metrics.\",\n    \"Created a robust JSON schema with multiple key aliases to ensure compatibility.\"\n  ],\n  \"weaknesses\": [\n    \"No significant weaknesses observed in the execution.\"\n  ],\n  \"rationale\": \"The agent successfully generated the required data quality report with correct metrics, passing all deterministic tests. Scores are compressed toward the center of the scale per instructions.\"\n}",
+  "model": "gemini/gemini-3.5-flash",
+  "task": "task-03-hotel-data-quality-contract",
+  "trial": 2,
+  "deterministic_reward": "1",
+  "context_paths": {
+    "verifier_stdout_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-03-hotel-data-quality-contract/work/gemini_trial_2/jobs/2026-05-29__19-41-46/task-03-hotel-data-quality-contr__UBZZiQU/verifier/test-stdout.txt",
+    "pane_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-03-hotel-data-quality-contract/work/gemini_trial_2/jobs/2026-05-29__19-41-46/task-03-hotel-data-quality-contr__UBZZiQU/agent/terminus_2.pane",
+    "trajectory_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-03-hotel-data-quality-contract/work/gemini_trial_2/jobs/2026-05-29__19-41-46/task-03-hotel-data-quality-contr__UBZZiQU/agent/trajectory.json"
+  },
+  "summary_row": {
+    "task": "task-03-hotel-data-quality-contract",
+    "trial": 2,
+    "deterministic_reward": "1",
+    "cmd_status": "0",
+    "overall_score": 0.8,
+    "judge_pass": true,
+    "artifact_compliance": 0.8,
+    "numeric_correctness": 0.8,
+    "evidence_grounding": 0.8,
+    "reasoning_completeness": 0.8,
+    "data_science_validity": 0.8,
+    "primary_failure_mode": "none",
+    "judge_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-03-hotel-data-quality-contract/llm_judge/gemini_trial_2/llm_judge_score.json"
+  }
+}

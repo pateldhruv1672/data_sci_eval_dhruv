@@ -1,0 +1,13 @@
+{
+  "artifacts_present": 1.0,
+  "categorical_correctness": 1.0,
+  "failures": [
+    "q1_department_health.csv: missing semantically required columns ['n_reviews']; present columns=['Department Name', 'review_count', 'average_rating', 'recommendation_rate', 'negative_signal_rate_rating_2', 'negative_signal_rate_rating_3', 'negative_signal_rate_rec_0', 'department', 'review count', 'count', 'average rating', 'rating', 'recommendation rate', 'negative-signal rate', 'negative_signal_rate']",
+    "q1_department_health.csv: numeric correctness 0.667 below threshold"
+  ],
+  "numeric_correctness": 0.666667,
+  "overall": 0.853333,
+  "row_set_correctness": 1.0,
+  "schema_coverage": 0.8,
+  "semantic_correctness": 0.666667
+}

@@ -1,0 +1,106 @@
+{
+    "id": "807ab0d4-7db4-4413-a66a-b3bb27cda185",
+    "task_name": "task-03-hotel-data-quality-contract",
+    "trial_name": "task-03-hotel-data-quality-contr__2ecakLQ",
+    "trial_uri": "file:///Users/dhruv/SJSU/abundant/data_sci_eval_dhruv/logs/task-03-hotel-data-quality-contract/work/oracle_trial_1/jobs/2026-05-29__22-36-52/task-03-hotel-data-quality-contr__2ecakLQ",
+    "task_id": {
+        "path": "/Users/dhruv/SJSU/abundant/data_sci_eval_dhruv/samples/task-03-hotel-data-quality-contract"
+    },
+    "source": null,
+    "task_checksum": "04c213a2f50835b05891b323c468fd57fac5f956f28a5497e77da19e8c1dc0de",
+    "config": {
+        "task": {
+            "path": "/Users/dhruv/SJSU/abundant/data_sci_eval_dhruv/samples/task-03-hotel-data-quality-contract",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "task-03-hotel-data-quality-contr__2ecakLQ",
+        "trials_dir": "jobs/2026-05-29__22-36-52",
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "oracle",
+            "import_path": null,
+            "model_name": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "kwargs": {},
+            "env": {},
+            "mcp_servers": []
+        },
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "env": {},
+            "kwargs": {}
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "env": {},
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "job_id": "8d9ac2b3-4899-4594-80e8-f665ed1f99d1"
+    },
+    "agent_info": {
+        "name": "oracle",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "exception_info": null,
+    "started_at": "2026-05-30T05:36:54.132355Z",
+    "finished_at": "2026-05-30T05:37:08.040512Z",
+    "environment_setup": {
+        "started_at": "2026-05-30T05:36:54.169987Z",
+        "finished_at": "2026-05-30T05:37:03.968795Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-05-30T05:37:03.969077Z",
+        "finished_at": "2026-05-30T05:37:03.969209Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-05-30T05:37:03.969405Z",
+        "finished_at": "2026-05-30T05:37:04.881114Z"
+    },
+    "verifier": {
+        "started_at": "2026-05-30T05:37:05.091178Z",
+        "finished_at": "2026-05-30T05:37:06.072328Z"
+    },
+    "step_results": null
+}

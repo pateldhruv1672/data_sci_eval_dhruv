@@ -1,0 +1,15 @@
+{
+  "task_id": "task-07-clothing-keyword-rating-gap",
+  "dataset_keys": [
+    "clothing"
+  ],
+  "datasets": {
+    "clothing": {
+      "slug": "nicapotato/womens-ecommerce-clothing-reviews",
+      "name": "Women's E-Commerce Clothing Reviews",
+      "type": "text+tabular",
+      "files_hint": "Womens Clothing E-Commerce Reviews.csv",
+      "notes": "Public Kaggle dataset with review text and structured metadata. Used without synthetic rows or derived splits."
+    }
+  }
+}

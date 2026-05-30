@@ -1,0 +1,31 @@
+{
+  "artifacts_present": 1.0,
+  "categorical_correctness": 0.041667,
+  "failures": [
+    "dataset_readiness_inventory.json: did not find expected value for datasets_used[0]=hotel-booking-demand",
+    "dataset_readiness_inventory.json: did not find expected value for datasets_used[1]=womens-ecommerce-clothing-reviews",
+    "dataset_readiness_inventory.json: did not find expected value for datasets_used[2]=pokemon-images-dataset",
+    "dataset_readiness_inventory.json: did not find expected value for total_files=1640",
+    "dataset_readiness_inventory.json: did not find expected value for csv_count=2",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].columns=11",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[0]=Unnamed: 0",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[1]=Clothing ID",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[2]=Age",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[3]=Title",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[4]=Review Text",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[5]=Rating",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[6]=Recommended IND",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[7]=Positive Feedback Count",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[8]=Division Name",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[9]=Department Name",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].column_names[10]=Class Name",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].top_null_columns.Title=3810",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].top_null_columns.Review Text=845",
+    "dataset_readiness_inventory.json: did not find expected value for csv_profiles[0].top_null_columns.Division Name=14"
+  ],
+  "numeric_correctness": 0.166667,
+  "overall": 0.2875,
+  "row_set_correctness": 0.083333,
+  "schema_coverage": 0.083333,
+  "semantic_correctness": 0.083333
+}

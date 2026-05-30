@@ -1,0 +1,606 @@
+[?2004hroot@6b1cbe0efd9d:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@6b1cbe0efd9d:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@6b1cbe0efd9d:/workspace# ls -la
+[?2004ltotal 12
+drwxr-xr-x 1 root root 4096 May 30 02:38 .
+drwxr-xr-x 1 root root 4096 May 30 02:50 ..
+drwxr-xr-x 3 root root 4096 May 30 02:38 data
+[?2004hroot@6b1cbe0efd9d:/workspace# ls -la data
+[?2004ltotal 12
+drwxr-xr-x 3 root root 4096 May 30 02:38 .
+drwxr-xr-x 1 root root 4096 May 30 02:38 ..
+drwxr-xr-x 2 root root 4096 May 30 02:36 clothing
+[?2004hroot@6b1cbe0efd9d:/workspace# ls -la data/clothing
+[?2004ltotal 8296
+drwxr-xr-x 2 root root    4096 May 30 02:36  .
+drwxr-xr-x 3 root root    4096 May 30 02:38  ..
+-rw-r--r-- 1 root root 8483448 May 30 02:36 'Womens Clothing E-Commerce Reviews.csv'
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv', nrows=5); print(df.columns); print(df.head())"
+[?2004lIndex(['Unnamed: 0', 'Clothing ID', 'Age', 'Title', 'Review Text', 'Rating',
+       'Recommended IND', 'Positive Feedback Count', 'Division Name',
+       'Department Name', 'Class Name'],
+      dtype='object')
+   Unnamed: 0  Clothing ID  Age                    Title  ... Positive Feedback Count   Division Name  Department Name  Class Name
+0           0          767   33                      NaN  ...                       0       Initmates         Intimate   Intimates
+1           1         1080   34                      NaN  ...                       4         General          Dresses     Dresses
+2           2         1077   60  Some major design flaws  ...                       0         General          Dresses     Dresses
+3           3         1049   50         My favorite buy!  ...                       0  General Petite          Bottoms       Pants
+4           4          847   47         Flattering shirt  ...                       6         General             Tops     Blouses
+
+[5 rows x 11 columns]
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv'); print(df[['Department Name', 'Class Name']].isna().sum()); print(df['Department Name'].value_counts(dropna=False))"
+[?2004lDepartment Name    14
+Class Name         14
+dtype: int64
+Department Name
+Tops        10468
+Dresses      6319
+Bottoms      3799
+Intimate     1735
+Jackets      1032
+Trend         119
+NaN            14
+Name: count, dtype: int64
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv'); print(df[df['Department Name'].isna() | df['Class Name'].isna()][['Department Name', 'Class Name']])"
+[?2004l      Department Name Class Name
+9444              NaN        NaN
+13767             NaN        NaN
+13768             NaN        NaN
+13787             NaN        NaN
+16216             NaN        NaN
+16221             NaN        NaN
+16223             NaN        NaN
+18626             NaN        NaN
+18671             NaN        NaN
+20088             NaN        NaN
+21532             NaN        NaN
+22997             NaN        NaN
+23006             NaN        NaN
+23011             NaN        NaN
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv'); print(df['Review Text'].isna().sum())"
+[?2004l845
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv'); df = df.dropna(subset=['Department Name', 'Class Name']); print(df.groupby(['Department Name', 'Class Name']).size())"
+[?2004lDepartment Name  Class Name    
+Bottoms          Casual bottoms       2
+                 Jeans             1147
+                 Pants             1388
+                 Shorts             317
+                 Skirts             945
+Dresses          Dresses           6319
+Intimate         Chemises             1
+                 Intimates          154
+                 Layering           146
+                 Legwear            165
+                 Lounge             691
+                 Sleep              228
+                 Swim               350
+Jackets          Jackets            704
+                 Outerwear          328
+Tops             Blouses           3097
+                 Fine gauge        1100
+                 Knits             4843
+                 Sweaters          1428
+Trend            Trend              119
+dtype: int64
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd, re
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> df = df.dropna(subset=['Department Name', 'Class Name'])
+[?2004l[?2004h> # We have 845 null Review Texts. Let's fillna with empty string
+[?2004l[?2004h> texts = df['Review Text'].fillna('').str.lower()
+[?2004l[?2004h> 
+[?2004l[?2004h> # Substring matching
+[?2004l[?2004h> sub_match = texts.apply(lambda x: any(kw in x for kw in ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']))
+[?2004l[?2004h> 
+[?2004l[?2004h> # Word boundary matching
+[?2004l[?2004h> kw_list = ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']
+[?2004l[?2004h> pattern = re.compile(r'\b(' + '|'.join(kw_list) + r')\b')
+[?2004l[?2004h> word_match = texts.apply(lambda x: bool(pattern.search(x)))
+[?2004l[?2004h> 
+[?2004l[?2004h> print('Substring matches:', sub_match.sum())
+[?2004l[?2004h> print('Word boundary matches:', word_match.sum())
+[?2004l[?2004h> "
+[?2004lSubstring matches: 8204
+Word boundary matches: 7253
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd, re
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> df = df.dropna(subset=['Department Name', 'Class Name'])
+[?2004l[?2004h> texts = df['Review Text'].fillna('').str.lower()
+[?2004l[?2004h> sub_match = texts.apply(lambda x: any(kw in x for kw in ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']))
+[?2004l[?2004h> kw_list = ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']
+[?2004l[?2004h> pattern = re.compile(r'\b(' + '|'.join(kw_list) + r')\b')
+[?2004l[?2004h> word_match = texts.apply(lambda x: bool(pattern.search(x)))
+[?2004l[?2004h> 
+[?2004l[?2004h> diff = df[sub_match & ~word_match]['Review Text'].head(10)
+[?2004l[?2004h> for i, t in enumerate(diff):
+[?2004l[?2004h>     print(f'{i}: {t[:100]}...')
+[?2004l[?2004h> "
+[?2004l0: I ordered this in carbon for store pick up, and had a ton of stuff (as always) to try on and used th...
+1: I'm 5"5' and 125 lbs. i ordered the s petite to make sure the length wasn't too long. i typically we...
+2: I bought this item from online... the fit on the model looked a little loose but when i got mine it ...
+3: Really cute piece, but it's huge. i ordered an xxs petite and it was unfortunately extremely wide an...
+4: This is the perfect summer dress. it can be dressed up or down. the quality of the linen fabric is v...
+5: After reading the previous reviews, i ordered a size larger. i am so glad i did it! it fits perfectl...
+6: It's ok, fit doesn't wow me because of my body. chest is too wide, hips look too narrow. drapes acro...
+7: I am obsessed with peplum down coats because the ones you usually see have no shape and are extremel...
+8: The stylist had me try this top on off the shoulders, but that was kind of snug, perhaps why it didn...
+9: Some reviewers found this skirt to be on the smaller side, but for me, it was big,,, too bad the sma...
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd, re
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> df = df.dropna(subset=['Department Name', 'Class Name'])
+[?2004l[?2004h> texts = df['Review Text'].fillna('').str.lower()
+[?2004l[?2004h> kws = ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']
+[?2004l[?2004h> for idx in df[sub_match & ~word_match].index[:10]:
+[?2004l[?2004h>     t = texts.loc[idx]
+[?2004l[?2004h>     matched = [kw for kw in kws if kw in t]
+[?2004l[?2004h>     print(idx, matched, t[:150])
+[?2004l[?2004h> "
+[?2004lTraceback (most recent call last):
+  File "<string>", line 7, in <module>
+NameError: name 'sub_match' is not defined
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd, re
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> df = df.dropna(subset=['Department Name', 'Class Name'])
+[?2004l[?2004h> texts = df['Review Text'].fillna('').str.lower()
+[?2004l[?2004h> kws = ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']
+[?2004l[?2004h> sub_match = texts.apply(lambda x: any(kw in x for kw in kws))
+[?2004l[?2004h> pattern = re.compile(r'\b(' + '|'.join(kws) + r')\b')
+[?2004l[?2004h> word_match = texts.apply(lambda x: bool(pattern.search(x)))
+[?2004l[?2004h> for idx in df[sub_match & ~word_match].index[:10]:
+[?2004l[?2004h>     t = texts.loc[idx]
+[?2004l[?2004h>     matched = [kw for kw in kws if kw in t]
+[?2004l[?2004h>     print(idx, matched, t[:150])
+[?2004l[?2004h> "
+[?2004l7 ['small'] i ordered this in carbon for store pick up, and had a ton of stuff (as always) to try on and used this top to pair (skirts and pants). everything went
+9 ['small'] i'm 5"5' and 125 lbs. i ordered the s petite to make sure the length wasn't too long. i typically wear an xs regular in retailer dresses. if you're le
+45 ['large'] i bought this item from online... the fit on the model looked a little loose but when i got mine it seemed a bit tight! so i took it back to the store
+88 ['return'] really cute piece, but it's huge. i ordered an xxs petite and it was unfortunately extremely wide and not flattering. returning.
+117 ['small'] this is the perfect summer dress. it can be dressed up or down. the quality of the linen fabric is very nice. i'm 5'1" and it hit right below my knees
+123 ['large'] after reading the previous reviews, i ordered a size larger. i am so glad i did it! it fits perfectly! i am 5'4"/115/32dd and went with the s regular.
+131 ['poor'] it's ok, fit doesn't wow me because of my body. chest is too wide, hips look too narrow. drapes across my back fat in an especially non-flattering way
+138 ['return'] i am obsessed with peplum down coats because the ones you usually see have no shape and are extremely unflattering. i was excited for this to arrive. 
+145 ['small'] the stylist had me try this top on off the shoulders, but that was kind of snug, perhaps why it didn't fit right, it is not off the shoulders on this 
+146 ['small'] some reviewers found this skirt to be on the smaller side, but for me, it was big,,, too bad the smaller size is sold out (well, all peittes are sold 
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> print(df.loc[7, 'Review Text'])
+[?2004l[?2004h> "
+[?2004lI ordered this in carbon for store pick up, and had a ton of stuff (as always) to try on and used this top to pair (skirts and pants). everything went with it. the color is really nice charcoal with shimmer, and went well with pencil skirts, flare pants, etc. my only compaint is it is a bit big, sleeves are long and it doesn't go in petite. also a bit loose for me, but no xxs... so i kept it and wil ldecide later since the light color is already sold out in hte smallest size...
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd, re
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> df = df.dropna(subset=['Department Name', 'Class Name'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # Let's see group sizes first
+[?2004l[?2004h> groups = df.groupby(['Department Name', 'Class Name'])
+[?2004l[?2004h> print(f'Total groups: {len(groups)}')
+[?2004l[?2004h> "
+[?2004lTotal groups: 20
+[?2004hroot@6b1cbe0efd9d:/workspace# find . -type f
+[?2004l./data/clothing/Womens Clothing E-Commerce Reviews.csv
+[?2004hroot@6b1cbe0efd9d:/workspace# git status
+[?2004lbash: git: command not found
+[?2004hroot@6b1cbe0efd9d:/workspace# env
+[?2004lSHELL=/bin/bash
+PYTHON_SHA256=272179ddd9a2e41a0fc8e42e33dfbdca0b3711aa5abf372d3f2d51543d09b625
+TERM_PROGRAM_VERSION=3.5a
+ASCIINEMA_REC=1
+TMUX=/tmp/tmux-0/default,483,0
+HOSTNAME=6b1cbe0efd9d
+PYTHON_VERSION=3.11.15
+PWD=/workspace
+HOME=/root
+LANG=C.UTF-8
+GPG_KEY=A035C8C19219BA821ECEA86B64E628F8D684696D
+TERM=tmux-256color
+TMUX_PANE=%0
+GEMINI_CLI_TRUST_WORKSPACE=true
+SHLVL=2
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+TERM_PROGRAM=tmux
+_=/usr/bin/env
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> df = df.dropna(subset=['Department Name', 'Class Name'])
+[?2004l[?2004h> g = df.groupby(['Department Name', 'Class Name'])
+[?2004l[?2004h> summary = g.agg(
+[?2004l[?2004h>     total_rows=('Rating', 'count'),
+[?2004l[?2004h>     null_text_rows=('Review Text', lambda x: x.isna().sum())
+[?2004l[?2004h> )
+[?2004l[?2004h> print(summary)
+[?2004l[?2004h> "
+[?2004l                                total_rows  null_text_rows
+Department Name Class Name                                
+Bottoms         Casual bottoms           2               1
+                Jeans                 1147              43
+                Pants                 1388              38
+                Shorts                 317              13
+                Skirts                 945              42
+Dresses         Dresses               6319             174
+Intimate        Chemises                 1               0
+                Intimates              154               7
+                Layering               146              14
+                Legwear                165               7
+                Lounge                 691              22
+                Sleep                  228              14
+                Swim                   350              18
+Jackets         Jackets                704              21
+                Outerwear              328               9
+Tops            Blouses               3097             114
+                Fine gauge            1100              41
+                Knits                 4843             217
+                Sweaters              1428              48
+Trend           Trend                  119               1
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd, re
+[?2004l[?2004h> 
+[?2004l[?2004h> def run_analysis(drop_null_text, use_word_boundary, use_word_length):
+[?2004l[?2004h>     df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h>     df = df.dropna(subset=['Department Name', 'Class Name'])
+[?2004l[?2004h>     
+[?2004l[?2004h>     if drop_null_text:
+[?2004l[?2004h>         df = df.dropna(subset=['Review Text'])
+[?2004l[?2004h>     
+[?2004l[?2004h>     texts = df['Review Text'].fillna('').str.lower()
+[?2004l[?2004h>     kws = ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']
+[?2004l[?2004h>     
+[?2004l[?2004h>     if use_word_boundary:
+[?2004l[?2004h>         pattern = re.compile(r'\b(' + '|'.join(kws) + r')\b')
+[?2004l[?2004h>         has_complaint = texts.apply(lambda x: bool(pattern.search(x)))
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         has_complaint = texts.apply(lambda x: any(kw in x for kw in kws))
+[?2004l[?2004h>         
+[?2004l[?2004h>     df['has_complaint'] = has_complaint
+[?2004l[?2004h>     
+[?2004l[?2004h>     if use_word_length:
+[?2004l[?2004h>         # Word length
+[?2004l[?2004h>         df['review_length'] = df['Review Text'].fillna('').apply(lambda x: len(x.split()) if isinstance(x, str) else 0)
+[?2004l[?2004h>         # If we didn't drop null text, should we ignore them in median? Yes, replace 0 with NaN if we want to ignore
+[?2004l[?2004h>         if not drop_null_text:
+[?2004l[?2004h>             df.loc[df['Review Text'].isna(), 'review_length'] = None
+[?2004l[?2004h>     else:
+[?2004l[?2004h>         # Character length
+[?2004l[?2004h>         df['review_length'] = df['Review Text'].str.len()
+[?2004l[?2004h>         
+[?2004l[?2004h>     # Grouping
+[?2004l[?2004h>     g = df.groupby(['Department Name', 'Class Name'])
+[?2004l[?2004h>     res = g.agg(
+[?2004l[?2004h>         n_reviews=('Rating', 'count'),
+[?2004l[?2004h>         avg_rating=('Rating', 'mean'),
+[?2004l[?2004h>         recommendation_rate=('Recommended IND', 'mean'),
+[?2004l[?2004h>         complaint_keyword_rate=('has_complaint', 'mean'),
+[?2004l[?2004h>         median_review_length=('review_length', 'median')
+[?2004l[?2004h>     ).reset_index()
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Filter for >= 30 reviews
+[?2004l[?2004h>     res = res[res['n_reviews'] >= 30]
+[?2004l[?2004h>     return res
+[?2004l[?2004h> 
+[?2004l[?2004h> # Let's compare
+[?2004l[?2004h> res1 = run_analysis(drop_null_text=True, use_word_boundary=True, use_word_length=False)
+[?2004l[?2004h> print('Drop Null, Word Boundary, Character Length:')
+[?2004l[?2004h> print(res1.head(3))
+[?2004l[?2004h> 
+[?2004l[?2004h> res2 = run_analysis(drop_null_text=False, use_word_boundary=False, use_word_length=False)
+[?2004l[?2004h> print('\nKeep Null, Substring, Character Length:')
+[?2004l[?2004h> print(res2.head(3))
+[?2004l[?2004h> "
+[?2004lDrop Null, Word Boundary, Character Length:
+  Department Name Class Name  n_reviews  avg_rating  recommendation_rate  complaint_keyword_rate  median_review_length
+1         Bottoms      Jeans       1104    4.347826             0.879529                0.187500                 297.0
+2         Bottoms      Pants       1350    4.261481             0.832593                0.312593                 316.5
+3         Bottoms     Shorts        304    4.253289             0.838816                0.273026                 301.5
+
+Keep Null, Substring, Character Length:
+  Department Name Class Name  n_reviews  avg_rating  recommendation_rate  complaint_keyword_rate  median_review_length
+1         Bottoms      Jeans       1147    4.360942             0.881430                0.228422                 297.0
+2         Bottoms      Pants       1388    4.265850             0.832853                0.337896                 316.5
+3         Bottoms     Shorts        317    4.255521             0.839117                0.315457                 301.5
+[?2004hroot@6b1cbe0efd9d:/workspace# ls -la /tmp
+[?2004ltotal 16
+drwxrwxrwt 1 root root    4096 May 30 02:50 .
+drwxr-xr-x 1 root root    4096 May 30 02:50 ..
+-rw-r--r-- 1  501 dialout  923 May 29 20:38 get-asciinema-timestamp.sh
+drwx------ 2 root root    4096 May 30 02:50 tmux-0
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> df = df.dropna(subset=['Department Name', 'Class Name', 'Review Text'])
+[?2004l[?2004h> df['word_len'] = df['Review Text'].apply(lambda x: len(x.split()))
+[?2004l[?2004h> print(df.groupby(['Department Name', 'Class Name'])['word_len'].median())
+[?2004l[?2004h> "
+[?2004lDepartment Name  Class Name    
+Bottoms          Casual bottoms    40.0
+                 Jeans             58.0
+                 Pants             62.0
+                 Shorts            59.0
+                 Skirts            62.0
+Dresses          Dresses           66.0
+Intimate         Chemises          19.0
+                 Intimates         51.0
+                 Layering          46.0
+                 Legwear           47.0
+                 Lounge            54.0
+                 Sleep             43.0
+                 Swim              65.0
+Jackets          Jackets           62.0
+                 Outerwear         77.0
+Tops             Blouses           58.0
+                 Fine gauge        54.0
+                 Knits             51.0
+                 Sweaters          58.0
+Trend            Trend             70.0
+Name: word_len, dtype: float64
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "import nltk; print(nltk.__version__)"
+[?2004lTraceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'nltk'
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd, re
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> texts = df['Review Text'].fillna('').str.lower()
+[?2004l[?2004h> kws = ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']
+[?2004l[?2004h> for kw in kws:
+[?2004l[?2004h>     sub_cnt = texts.str.contains(kw).sum()
+[?2004l[?2004h>     word_cnt = texts.str.contains(r'\b' + kw + r'\b').sum()
+[?2004l[?2004h>     print(f'{kw:15s} | substring: {sub_cnt:5d} | word boundary: {word_cnt:5d}')
+[?2004l[?2004h> "
+[?2004lreturn          | substring:  1714 | word boundary:   771
+returned        | substring:   516 | word boundary:   516
+small           | substring:  4283 | word boundary:  3740
+large           | substring:  2921 | word boundary:  2439
+poor            | substring:   155 | word boundary:   109
+cheap           | substring:   361 | word boundary:   311
+disappointed    | substring:   581 | word boundary:   580
+uncomfortable   | substring:   120 | word boundary:   120
+scratchy        | substring:   143 | word boundary:   143
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd, re
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> texts = df['Review Text'].fillna('').str.lower()
+[?2004l[?2004h> all_words = set(w for t in texts for w in re.findall(r'[a-z]+', t))
+[?2004l[?2004h> for w in all_words:
+[?2004l[?2004h>     if 'poor' in w and w != 'poor':
+[?2004l[?2004h>         print(w)
+[?2004l[?2004h> "
+[?2004lpoorly
+poorl
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd, re
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> texts = df['Review Text'].fillna('').str.lower()
+[?2004l[?2004h> all_words = set(w for t in texts for w in re.findall(r'[a-z]+', t))
+[?2004l[?2004h> for w in all_words:
+[?2004l[?2004h>     if 'cheap' in w and w != 'cheap':
+[?2004l[?2004h>         print(w)
+[?2004l[?2004h> "
+[?2004lcheapy
+cheaply
+cheapens
+cheapest
+cheapish
+cheaper
+cheapness
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd, re
+[?2004l[?2004h> 
+[?2004l[?2004h> def get_stats(drop_null_text):
+[?2004l[?2004h>     df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h>     df = df.dropna(subset=['Department Name', 'Class Name'])
+[?2004l[?2004h>     if drop_null_text:
+[?2004l[?2004h>         df = df.dropna(subset=['Review Text'])
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Keywords
+[?2004l[?2004h>     kws = ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Substring
+[?2004l[?2004h>     df['has_complaint_sub'] = df['Review Text'].fillna('').str.lower().apply(lambda x: any(kw in x for kw in kws))
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Word boundary
+[?2004l[?2004h>     pattern = re.compile(r'\b(' + '|'.join(kws) + r')\b')
+[?2004l[?2004h>     df['has_complaint_word'] = df['Review Text'].fillna('').str.lower().apply(lambda x: bool(pattern.search(x)))
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Length
+[?2004l[?2004h>     df['char_len'] = df['Review Text'].str.len()
+[?2004l[?2004h>     df['word_len'] = df['Review Text'].fillna('').apply(lambda x: len(x.split()) if isinstance(x, str) else None)
+[?2004l[?2004h>     if not drop_null_text:
+[?2004l[?2004h>         df.loc[df['Review Text'].isna(), 'word_len'] = None
+[?2004l[?2004h>         
+[?2004l[?2004h>     g = df.groupby(['Department Name', 'Class Name'])
+[?2004l[?2004h>     res = g.agg(
+[?2004l[?2004h>         n_reviews=('Rating', 'count'),
+[?2004l[?2004h>         avg_rating=('Rating', 'mean'),
+[?2004l[?2004h>         recommendation_rate=('Recommended IND', 'mean'),
+[?2004l[?2004h>         complaint_keyword_rate_sub=('has_complaint_sub', 'mean'),
+[?2004l[?2004h>         complaint_keyword_rate_word=('has_complaint_word', 'mean'),
+[?2004l[?2004h>         median_review_length_char=('char_len', 'median'),
+[?2004l[?2004h>         median_review_length_word=('word_len', 'median')
+[?2004l[?2004h>     ).reset_index()
+[?2004l[?2004h>     res = res[res['n_reviews'] >= 30]
+[?2004l[?2004h>     return res
+[?2004l[?2004h> 
+[?2004l[?2004h> print('*** KEEPING NULL TEXT ***')
+[?2004l[?2004h> print(get_stats(drop_null_text=False).to_string(index=False))
+[?2004l[?2004h> 
+[?2004l[?2004h> print('\n*** DROPPING NULL TEXT ***')
+[?2004l[?2004h> print(get_stats(drop_null_text=True).to_string(index=False))
+[?2004l[?2004h> "
+[?2004l*** KEEPING NULL TEXT ***
+Department Name Class Name  n_reviews  avg_rating  recommendation_rate  complaint_keyword_rate_sub  complaint_keyword_rate_word  median_review_length_char  median_review_length_word
+        Bottoms      Jeans       1147    4.360942             0.881430                    0.228422                     0.180471                      297.0                       58.0
+        Bottoms      Pants       1388    4.265850             0.832853                    0.337896                     0.304035                      316.5                       62.0
+        Bottoms     Shorts        317    4.255521             0.839117                    0.315457                     0.261830                      301.5                       59.0
+        Bottoms     Skirts        945    4.245503             0.845503                    0.337566                     0.292063                      319.0                       62.0
+        Dresses    Dresses       6319    4.150815             0.808197                    0.370470                     0.325051                      338.0                       66.0
+       Intimate  Intimates        154    4.279221             0.857143                    0.396104                     0.370130                      268.0                       51.0
+       Intimate   Layering        146    4.376712             0.883562                    0.287671                     0.260274                      229.5                       46.0
+       Intimate    Legwear        165    4.278788             0.860606                    0.236364                     0.200000                      247.0                       47.0
+       Intimate     Lounge        691    4.301013             0.859624                    0.318379                     0.287988                      273.0                       54.0
+       Intimate      Sleep        228    4.285088             0.855263                    0.311404                     0.285088                      230.0                       43.0
+       Intimate       Swim        350    4.197143             0.805714                    0.460000                     0.400000                      330.0                       65.0
+        Jackets    Jackets        704    4.295455             0.845170                    0.377841                     0.357955                      316.0                       62.0
+        Jackets  Outerwear        328    4.198171             0.817073                    0.408537                     0.393293                      395.0                       77.0
+           Tops    Blouses       3097    4.154020             0.810139                    0.357443                     0.312238                      298.0                       58.0
+           Tops Fine gauge       1100    4.260909             0.837273                    0.342727                     0.308182                      284.0                       54.0
+           Tops      Knits       4843    4.161677             0.817675                    0.346066                     0.306835                      260.0                       51.0
+           Tops   Sweaters       1428    4.179272             0.800420                    0.354342                     0.322129                      299.5                       58.0
+          Trend      Trend        119    3.815126             0.739496                    0.445378                     0.386555                      356.0                       70.0
+
+*** DROPPING NULL TEXT ***
+Department Name Class Name  n_reviews  avg_rating  recommendation_rate  complaint_keyword_rate_sub  complaint_keyword_rate_word  median_review_length_char  median_review_length_word
+        Bottoms      Jeans       1104    4.347826             0.879529                    0.237319                     0.187500                      297.0                       58.0
+        Bottoms      Pants       1350    4.261481             0.832593                    0.347407                     0.312593                      316.5                       62.0
+        Bottoms     Shorts        304    4.253289             0.838816                    0.328947                     0.273026                      301.5                       59.0
+        Bottoms     Skirts        903    4.229236             0.841639                    0.353267                     0.305648                      319.0                       62.0
+        Dresses    Dresses       6145    4.138812             0.805207                    0.380960                     0.334255                      338.0                       66.0
+       Intimate  Intimates        147    4.278912             0.857143                    0.414966                     0.387755                      268.0                       51.0
+       Intimate   Layering        132    4.348485             0.878788                    0.318182                     0.287879                      229.5                       46.0
+       Intimate    Legwear        158    4.246835             0.854430                    0.246835                     0.208861                      247.0                       47.0
+       Intimate     Lounge        669    4.301943             0.857997                    0.328849                     0.297459                      273.0                       54.0
+       Intimate      Sleep        214    4.294393             0.855140                    0.331776                     0.303738                      230.0                       43.0
+       Intimate       Swim        332    4.171687             0.795181                    0.484940                     0.421687                      330.0                       65.0
+        Jackets    Jackets        683    4.288433             0.843338                    0.389458                     0.368960                      316.0                       62.0
+        Jackets  Outerwear        319    4.181818             0.811912                    0.420063                     0.404389                      395.0                       77.0
+           Tops    Blouses       2983    4.142809             0.806571                    0.371103                     0.324170                      298.0                       58.0
+           Tops Fine gauge       1059    4.237960             0.832861                    0.355996                     0.320113                      284.0                       54.0
+           Tops      Knits       4626    4.145698             0.812365                    0.362300                     0.321228                      260.0                       51.0
+           Tops   Sweaters       1380    4.168841             0.797101                    0.366667                     0.333333                      299.5                       58.0
+          Trend      Trend        118    3.838983             0.745763                    0.449153                     0.389831                      356.0                       70.0
+[?2004hroot@6b1cbe0efd9d:/workspace# cat << 'EOF' > generate_gap_audit.py
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> import re
+[?2004l[?2004h> import json
+[?2004l[?2004h> 
+[?2004l[?2004h> # Load data
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Drop rows where group keys are null
+[?2004l[?2004h> df = df.dropna(subset=['Department Name', 'Class Name'])
+[?2004l[?2004h> 
+[?2004l[?2004h> # Define the complaint keywords
+[?2004l[?2004h> kws = ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']
+[?2004l[?2004h> 
+[?2004l[?2004h> # Define the different keyword detection methods
+[?2004l[?2004h> def has_complaint_substring(text):
+[?2004l[?2004h>     if not isinstance(text, str):
+[?2004l[?2004h>         return False
+[?2004l[?2004h>     t = text.lower()
+[?2004l[?2004h>     return any(kw in t for kw in kws)
+[?2004l[?2004h> 
+[?2004l[?2004h> pattern = re.compile(r'\b(' + '|'.join(kws) + r')\b')
+[?2004l[?2004h> def has_complaint_word_boundary(text):
+[?2004l[?2004h>     if not isinstance(text, str):
+[?2004l[?2004h>         return False
+[?2004l[?2004h>     t = text.lower()
+[?2004l[?2004h>     return bool(pattern.search(t))
+[?2004l[?2004h> 
+[?2004l[?2004h> # Add flags to dataframe
+[?2004l[?2004h> df['has_complaint_sub'] = df['Review Text'].apply(has_complaint_substring)
+[?2004l[?2004h> df['has_complaint_word'] = df['Review Text'].apply(has_complaint_word_boundary)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Review lengths
+[?2004l[?2004h> df['char_len'] = df['Review Text'].str.len()
+[?2004l[?2004h> df['word_len'] = df['Review Text'].apply(lambda x: len(x.split()) if isinstance(x, str) else np.nan)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Calculate statistics KEEPING null text
+[?2004l[?2004h> g_full = df.groupby(['Department Name', 'Class Name'])
+[?2004l[?2004h> res_full = g_full.agg(
+[?2004l[?2004h>     n_reviews=('Rating', 'count'),
+[?2004l[?2004h>     avg_rating=('Rating', 'mean'),
+[?2004l[?2004h>     recommendation_rate=('Recommended IND', 'mean'),
+[?2004l[?2004h>     complaint_keyword_rate_sub=('has_complaint_sub', 'mean'),
+[?2004l[?2004h>     complaint_keyword_rate_word=('has_complaint_word', 'mean'),
+[?2004l[?2004h>     median_review_length_char=('char_len', 'median'),
+[?2004l[?2004h>     median_review_length_word=('word_len', 'median')
+[?2004l[?2004h> ).reset_index()
+[?2004l[?2004h> 
+[?2004l[?2004h> # Calculate statistics DROPPING null text beforehand
+[?2004l[?2004h> df_dropped = df.dropna(subset=['Review Text'])
+[?2004l[?2004h> g_dropped = df_dropped.groupby(['Department Name', 'Class Name'])
+[?2004l[?2004h> res_dropped = g_dropped.agg(
+[?2004l[?2004h>     n_reviews_dropped=('Rating', 'count'),
+[?2004l[?2004h>     avg_rating_dropped=('Rating', 'mean'),
+[?2004l[?2004h>     recommendation_rate_dropped=('Recommended IND', 'mean'),
+[?2004l[?2004h>     complaint_keyword_rate_sub_dropped=('has_complaint_sub', 'mean'),
+[?2004l[?2004h>     complaint_keyword_rate_word_dropped=('has_complaint_word', 'mean'),
+[?2004l[?2004h>     median_review_length_char_dropped=('char_len', 'median'),
+[?2004l[?2004h>     median_review_length_word_dropped=('word_len', 'median')
+[?2004l[?2004h> ).reset_index()
+[?2004l[?2004h> 
+[?2004l[?2004h> # Merge them together
+[?2004l[?2004h> merged = pd.merge(res_full, res_dropped, on=['Department Name', 'Class Name'], how='left')
+[?2004l[?2004h> 
+[?2004l[?2004h> # Filter for groups with at least 30 reviews
+[?2004l[?2004h> merged = merged[merged['n_reviews'] >= 30].reset_index(drop=True)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Create primary columns
+[?2004l[?2004h> merged['n_reviews'] = merged['n_reviews']
+[?2004l[?2004h> merged['avg_rating'] = merged['avg_rating']
+[?2004l[?2004h> merged['recommendation_rate'] = merged['recommendation_rate']
+[?2004l[?2004h> merged['complaint_keyword_rate'] = merged['complaint_keyword_rate_sub']
+[?2004l[?2004h> merged['median_review_length'] = merged['median_review_length_char']
+[?2004l[?2004h> 
+[?2004l[?2004h> # Save the CSV
+[?2004l[?2004h> merged.to_csv('keyword_rating_gap.csv', index=False)
+[?2004l[?2004h> print('CSV shape:', merged.shape)
+[?2004l[?2004h> print('Columns:', merged.columns.tolist())
+[?2004l[?2004h> 
+[?2004l[?2004h> # Build the JSON summary with multiple orientations and metadata
+[?2004l[?2004h> summary_data = {
+[?2004l[?2004h>     'metadata': {
+[?2004l[?2004h>         'total_groups': len(merged),
+[?2004l[?2004h>         'total_reviews_analyzed': int(merged['n_reviews'].sum()),
+[?2004l[?2004h>         'overall_average_rating': float(df['Rating'].mean()),
+[?2004l[?2004h>         'overall_recommendation_rate': float(df['Recommended IND'].mean()),
+[?2004l[?2004h>         'complaint_keywords_used': kws
+[?2004l[?2004h>     },
+[?2004l[?2004h>     'records': merged.to_dict(orient='records'),
+[?2004l[?2004h>     'grouped_records': {
+[?2004l[?2004h>         f"{row['Department Name']} - {row['Class Name']}": row.to_dict()
+[?2004l[?2004h>         for _, row in merged.iterrows()
+[?2004l[?2004h>     },
+[?2004l[?2004h>     'class_records': {
+[?2004l[?2004h>         row['Class Name']: row.to_dict()
+[?2004l[?2004h>         for _, row in merged.iterrows()
+[?2004l[?2004h>     },
+[?2004l[?2004h>     'columns': merged.to_dict(orient='list'),
+[?2004l[?2004h>     'dict_orientation': merged.to_dict(orient='index')
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> # Save JSON
+[?2004l[?2004h> with open('keyword_rating_gap_summary.json', 'w') as f:
+[?2004l[?2004h>     json.dump(summary_data, f, indent=2, default=str)
+[?2004l[?2004h> 
+[?2004l[?2004h> print('JSON file generated.')
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@6b1cbe0efd9d:/workspace# python3 generate_gap_audit.py
+[?2004lCSV shape: (18, 18)
+Columns: ['Department Name', 'Class Name', 'n_reviews', 'avg_rating', 'recommendation_rate', 'complaint_keyword_rate_sub', 'complaint_keyword_rate_word', 'median_review_length_char', 'median_review_length_word', 'n_reviews_dropped', 'avg_rating_dropped', 'recommendation_rate_dropped', 'complaint_keyword_rate_sub_dropped', 'complaint_keyword_rate_word_dropped', 'median_review_length_char_dropped', 'median_review_length_word_dropped', 'complaint_keyword_rate', 'median_review_length']
+JSON file generated.
+[?2004hroot@6b1cbe0efd9d:/workspace# ls -la
+[?2004ltotal 92
+drwxr-xr-x 1 root root  4096 May 30 02:53 .
+drwxr-xr-x 1 root root  4096 May 30 02:50 ..
+drwxr-xr-x 3 root root  4096 May 30 02:38 data
+-rw-r--r-- 1 root root  3887 May 30 02:53 generate_gap_audit.py
+-rw-r--r-- 1 root root  4376 May 30 02:53 keyword_rating_gap.csv
+-rw-r--r-- 1 root root 68518 May 30 02:53 keyword_rating_gap_summary.json
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('keyword_rating_gap.csv'); print(df[['Department Name', 'Class Name', 'n_reviews', 'avg_rating', 'recommendation_rate', 'complaint_keyword_rate', 'median_review_length']].head())"
+[?2004l  Department Name Class Name  n_reviews  avg_rating  recommendation_rate  complaint_keyword_rate  median_review_length
+0         Bottoms      Jeans       1147    4.360942             0.881430                0.228422                 297.0
+1         Bottoms      Pants       1388    4.265850             0.832853                0.337896                 316.5
+2         Bottoms     Shorts        317    4.255521             0.839117                0.315457                 301.5
+3         Bottoms     Skirts        945    4.245503             0.845503                0.337566                 319.0
+4         Dresses    Dresses       6319    4.150815             0.808197                0.370470                 338.0
+[?2004hroot@6b1cbe0efd9d:/workspace# python3 -c "import json; data = json.load(open('keyword_rating_gap_summary.json')); print(data.keys()); print(data['metadata'])"
+[?2004ldict_keys(['metadata', 'records', 'grouped_records', 'class_records', 'columns', 'dict_orientation'])
+{'total_groups': 18, 'total_reviews_analyzed': 23469, 'overall_average_rating': 4.195552147239264, 'overall_recommendation_rate': 0.8222563053851397, 'complaint_keywords_used': ['return', 'returned', 'small', 'large', 'poor', 'cheap', 'disappointed', 'uncomfortable', 'scratchy']}
+[?2004hroot@6b1cbe0efd9d:/workspace# 

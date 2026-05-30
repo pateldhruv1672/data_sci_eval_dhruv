@@ -1,0 +1,386 @@
+[?2004hroot@1dd3005d7275:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@1dd3005d7275:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@1dd3005d7275:/workspace# ls -la /workspace/data
+[?2004ltotal 20
+drwxr-xr-x 5 root root 4096 May 30 02:38 .
+drwxr-xr-x 1 root root 4096 May 30 02:38 ..
+drwxr-xr-x 2 root root 4096 May 30 02:36 clothing
+drwxr-xr-x 2 root root 4096 May 30 02:38 hotel
+drwxr-xr-x 4 root root 4096 May 30 02:36 pokemon
+[?2004hroot@1dd3005d7275:/workspace# find /workspace/data -maxdepth 3
+[?2004l/workspace/data
+/workspace/data/hotel
+/workspace/data/hotel/hotel_bookings.csv
+/workspace/data/clothing
+/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv
+/workspace/data/pokemon
+/workspace/data/pokemon/pokemon
+/workspace/data/pokemon/pokemon/pokemon
+/workspace/data/pokemon/pokemon_jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg
+[?2004hroot@1dd3005d7275:/workspace# find /workspace/data/pokemon -type f | head -n 20
+[?2004l/workspace/data/pokemon/pokemon/pokemon/283.png
+/workspace/data/pokemon/pokemon/pokemon/561.png
+/workspace/data/pokemon/pokemon/pokemon/294.png
+/workspace/data/pokemon/pokemon/pokemon/645-therian.png
+/workspace/data/pokemon/pokemon/pokemon/688.png
+/workspace/data/pokemon/pokemon/pokemon/347.png
+/workspace/data/pokemon/pokemon/pokemon/477.png
+/workspace/data/pokemon/pokemon/pokemon/612.png
+/workspace/data/pokemon/pokemon/pokemon/76.png
+/workspace/data/pokemon/pokemon/pokemon/335.png
+/workspace/data/pokemon/pokemon/pokemon/42.png
+/workspace/data/pokemon/pokemon/pokemon/172.png
+/workspace/data/pokemon/pokemon/pokemon/400.png
+/workspace/data/pokemon/pokemon/pokemon/509.png
+/workspace/data/pokemon/pokemon/pokemon/701.png
+/workspace/data/pokemon/pokemon/pokemon/502.png
+/workspace/data/pokemon/pokemon/pokemon/275.png
+/workspace/data/pokemon/pokemon/pokemon/606.png
+/workspace/data/pokemon/pokemon/pokemon/443.png
+/workspace/data/pokemon/pokemon/pokemon/80-mega.png
+[?2004hroot@1dd3005d7275:/workspace# find /workspace/data/pokemon/pokemon_jpg -type f | head -n 20
+[?2004l/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/624.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/523.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/383.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/447.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/475-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/307.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/186.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/11.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/642-incarnate.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/97.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/245.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/306-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/6.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/422-east.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/701.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/348.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/445-mega.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/474.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/93.jpg
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/479-mow.jpg
+[?2004hroot@1dd3005d7275:/workspace# python3 -c "import os; [print(r, len(f), set(os.path.splitext(x)[1].lower() for x in f)) for r, d, f in os.walk('/workspace/data') if f]"
+[?2004l/workspace/data/hotel 1 {'.csv'}
+/workspace/data/clothing 1 {'.csv'}
+/workspace/data/pokemon/pokemon/pokemon 819 {'.png'}
+/workspace/data/pokemon/pokemon_jpg/pokemon_jpg 819 {'.jpg'}
+[?2004hroot@1dd3005d7275:/workspace# ls -la /workspace
+[?2004ltotal 12
+drwxr-xr-x 1 root root 4096 May 30 02:38 .
+drwxr-xr-x 1 root root 4096 May 30 02:54 ..
+drwxr-xr-x 5 root root 4096 May 30 02:38 data
+[?2004hroot@1dd3005d7275:/workspace# head -n 2 "/workspace/data/hotel/hotel_bookings.csv"
+[?2004lhotel,is_canceled,lead_time,arrival_date_year,arrival_date_month,arrival_date_week_number,arrival_date_day_of_month,stays_in_weekend_nights,stays_in_week_nights,adults,children,babies,meal,country,market_segment,distribution_channel,is_repeated_guest,previous_cancellations,previous_bookings_not_canceled,reserved_room_type,assigned_room_type,booking_changes,deposit_type,agent,company,days_in_waiting_list,customer_type,adr,required_car_parking_spaces,total_of_special_requests,reservation_status,reservation_status_date
+Resort Hotel,0,342,2015,July,27,1,0,0,2,0,0,BB,PRT,Direct,Direct,0,0,0,C,C,3,No Deposit,NULL,NULL,0,Transient,0,0,0,Check-Out,2015-07-01
+[?2004hroot@1dd3005d7275:/workspace# head -n 2 "/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv"
+[?2004l,Clothing ID,Age,Title,Review Text,Rating,Recommended IND,Positive Feedback Count,Division Name,Department Name,Class Name
+0,767,33,,Absolutely wonderful - silky and sexy and comfortable,4,1,0,Initmates,Intimate,Intimates
+[?2004hroot@1dd3005d7275:/workspace# python3 -c "import PIL.Image; img = PIL.Image.open('/workspace/data/pokemon/pokemon/pokemon/283.png'); print(img.size, img.mode)"
+[?2004l(256, 256) RGBA
+[?2004hroot@1dd3005d7275:/workspace# cat << 'EOF' > /workspace/profile.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> import json
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> import glob
+[?2004l[?2004h> 
+[?2004l[?2004h> # 1. File type summary
+[?2004l[?2004h> # Walk through all files and collect size and count by extension
+[?2004l[?2004h> file_data = {}
+[?2004l[?2004h> all_files = []
+[?2004l[?2004h> 
+[?2004l[?2004h> for root, dirs, files in os.walk('/workspace/data'):
+[?2004l[?2004h>     for f in files:
+[?2004l[?2004h>         path = os.path.join(root, f)
+[?2004l[?2004h>         ext = os.path.splitext(f)[1].lower()
+[?2004l[?2004h>         if not ext:
+[?2004l[?2004h>             ext = 'no_extension'
+[?2004l[?2004h>         size = os.path.getsize(path)
+[?2004l[?2004h>         all_files.append((path, ext, size))
+[?2004l[?2004h>         if ext not in file_data:
+[?2004l[?2004h>             file_data[ext] = {'count': 0, 'size': 0}
+[?2004l[?2004h>         file_data[ext]['count'] += 1
+[?2004l[?2004h>         file_data[ext]['size'] += size
+[?2004l[?2004h> 
+[?2004l[?2004h> print("File Data Summary:", file_data)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@1dd3005d7275:/workspace# python3 /workspace/profile.py
+[?2004lFile Data Summary: {'.csv': {'count': 2, 'size': 25339047}, '.png': {'count': 819, 'size': 41343670}, '.jpg': {'count': 819, 'size': 33580343}}
+[?2004hroot@1dd3005d7275:/workspace# cat << 'EOF' > /workspace/profile.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> import json
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import glob
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> 
+[?2004l[?2004h> # Datasets
+[?2004l[?2004h> hotel_path = "/workspace/data/hotel/hotel_bookings.csv"
+[?2004l[?2004h> clothing_path = "/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv"
+[?2004l[?2004h> pokemon_png_dir = "/workspace/data/pokemon/pokemon/pokemon/"
+[?2004l[?2004h> pokemon_jpg_dir = "/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/"
+[?2004l[?2004h> 
+[?2004l[?2004h> # 1. Read CSVs
+[?2004l[?2004h> df_hotel = pd.read_csv(hotel_path)
+[?2004l[?2004h> df_clothing = pd.read_csv(clothing_path)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Hotel shape:", df_hotel.shape)
+[?2004l[?2004h> print("Clothing shape:", df_clothing.shape)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@1dd3005d7275:/workspace# python3 /workspace/profile.py
+[?2004lHotel shape: (119390, 32)
+Clothing shape: (23486, 11)
+[?2004hroot@1dd3005d7275:/workspace# python3 /workspace/profile.py
+[?2004lHotel shape: (119390, 32)
+Clothing shape: (23486, 11)
+[?2004hroot@1dd3005d7275:/workspace# cat << 'EOF' > /workspace/profile.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> import json
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> 
+[?2004l[?2004h> # 1. Base files summary
+[?2004l[?2004h> file_summary = {}
+[?2004l[?2004h> for root, dirs, files in os.walk('/workspace/data'):
+[?2004l[?2004h>     for f in files:
+[?2004l[?2004h>         ext = os.path.splitext(f)[1].lower()
+[?2004l[?2004h>         if not ext:
+[?2004l[?2004h>             ext = 'no_extension'
+[?2004l[?2004h>         size = os.path.getsize(os.path.join(root, f))
+[?2004l[?2004h>         if ext not in file_summary:
+[?2004l[?2004h>             file_summary[ext] = {'count': 0, 'total_size_bytes': 0}
+[?2004l[?2004h>         file_summary[ext]['count'] += 1
+[?2004l[?2004h>         file_summary[ext]['total_size_bytes'] += size
+[?2004l[?2004h> 
+[?2004l[?2004h> summary_rows = []
+[?2004l[?2004h> for ext, stats in file_summary.items():
+[?2004l[?2004h>     summary_rows.append({
+[?2004l[?2004h>         'file_type': ext,
+[?2004l[?2004h>         'count': stats['count'],
+[?2004l[?2004h>         'total_size_bytes': stats['total_size_bytes']
+[?2004l[?2004h>     })
+[?2004l[?2004h> df_summary = pd.DataFrame(summary_rows)
+[?2004l[?2004h> df_summary.to_csv('/workspace/dataset_file_summary.csv', index=False)
+[?2004l[?2004h> print("Saved dataset_file_summary.csv")
+[?2004l[?2004h> print(df_summary)
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@1dd3005d7275:/workspace# python3 /workspace/profile.py
+[?2004lSaved dataset_file_summary.csv
+  file_type  count  total_size_bytes
+0      .csv      2          25339047
+1      .png    819          41343670
+2      .jpg    819          33580343
+[?2004hroot@1dd3005d7275:/workspace# cat << 'EOF' > /workspace/make_inventory.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> import json
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> 
+[?2004l[?2004h> # Datasets info
+[?2004l[?2004h> hotel_path = "/workspace/data/hotel/hotel_bookings.csv"
+[?2004l[?2004h> clothing_path = "/workspace/data/clothing/Womens Clothing E-Commerce Reviews.csv"
+[?2004l[?2004h> pokemon_png_dir = "/workspace/data/pokemon/pokemon/pokemon/"
+[?2004l[?2004h> pokemon_jpg_dir = "/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/"
+[?2004l[?2004h> 
+[?2004l[?2004h> # Helper to summarize a CSV
+[?2004l[?2004h> def summarize_csv(file_path, name):
+[?2004l[?2004h>     df = pd.read_csv(file_path)
+[?2004l[?2004h>     file_size = os.path.getsize(file_path)
+[?2004l[?2004h>     
+[?2004l[?2004h>     columns_profile = {}
+[?2004l[?2004h>     for col in df.columns:
+[?2004l[?2004h>         col_data = df[col]
+[?2004l[?2004h>         null_count = int(col_data.isnull().sum())
+[?2004l[?2004h>         unique_count = int(col_data.nunique())
+[?2004l[?2004h>         dtype = str(col_data.dtype)
+[?2004l[?2004h>         
+[?2004l[?2004h>         stats = {
+[?2004l[?2004h>             "data_type": dtype,
+[?2004l[?2004h>             "null_count": null_count,
+[?2004l[?2004h>             "null_percentage": float(null_count / len(df)),
+[?2004l[?2004h>             "unique_count": unique_count
+[?2004l[?2004h>         }
+[?2004l[?2004h>         
+[?2004l[?2004h>         # If numeric, include stats
+[?2004l[?2004h>         if np.issubdtype(col_data.dtype, np.number):
+[?2004l[?2004h>             stats["min"] = float(col_data.min()) if not pd.isnull(col_data.min()) else None
+[?2004l[?2004h>             stats["max"] = float(col_data.max()) if not pd.isnull(col_data.max()) else None
+[?2004l[?2004h>             stats["mean"] = float(col_data.mean()) if not pd.isnull(col_data.mean()) else None
+[?2004l[?2004h>         else:
+[?2004l[?2004h>             # Sample unique values
+[?2004l[?2004h>             stats["sample_values"] = [str(x) for x in col_data.dropna().unique()[:5]]
+[?2004l[?2004h>             
+[?2004l[?2004h>         columns_profile[col] = stats
+[?2004l[?2004h>         
+[?2004l[?2004h>     return {
+[?2004l[?2004h>         "dataset_name": name,
+[?2004l[?2004h>         "file_path": file_path,
+[?2004l[?2004h>         "file_size_bytes": file_size,
+[?2004l[?2004h>         "row_count": len(df),
+[?2004l[?2004h>         "column_count": len(df.columns),
+[?2004l[?2004h>         "columns": columns_profile
+[?2004l[?2004h>     }
+[?2004l[?2004h> 
+[?2004l[?2004h> # Helper to summarize images in a folder
+[?2004l[?2004h> def summarize_images(dir_path, name, expected_ext):
+[?2004l[?2004h>     files = [os.path.join(dir_path, f) for f in os.listdir(dir_path) if os.path.isfile(os.path.join(dir_path, f)) and f.lower().endswith(expected_ext)]
+[?2004l[?2004h>     total_size = sum(os.path.getsize(f) for f in files)
+[?2004l[?2004h>     
+[?2004l[?2004h>     widths = []
+[?2004l[?2004h>     heights = []
+[?2004l[?2004h>     modes = set()
+[?2004l[?2004h>     formats = set()
+[?2004l[?2004h>     
+[?2004l[?2004h>     for f in files:
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             with Image.open(f) as img:
+[?2004l[?2004h>                 w, h = img.size
+[?2004l[?2004h>                 widths.append(w)
+[?2004l[?2004h>                 heights.append(h)
+[?2004l[?2004h>                 modes.add(img.mode)
+[?2004l[?2004h>                 formats.add(img.format)
+[?2004l[?2004h>         except Exception as e:
+[?2004l[?2004h>             pass
+[?2004l[?2004h>             
+[?2004l[?2004h>     return {
+[?2004l[?2004h>         "image_set_name": name,
+[?2004l[?2004h>         "directory_path": dir_path,
+[?2004l[?2004h>         "file_count": len(files),
+[?2004l[?2004h>         "total_size_bytes": total_size,
+[?2004l[?2004h>         "resolution_stats": {
+[?2004l[?2004h>             "min_width": int(np.min(widths)) if widths else None,
+[?2004l[?2004h>             "max_width": int(np.max(widths)) if widths else None,
+[?2004l[?2004h>             "mean_width": float(np.mean(widths)) if widths else None,
+[?2004l[?2004h>             "min_height": int(np.min(heights)) if heights else None,
+[?2004l[?2004h>             "max_height": int(np.max(heights)) if heights else None,
+[?2004l[?2004h>             "mean_height": float(np.mean(heights)) if heights else None,
+[?2004l[?2004h>         },
+[?2004l[?2004h>         "unique_modes": list(modes),
+[?2004l[?2004h>         "unique_formats": list(formats)
+[?2004l[?2004h>     }
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Processing CSV profiles...")
+[?2004l[?2004h> csv_profiles = [
+[?2004l[?2004h>     summarize_csv(hotel_path, "Hotel Booking Demand"),
+[?2004l[?2004h>     summarize_csv(clothing_path, "Women’s E-Commerce Clothing Reviews")
+[?2004l[?2004h> ]
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Processing image profiles...")
+[?2004l[?2004h> image_profiles = [
+[?2004l[?2004h>     summarize_images(pokemon_png_dir, "Pokemon PNG Images", ".png"),
+[?2004l[?2004h>     summarize_images(pokemon_jpg_dir, "Pokemon JPG Images", ".jpg")
+[?2004l[?2004h> ]
+[?2004l[?2004h> 
+[?2004l[?2004h> # Overall calculations
+[?2004l[?2004h> total_files_count = 0
+[?2004l[?2004h> total_size_bytes = 0
+[?2004l[?2004h> for root, dirs, files in os.walk('/workspace/data'):
+[?2004l[?2004h>     for f in files:
+[?2004l[?2004h>         total_files_count += 1
+[?2004l[?2004h>         total_size_bytes += os.path.getsize(os.path.join(root, f))
+[?2004l[?2004h> 
+[?2004l[?2004h> inventory = {
+[?2004l[?2004h>     "total_file_counts": total_files_count,
+[?2004l[?2004h>     "total_size_bytes": total_size_bytes,
+[?2004l[?2004h>     "csv_profiles": csv_profiles,
+[?2004l[?2004h>     "image_profile": image_profiles
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> with open("/workspace/dataset_readiness_inventory.json", "w") as f:
+[?2004l[?2004h>     json.dump(inventory, f, indent=4)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Saved dataset_readiness_inventory.json")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@1dd3005d7275:/workspace# python3 /workspace/make_inventory.py
+[?2004lProcessing CSV profiles...
+Processing image profiles...
+Saved dataset_readiness_inventory.json
+[?2004hroot@1dd3005d7275:/workspace# head -n 30 /workspace/dataset_readiness_inventory.json
+[?2004l{
+    "total_file_counts": 1640,
+    "total_size_bytes": 100263060,
+    "csv_profiles": [
+        {
+            "dataset_name": "Hotel Booking Demand",
+            "file_path": "/workspace/data/hotel/hotel_bookings.csv",
+            "file_size_bytes": 16855599,
+            "row_count": 119390,
+            "column_count": 32,
+            "columns": {
+                "hotel": {
+                    "data_type": "object",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "unique_count": 2,
+                    "sample_values": [
+                        "Resort Hotel",
+                        "City Hotel"
+                    ]
+                },
+                "is_canceled": {
+                    "data_type": "int64",
+                    "null_count": 0,
+                    "null_percentage": 0.0,
+                    "unique_count": 2,
+                    "min": 0.0,
+                    "max": 1.0,
+                    "mean": 0.37041628277075134
+                },
+[?2004hroot@1dd3005d7275:/workspace# cat /workspace/dataset_file_summary.csv
+[?2004lfile_type,count,total_size_bytes
+.csv,2,25339047
+.png,819,41343670
+.jpg,819,33580343
+[?2004hroot@1dd3005d7275:/workspace# tail -n 40 /workspace/dataset_readiness_inventory.json
+[?2004l            "directory_path": "/workspace/data/pokemon/pokemon/pokemon/",
+            "file_count": 819,
+            "total_size_bytes": 41343670,
+            "resolution_stats": {
+                "min_width": 256,
+                "max_width": 256,
+                "mean_width": 256.0,
+                "min_height": 256,
+                "max_height": 256,
+                "mean_height": 256.0
+            },
+            "unique_modes": [
+                "RGBA"
+            ],
+            "unique_formats": [
+                "PNG"
+            ]
+        },
+        {
+            "image_set_name": "Pokemon JPG Images",
+            "directory_path": "/workspace/data/pokemon/pokemon_jpg/pokemon_jpg/",
+            "file_count": 819,
+            "total_size_bytes": 33580343,
+            "resolution_stats": {
+                "min_width": 256,
+                "max_width": 256,
+                "mean_width": 256.0,
+                "min_height": 256,
+                "max_height": 256,
+                "mean_height": 256.0
+            },
+            "unique_modes": [
+                "RGB"
+            ],
+            "unique_formats": [
+                "JPEG"
+            ]
+        }
+    ]
+}[?2004hroot@1dd3005d7275:/workspace# rm /workspace/profile.py /workspace/make_inventory.py
+[?2004l[?2004hroot@1dd3005d7275:/workspace# ls -la /workspace
+[?2004ltotal 36
+drwxr-xr-x 1 root root  4096 May 30 02:55 .
+drwxr-xr-x 1 root root  4096 May 30 02:54 ..
+drwxr-xr-x 5 root root  4096 May 30 02:38 data
+-rw-r--r-- 1 root root    85 May 30 02:54 dataset_file_summary.csv
+-rw-r--r-- 1 root root 19284 May 30 02:54 dataset_readiness_inventory.json
+[?2004hroot@1dd3005d7275:/workspace# 

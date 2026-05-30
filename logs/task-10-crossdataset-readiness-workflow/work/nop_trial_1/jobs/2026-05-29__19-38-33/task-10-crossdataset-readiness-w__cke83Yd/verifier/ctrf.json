@@ -1,0 +1,32 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 1,
+            "passed": 0,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1780108718.253711,
+            "stop": 1780108718.7708688
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_outputs",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.24263512499999962,
+                "start": 1780108718.5146668,
+                "stop": 1780108718.7708046,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_outputs():\n>       inv,table=expected(); compare_json(WORK/'dataset_readiness_inventory.json',inv); compare_csv(WORK/'dataset_file_summary.csv',table,key_cols=['file_type'])\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\n/tests/test_outputs.py:349: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nactual_path = PosixPath('/workspace/dataset_readiness_inventory.json')\nexpected = {'csv_count': 2, 'csv_profiles': [{'column_names': ['Unnamed: 0', 'Clothing ID', 'Age', 'Title', 'Review Text', 'Ratin...ed': ['hotel-booking-demand', 'womens-ecommerce-clothing-reviews', 'pokemon-images-dataset'], 'image_count': 1638, ...}\ntol = 0.0001\n\n    def compare_json(actual_path, expected, tol=1e-4):\n        actual_path = Path(actual_path)\n        if not actual_path.exists():\n>           _score('artifacts_present', 0); _fail(f'Missing required JSON artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]\n                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AssertionError: Missing required JSON artifact: dataset_readiness_inventory.json\nE           assert False\n\n/tests/test_outputs.py:271: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "artifacts_present": 1.0,
+  "categorical_correctness": 0.5,
+  "failures": [
+    "q1_monthly_hotel_kpis.csv: missing semantically required columns ['arrival_year_month']; present columns=['hotel', 'arrival_date_year', 'arrival_date_month', 'bookings', 'cancellations', 'avg_adr', 'cancellation_rate']",
+    "q1_monthly_hotel_kpis.csv: missing key columns for row alignment: ['arrival_year_month']",
+    "q1_monthly_hotel_kpis.csv: numeric correctness 0.000 below threshold",
+    "q1_monthly_hotel_kpis.csv: categorical/path correctness 0.500 below threshold"
+  ],
+  "numeric_correctness": 0.0,
+  "overall": 0.575,
+  "row_set_correctness": 1.0,
+  "schema_coverage": 0.833333,
+  "semantic_correctness": 0.0
+}

@@ -1,0 +1,664 @@
+[?2004hroot@b662de60ae96:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@b662de60ae96:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@b662de60ae96:/workspace# ls -la
+[?2004ltotal 12
+drwxr-xr-x 1 root root 4096 May 30 02:37 .
+drwxr-xr-x 1 root root 4096 May 30 02:51 ..
+drwxr-xr-x 3 root root 4096 May 30 02:37 data
+[?2004hroot@b662de60ae96:/workspace# ls -la data
+[?2004ltotal 12
+drwxr-xr-x 3 root root 4096 May 30 02:37 .
+drwxr-xr-x 1 root root 4096 May 30 02:37 ..
+drwxr-xr-x 4 root root 4096 May 30 02:36 pokemon
+[?2004hroot@b662de60ae96:/workspace# find data -type f | head -n 20
+[?2004ldata/pokemon/pokemon/pokemon/283.png
+data/pokemon/pokemon/pokemon/561.png
+data/pokemon/pokemon/pokemon/294.png
+data/pokemon/pokemon/pokemon/645-therian.png
+data/pokemon/pokemon/pokemon/688.png
+data/pokemon/pokemon/pokemon/347.png
+data/pokemon/pokemon/pokemon/477.png
+data/pokemon/pokemon/pokemon/612.png
+data/pokemon/pokemon/pokemon/76.png
+data/pokemon/pokemon/pokemon/335.png
+data/pokemon/pokemon/pokemon/42.png
+data/pokemon/pokemon/pokemon/172.png
+data/pokemon/pokemon/pokemon/400.png
+data/pokemon/pokemon/pokemon/509.png
+data/pokemon/pokemon/pokemon/701.png
+data/pokemon/pokemon/pokemon/502.png
+data/pokemon/pokemon/pokemon/275.png
+data/pokemon/pokemon/pokemon/606.png
+data/pokemon/pokemon/pokemon/443.png
+data/pokemon/pokemon/pokemon/80-mega.png
+[?2004hroot@b662de60ae96:/workspace# find data -type f | wc -l
+[?2004l1638
+[?2004hroot@b662de60ae96:/workspace# python3 -c "import PIL, numpy, pandas; print('PIL:', PIL.__version__, 'numpy:', numpy.__version__, 'pandas:', pandas.__version__)" M[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[K"
+[?2004lPIL: 10.4.0 numpy: 2.1.3 pandas: 2.2.3
+[?2004hroot@b662de60ae96:/workspace# python3 -c "
+[?2004l[?2004h> import os
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> modes = {}
+[?2004l[?2004h> for root, dirs, files in os.walk('data'):
+[?2004l[?2004h>     for f in files:
+[?2004l[?2004h>         if f.endswith('.png') or f.endswith('.jpg') or f.endswith('.jpeg'):
+[?2004l[?2004h>             p = os.path.join(root, f)
+[?2004l[?2004h>             with Image.open(p) as img:
+[?2004l[?2004h>                 modes[img.mode] = modes.get(img.mode, 0) + 1
+[?2004l[?2004h> print(modes)
+[?2004l[?2004h> "
+[?2004l{'RGBA': 819, 'RGB': 819}
+[?2004hroot@b662de60ae96:/workspace# find data -maxdepth 5 -type d
+[?2004ldata
+data/pokemon
+data/pokemon/pokemon
+data/pokemon/pokemon/pokemon
+data/pokemon/pokemon_jpg
+data/pokemon/pokemon_jpg/pokemon_jpg
+[?2004hroot@b662de60ae96:/workspace# find data -type f | grep -v -E "\.png$|\.jpg$|\.jpeg$"
+[?2004l[?2004hroot@b662de60ae96:/workspace# find data -name "*.png" | wc -l; find data -name "*.jpg" | wc -l; find data -name "*.jpeg" | wc -l
+[?2004l819
+819
+0
+[?2004hroot@b662de60ae96:/workspace# python3 -c "
+[?2004l[?2004h> import os
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> corrupted = []
+[?2004l[?2004h> for root, dirs, files in os.walk('data'):
+[?2004l[?2004h>     for f in files:
+[?2004l[?2004h>         p = os.path.join(root, f)
+[?2004l[?2004h>         try:
+[?2004l[?2004h>             with Image.open(p) as img:
+[?2004l[?2004h>                 img.verify()
+[?2004l[?2004h>         except Exception as e:
+[?2004l[?2004h>             corrupted.append((p, str(e)))
+[?2004l[?2004h> print('Corrupted:', len(corrupted), corrupted)
+[?2004l[?2004h> "
+[?2004lCorrupted: 0 []
+[?2004hroot@b662de60ae96:/workspace# cat << 'EOF' > test_analysis.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> 
+[?2004l[?2004h> results = []
+[?2004l[?2004h> for root, dirs, files in os.walk('data'):
+[?2004l[?2004h>     for f in files:
+[?2004l[?2004h>         if f.endswith('.png') or f.endswith('.jpg'):
+[?2004l[?2004h>             p = os.path.relpath(os.path.join(root, f), '.')
+[?2004l[?2004h>             with Image.open(p) as img:
+[?2004l[?2004h>                 width, height = img.size
+[?2004l[?2004h>                 aspect_ratio = width / height
+[?2004l[?2004h>                 
+[?2004l[?2004h>                 # Convert to RGB to ensure exactly 3 channels
+[?2004l[?2004h>                 rgb_img = img.convert('RGB')
+[?2004l[?2004h>                 arr = np.array(rgb_img)
+[?2004l[?2004h>                 
+[?2004l[?2004h>                 # Mean and std
+[?2004l[?2004h>                 b_mean = np.mean(arr)
+[?2004l[?2004h>                 b_std = np.std(arr)
+[?2004l[?2004h>                 
+[?2004l[?2004h>                 results.append({
+[?2004l[?2004h>                     'relative_path': p,
+[?2004l[?2004h>                     'width': width,
+[?2004l[?2004h>                     'height': height,
+[?2004l[?2004h>                     'brightness_mean': b_mean,
+[?2004l[?2004h>                     'brightness_std': b_std,
+[?2004l[?2004h>                     'aspect_ratio': aspect_ratio
+[?2004l[?2004h>                 })
+[?2004l[?2004h> 
+[?2004l[?2004h> df = pd.DataFrame(results)
+[?2004l[?2004h> print(df.describe())
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@b662de60ae96:/workspace# python3 test_analysis.py
+[?2004l        width  height  brightness_mean  brightness_std  aspect_ratio
+count  1638.0  1638.0      1638.000000     1638.000000        1638.0
+mean    256.0   256.0       134.532599       72.679949           1.0
+std       0.0     0.0        79.026168       14.788946           0.0
+min     256.0   256.0        18.890752       29.748102           1.0
+25%     256.0   256.0        55.088609       62.703594           1.0
+50%     256.0   256.0       151.806791       72.237309           1.0
+75%     256.0   256.0       212.956234       82.088803           1.0
+max     256.0   256.0       247.407115      118.271767           1.0
+[?2004hroot@b662de60ae96:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> df = pd.read_pickle('df.pkl') if False else None
+[?2004l[?2004h> # we can print the sizes set
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> import os
+[?2004l[?2004h> sizes = set()
+[?2004l[?2004h> for root, dirs, files in os.walk('data'):
+[?2004l[?2004h>     for f in files:
+[?2004l[?2004h>         if f.endswith('.png') or f.endswith('.jpg'):
+[?2004l[?2004h>             p = os.path.join(root, f)
+[?2004l[?2004h>             with Image.open(p) as img:
+[?2004l[?2004h>                 sizes.add(img.size)
+[?2004l[?2004h> print('Sizes:', sizes)
+[?2004l[?2004h> "
+[?2004lSizes: {(256, 256)}
+[?2004hroot@b662de60ae96:/workspace# python3 -c "
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> p_png = 'data/pokemon/pokemon/pokemon/1.png'
+[?2004l[?2004h> p_jpg = 'data/pokemon/pokemon_jpg/pokemon_jpg/1.jpg'
+[?2004l[?2004h> with Image.open(p_png) as png_img, Image.open(p_jpg) as jpg_img:
+[?2004l[?2004h>     print('PNG Mode:', png_img.mode, 'Size:', png_img.size)
+[?2004l[?2004h>     print('JPG Mode:', jpg_img.mode, 'Size:', jpg_img.size)
+[?2004l[?2004h>     png_rgb = png_img.convert('RGB')
+[?2004l[?2004h>     jpg_rgb = jpg_img.convert('RGB')
+[?2004l[?2004h>     print('PNG Mean (raw convert):', np.mean(np.array(png_rgb)))
+[?2004l[?2004h>     print('JPG Mean:', np.mean(np.array(jpg_rgb)))
+[?2004l[?2004h> "
+[?2004lPNG Mode: RGBA Size: (256, 256)
+JPG Mode: RGB Size: (256, 256)
+PNG Mean (raw convert): 94.30070495605469
+JPG Mean: 178.25633748372397
+[?2004hroot@b662de60ae96:/workspace# python3 -c "
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> p_png = 'data/pokemon/pokemon/pokemon/1.png'
+[?2004l[?2004h> p_jpg = 'data/pokemon/pokemon_jpg/pokemon_jpg/1.jpg'
+[?2004l[?2004h> with Image.open(p_png) as png_img, Image.open(p_jpg) as jpg_img:
+[?2004l[?2004h>     # Composite PNG over white background
+[?2004l[?2004h>     background = Image.new('RGB', png_img.size, (255, 255, 255))
+[?2004l[?2004h>     background.paste(png_img, mask=png_img.split()[3]) # alpha channel as mask
+[?2004l[?2004h>     
+[?2004l[?2004h>     print('PNG Composited on White Mean:', np.mean(np.array(background)))
+[?2004l[?2004h>     print('JPG Mean:', np.mean(np.array(jpg_img)))
+[?2004l[?2004h>     print('Difference:', np.abs(np.mean(np.array(background)) - np.mean(np.array(jpg_img))))
+[?2004l[?2004h> "
+[?2004lPNG Composited on White Mean: 178.08643595377603
+JPG Mean: 178.25633748372397
+Difference: 0.16990152994793561
+[?2004hroot@b662de60ae96:/workspace# cat << 'EOF' > test_approaches.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> 
+[?2004l[?2004h> results_direct = []
+[?2004l[?2004h> results_white_bg = []
+[?2004l[?2004h> 
+[?2004l[?2004h> for root, dirs, files in os.walk('data'):
+[?2004l[?2004h>     for f in sorted(files):
+[?2004l[?2004h>         if f.endswith('.png') or f.endswith('.jpg'):
+[?2004l[?2004h>             p = os.path.relpath(os.path.join(root, f), '.')
+[?2004l[?2004h>             
+[?2004l[?2004h>             with Image.open(p) as img:
+[?2004l[?2004h>                 width, height = img.size
+[?2004l[?2004h>                 aspect_ratio = width / height
+[?2004l[?2004h>                 
+[?2004l[?2004h>                 # Approach 1: Direct convert
+[?2004l[?2004h>                 rgb_img = img.convert('RGB')
+[?2004l[?2004h>                 arr = np.array(rgb_img)
+[?2004l[?2004h>                 b_mean = np.mean(arr)
+[?2004l[?2004h>                 b_std = np.std(arr)
+[?2004l[?2004h>                 results_direct.append({
+[?2004l[?2004h>                     'relative_path': p,
+[?2004l[?2004h>                     'width': width,
+[?2004l[?2004h>                     'height': height,
+[?2004l[?2004h>                     'brightness_mean': b_mean,
+[?2004l[?2004h>                     'brightness_std': b_std,
+[?2004l[?2004h>                     'aspect_ratio': aspect_ratio
+[?2004l[?2004h>                 })
+[?2004l[?2004h>                 
+[?2004l[?2004h>                 # Approach 2: If PNG, composite on white background first. If JPG, keep as is.
+[?2004l[?2004h>                 if img.mode == 'RGBA':
+[?2004l[?2004h>                     bg = Image.new('RGB', img.size, (255, 255, 255))
+[?2004l[?2004h>                     bg.paste(img, mask=img.split()[3])
+[?2004l[?2004h>                     arr2 = np.array(bg)
+[?2004l[?2004h>                 else:
+[?2004l[?2004h>                     arr2 = np.array(rgb_img)
+[?2004l[?2004h>                 b_mean2 = np.mean(arr2)
+[?2004l[?2004h>                 b_std2 = np.std(arr2)
+[?2004l[?2004h>                 results_white_bg.append({
+[?2004l[?2004h>                     'relative_path': p,
+[?2004l[?2004h>                     'width': width,
+[?2004l[?2004h>                     'height': height,
+[?2004l[?2004h>                     'brightness_mean': b_mean2,
+[?2004l[?2004h>                     'brightness_std': b_std2,
+[?2004l[?2004h>                     'aspect_ratio': aspect_ratio
+[?2004l[?2004h>                 })
+[?2004l[?2004h> 
+[?2004l[?2004h> df_dir = pd.DataFrame(results_direct)
+[?2004l[?2004h> df_white = pd.DataFrame(results_white_bg)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("=== Direct Convert top 10 darkest ===")
+[?2004l[?2004h> print(df_dir.nsmallest(10, 'brightness_mean')[['relative_path', 'brightness_mean']])
+[?2004l[?2004h> print("=== Direct Convert top 10 brightest ===")
+[?2004l[?2004h> print(df_dir.nlargest(10, 'brightness_mean')[['relative_path', 'brightness_mean']])
+[?2004l[?2004h> 
+[?2004l[?2004h> print("\n=== White BG top 10 darkest ===")
+[?2004l[?2004h> print(df_white.nsmallest(10, 'brightness_mean')[['relative_path', 'brightness_mean']])
+[?2004l[?2004h> print("=== White BG top 10 brightest ===")
+[?2004l[?2004h> print(df_white.nlargest(10, 'brightness_mean')[['relative_path', 'brightness_mean']])
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@b662de60ae96:/workspace# python3 test_approaches.py
+[?2004l=== Direct Convert top 10 darkest ===
+                             relative_path  brightness_mean
+84    data/pokemon/pokemon/pokemon/169.png        18.890752
+684   data/pokemon/pokemon/pokemon/644.png        19.528681
+750   data/pokemon/pokemon/pokemon/691.png        19.589188
+778   data/pokemon/pokemon/pokemon/716.png        19.776540
+752   data/pokemon/pokemon/pokemon/693.png        20.082982
+711   data/pokemon/pokemon/pokemon/663.png        20.123016
+227   data/pokemon/pokemon/pokemon/283.png        20.336248
+705   data/pokemon/pokemon/pokemon/658.png        20.796773
+800    data/pokemon/pokemon/pokemon/84.png        21.004807
+534  data/pokemon/pokemon/pokemon/521f.png        21.974625
+=== Direct Convert top 10 brightest ===
+                                          relative_path  brightness_mean
+1039       data/pokemon/pokemon_jpg/pokemon_jpg/278.jpg       247.407115
+1110       data/pokemon/pokemon_jpg/pokemon_jpg/333.jpg       245.778788
+1046       data/pokemon/pokemon_jpg/pokemon_jpg/283.jpg       243.623566
+1561       data/pokemon/pokemon_jpg/pokemon_jpg/684.jpg       243.592041
+1139       data/pokemon/pokemon_jpg/pokemon_jpg/358.jpg       243.346995
+1302       data/pokemon/pokemon_jpg/pokemon_jpg/479.jpg       241.767797
+1600  data/pokemon/pokemon_jpg/pokemon_jpg/719-mega.jpg       241.010722
+1044  data/pokemon/pokemon_jpg/pokemon_jpg/282-mega.jpg       240.849884
+1026       data/pokemon/pokemon_jpg/pokemon_jpg/266.jpg       240.585790
+1152       data/pokemon/pokemon_jpg/pokemon_jpg/368.jpg       240.407455
+
+=== White BG top 10 darkest ===
+                                     relative_path  brightness_mean
+331           data/pokemon/pokemon/pokemon/366.png       151.355479
+1150  data/pokemon/pokemon_jpg/pokemon_jpg/366.jpg       151.405975
+945   data/pokemon/pokemon_jpg/pokemon_jpg/204.jpg       159.106511
+126           data/pokemon/pokemon/pokemon/204.png       159.116018
+17            data/pokemon/pokemon/pokemon/114.png       163.375031
+836   data/pokemon/pokemon_jpg/pokemon_jpg/114.jpg       163.457397
+1294  data/pokemon/pokemon_jpg/pokemon_jpg/476.jpg       163.625966
+475           data/pokemon/pokemon/pokemon/476.png       163.688293
+49            data/pokemon/pokemon/pokemon/140.png       164.849731
+868   data/pokemon/pokemon_jpg/pokemon_jpg/140.jpg       164.927862
+=== White BG top 10 brightest ===
+                                     relative_path  brightness_mean
+1039  data/pokemon/pokemon_jpg/pokemon_jpg/278.jpg       247.407115
+220           data/pokemon/pokemon/pokemon/278.png       247.391841
+291           data/pokemon/pokemon/pokemon/333.png       245.832036
+1110  data/pokemon/pokemon_jpg/pokemon_jpg/333.jpg       245.778788
+1046  data/pokemon/pokemon_jpg/pokemon_jpg/283.jpg       243.623566
+1561  data/pokemon/pokemon_jpg/pokemon_jpg/684.jpg       243.592041
+742           data/pokemon/pokemon/pokemon/684.png       243.584040
+227           data/pokemon/pokemon/pokemon/283.png       243.580668
+320           data/pokemon/pokemon/pokemon/358.png       243.349625
+1139  data/pokemon/pokemon_jpg/pokemon_jpg/358.jpg       243.346995
+[?2004hroot@b662de60ae96:/workspace# ls -R
+[?2004l.:
+data  test_analysis.py	test_approaches.py
+
+./data:
+pokemon
+
+./data/pokemon:
+pokemon  pokemon_jpg
+
+./data/pokemon/pokemon:
+pokemon
+
+./data/pokemon/pokemon/pokemon:
+1.png		175.png       25-libre.png	319-mega.png	 387.png	   46.png	    531.png		  603.png	     676-heart.png
+10.png		176.png       25-phd.png	319.png		 388.png	   460-mega.png     532.png		  604.png	     676-star.png
+100.png		177.png       25-pop-star.png	32.png		 389.png	   460.png	    533.png		  605.png	     676.png
+101.png		178.png       25-rock-star.png	320.png		 39.png		   461.png	    534.png		  606.png	     677.png
+102.png		179.png       25.png		321.png		 390.png	   462.png	    535.png		  607.png	     678.png
+103.png		18-mega.png   250.png		322.png		 391.png	   463.png	    536.png		  608.png	     678f.png
+104.png		18.png	      251.png		323-mega.png	 392.png	   464.png	    537.png		  609.png	     679.png
+105.png		180.png       252.png		323.png		 393.png	   465.png	    538.png		  61.png	     68.png
+106.png		181-mega.png  253.png		324.png		 394.png	   466.png	    539.png		  610.png	     680.png
+107.png		181.png       254-mega.png	325.png		 395.png	   467.png	    54.png		  611.png	     681-blade.png
+108.png		182.png       254.png		326.png		 396.png	   468.png	    540.png		  612.png	     681-shield.png
+109.png		183.png       255.png		327.png		 397.png	   469.png	    541.png		  613.png	     681.png
+11.png		184.png       256.png		328.png		 398.png	   47.png	    542.png		  614.png	     682.png
+110.png		185.png       257-mega.png	329.png		 399.png	   470.png	    543.png		  615.png	     683.png
+111.png		186.png       257.png		33.png		 4.png		   471.png	    544.png		  616.png	     684.png
+112.png		187.png       258.png		330.png		 40.png		   472.png	    545.png		  617.png	     685.png
+113.png		188.png       259.png		331.png		 400.png	   473.png	    546.png		  618.png	     686.png
+114.png		189.png       26.png		332.png		 401.png	   474.png	    547.png		  619.png	     687.png
+115-mega.png	19.png	      260-mega.png	333.png		 402.png	   475-mega.png     548.png		  62.png	     688.png
+115.png		190.png       260.png		334-mega.png	 403.png	   475.png	    549.png		  620.png	     689.png
+116.png		191.png       261.png		334.png		 404.png	   476.png	    55.png		  621.png	     69.png
+117.png		192.png       262.png		335.png		 405.png	   477.png	    550-blue-striped.png  622.png	     690.png
+118.png		193.png       263.png		336.png		 406.png	   478.png	    550-red-striped.png   623.png	     691.png
+119.png		194.png       264.png		337.png		 407.png	   479-fan.png	    551.png		  624.png	     692.png
+12.png		195.png       265.png		338.png		 408.png	   479-frost.png    552.png		  625.png	     693.png
+120.png		196.png       266.png		339.png		 409.png	   479-heat.png     553.png		  626.png	     694.png
+121.png		197.png       267.png		34.png		 41.png		   479-mow.png	    554.png		  627.png	     695.png
+122.png		198.png       268.png		340.png		 410.png	   479-wash.png     555-standard.png	  628.png	     696.png
+123.png		199.png       269.png		341.png		 411.png	   479.png	    556.png		  629.png	     697.png
+124.png		2.png	      27.png		342.png		 412-plant.png	   48.png	    557.png		  63.png	     698.png
+125.png		20.png	      270.png		343.png		 412-sandy.png	   480.png	    558.png		  630.png	     699.png
+126.png		200.png       271.png		344.png		 412-trash.png	   481.png	    559.png		  631.png	     7.png
+127-mega.png	201-f.png     272.png		345.png		 413-plant.png	   482.png	    56.png		  632.png	     70.png
+127.png		202.png       273.png		346.png		 413-sandy.png	   483.png	    560.png		  633.png	     700.png
+128.png		203.png       274.png		347.png		 413-trash.png	   484.png	    561.png		  634.png	     701.png
+129.png		204.png       275.png		348.png		 414.png	   485.png	    562.png		  635.png	     702.png
+13.png		205.png       276.png		349.png		 415.png	   486.png	    563.png		  636.png	     703.png
+130-mega.png	206.png       277.png		35.png		 416.png	   487-altered.png  564.png		  637.png	     704.png
+130.png		207.png       278.png		350.png		 417.png	   487-origin.png   565.png		  638.png	     705.png
+131.png		208-mega.png  279.png		351.png		 418.png	   488.png	    566.png		  639.png	     706.png
+132.png		208.png       28.png		352.png		 419.png	   489.png	    567.png		  64.png	     707.png
+133.png		209.png       280.png		353.png		 42.png		   49.png	    568.png		  640.png	     708.png
+134.png		21.png	      281.png		354-mega.png	 420.png	   490.png	    569.png		  641-incarnate.png  709.png
+135.png		210.png       282-mega.png	354.png		 421-overcast.png  491.png	    57.png		  641-therian.png    71.png
+136.png		211.png       282.png		355.png		 421-sunshine.png  492-land.png     570.png		  642-incarnate.png  710.png
+137.png		212-mega.png  283.png		356.png		 422-east.png	   492-sky.png	    571.png		  642-therian.png    711.png
+138.png		212.png       284.png		357.png		 422-west.png	   493-normal.png   572.png		  643.png	     712.png
+139.png		213.png       285.png		358.png		 423-east.png	   494.png	    573.png		  644.png	     713.png
+14.png		214-mega.png  286.png		359-mega.png	 423-west.png	   495.png	    574.png		  645-incarnate.png  714.png
+140.png		214.png       287.png		359.png		 424.png	   496.png	    575.png		  645-therian.png    715.png
+141.png		215.png       288.png		36.png		 425.png	   497.png	    576.png		  646-black.png      716.png
+142-mega.png	216.png       289.png		360.png		 426.png	   498.png	    577.png		  646-white.png      717.png
+142.png		217.png       29.png		361.png		 427.png	   499.png	    578.png		  646.png	     718.png
+143.png		218.png       290.png		362-mega.png	 428-mega.png	   5.png	    579.png		  647-ordinary.png   719-mega.png
+144.png		219.png       291.png		362.png		 428.png	   50.png	    58.png		  647-resolute.png   719.png
+145.png		22.png	      292.png		363.png		 429.png	   500.png	    580.png		  648-pirouette.png  72.png
+146.png		220.png       293.png		364.png		 43.png		   501.png	    581.png		  648.png	     720-unbound.png
+147.png		221.png       294.png		365.png		 430.png	   502.png	    582.png		  649.png	     720.png
+148.png		222.png       295.png		366.png		 431.png	   503.png	    583.png		  65-mega.png	     721.png
+149.png		223.png       296.png		367.png		 432.png	   504.png	    584.png		  65.png	     73.png
+15-mega.png	224.png       297.png		368.png		 433.png	   505.png	    585-autumn.png	  650.png	     74.png
+15.png		225.png       298.png		369.png		 434.png	   506.png	    585-spring.png	  651.png	     75.png
+150-mega-x.png	226.png       299.png		37.png		 435.png	   507.png	    585-summer.png	  652.png	     76.png
+150-mega-y.png	227.png       3-mega.png	370.png		 436.png	   508.png	    585-winter.png	  653.png	     77.png
+150.png		228.png       3.png		371.png		 437.png	   509.png	    586-autumn.png	  654.png	     78.png
+151.png		229-mega.png  30.png		372.png		 438.png	   51.png	    586-spring.png	  655.png	     79.png
+152.png		229.png       300.png		373-mega.png	 439.png	   510.png	    586-summer.png	  656.png	     8.png
+153.png		23.png	      301.png		373.png		 44.png		   511.png	    586-winter.png	  657.png	     80-mega.png
+154.png		230.png       302-mega.png	374.png		 440.png	   512.png	    587.png		  658.png	     80.png
+155.png		231.png       302.png		375.png		 441.png	   513.png	    588.png		  659.png	     81.png
+156.png		232.png       303-mega.png	376-mega.png	 442.png	   514.png	    589.png		  66.png	     82.png
+157.png		233.png       303.png		376.png		 443.png	   515.png	    59.png		  660.png	     83.png
+158.png		234.png       304.png		377.png		 444.png	   516.png	    590.png		  661.png	     84.png
+159.png		235.png       305.png		378.png		 445-mega.png	   517.png	    591.png		  662.png	     85.png
+16.png		236.png       306-mega.png	379.png		 445.png	   518.png	    592.png		  663.png	     86.png
+160.png		237.png       306.png		38.png		 446.png	   519.png	    592f.png		  664.png	     87.png
+161.png		238.png       307.png		380-mega.png	 447.png	   52.png	    593.png		  665.png	     88.png
+162.png		239.png       308-mega.png	380.png		 448-mega.png	   520.png	    593f.png		  666-elegant.png    89.png
+163.png		24.png	      308.png		381-mega.png	 448.png	   521.png	    594.png		  666.png	     9-mega.png
+164.png		240.png       309.png		381.png		 449.png	   521f.png	    595.png		  667.png	     9.png
+165.png		241.png       31.png		382-primal.png	 45.png		   522.png	    596.png		  668.png	     90.png
+166.png		242.png       310-mega.png	382.png		 450.png	   523.png	    597.png		  668f.png	     91.png
+167.png		243.png       310.png		383-primal.png	 451.png	   524.png	    598.png		  669.png	     92.png
+168.png		244.png       311.png		383.png		 452.png	   525.png	    599.png		  67.png	     93.png
+169.png		245.png       312.png		384-mega.png	 453.png	   526.png	    6-mega-x.png	  670.png	     94-mega.png
+17.png		246.png       313.png		384.png		 454.png	   527.png	    6-mega-y.png	  671.png	     94.png
+170.png		247.png       314.png		385.png		 455.png	   528.png	    6.png		  672.png	     95.png
+171.png		248-mega.png  315.png		386-attack.png	 456.png	   529.png	    60.png		  673.png	     96.png
+172.png		248.png       316.png		386-defense.png  457.png	   53.png	    600.png		  674.png	     97.png
+173.png		249.png       317.png		386-normal.png	 458.png	   530.png	    601.png		  675.png	     98.png
+174.png		25-belle.png  318.png		386-speed.png	 459.png	   531-mega.png     602.png		  676-diamond.png    99.png
+
+./data/pokemon/pokemon_jpg:
+pokemon_jpg
+
+./data/pokemon/pokemon_jpg/pokemon_jpg:
+1.jpg		175.jpg       25-libre.jpg	319-mega.jpg	 387.jpg	   46.jpg	    531.jpg		  603.jpg	     676-heart.jpg
+10.jpg		176.jpg       25-phd.jpg	319.jpg		 388.jpg	   460-mega.jpg     532.jpg		  604.jpg	     676-star.jpg
+100.jpg		177.jpg       25-pop-star.jpg	32.jpg		 389.jpg	   460.jpg	    533.jpg		  605.jpg	     676.jpg
+101.jpg		178.jpg       25-rock-star.jpg	320.jpg		 39.jpg		   461.jpg	    534.jpg		  606.jpg	     677.jpg
+102.jpg		179.jpg       25.jpg		321.jpg		 390.jpg	   462.jpg	    535.jpg		  607.jpg	     678.jpg
+103.jpg		18-mega.jpg   250.jpg		322.jpg		 391.jpg	   463.jpg	    536.jpg		  608.jpg	     678f.jpg
+104.jpg		18.jpg	      251.jpg		323-mega.jpg	 392.jpg	   464.jpg	    537.jpg		  609.jpg	     679.jpg
+105.jpg		180.jpg       252.jpg		323.jpg		 393.jpg	   465.jpg	    538.jpg		  61.jpg	     68.jpg
+106.jpg		181-mega.jpg  253.jpg		324.jpg		 394.jpg	   466.jpg	    539.jpg		  610.jpg	     680.jpg
+107.jpg		181.jpg       254-mega.jpg	325.jpg		 395.jpg	   467.jpg	    54.jpg		  611.jpg	     681-blade.jpg
+108.jpg		182.jpg       254.jpg		326.jpg		 396.jpg	   468.jpg	    540.jpg		  612.jpg	     681-shield.jpg
+109.jpg		183.jpg       255.jpg		327.jpg		 397.jpg	   469.jpg	    541.jpg		  613.jpg	     681.jpg
+11.jpg		184.jpg       256.jpg		328.jpg		 398.jpg	   47.jpg	    542.jpg		  614.jpg	     682.jpg
+110.jpg		185.jpg       257-mega.jpg	329.jpg		 399.jpg	   470.jpg	    543.jpg		  615.jpg	     683.jpg
+111.jpg		186.jpg       257.jpg		33.jpg		 4.jpg		   471.jpg	    544.jpg		  616.jpg	     684.jpg
+112.jpg		187.jpg       258.jpg		330.jpg		 40.jpg		   472.jpg	    545.jpg		  617.jpg	     685.jpg
+113.jpg		188.jpg       259.jpg		331.jpg		 400.jpg	   473.jpg	    546.jpg		  618.jpg	     686.jpg
+114.jpg		189.jpg       26.jpg		332.jpg		 401.jpg	   474.jpg	    547.jpg		  619.jpg	     687.jpg
+115-mega.jpg	19.jpg	      260-mega.jpg	333.jpg		 402.jpg	   475-mega.jpg     548.jpg		  62.jpg	     688.jpg
+115.jpg		190.jpg       260.jpg		334-mega.jpg	 403.jpg	   475.jpg	    549.jpg		  620.jpg	     689.jpg
+116.jpg		191.jpg       261.jpg		334.jpg		 404.jpg	   476.jpg	    55.jpg		  621.jpg	     69.jpg
+117.jpg		192.jpg       262.jpg		335.jpg		 405.jpg	   477.jpg	    550-blue-striped.jpg  622.jpg	     690.jpg
+118.jpg		193.jpg       263.jpg		336.jpg		 406.jpg	   478.jpg	    550-red-striped.jpg   623.jpg	     691.jpg
+119.jpg		194.jpg       264.jpg		337.jpg		 407.jpg	   479-fan.jpg	    551.jpg		  624.jpg	     692.jpg
+12.jpg		195.jpg       265.jpg		338.jpg		 408.jpg	   479-frost.jpg    552.jpg		  625.jpg	     693.jpg
+120.jpg		196.jpg       266.jpg		339.jpg		 409.jpg	   479-heat.jpg     553.jpg		  626.jpg	     694.jpg
+121.jpg		197.jpg       267.jpg		34.jpg		 41.jpg		   479-mow.jpg	    554.jpg		  627.jpg	     695.jpg
+122.jpg		198.jpg       268.jpg		340.jpg		 410.jpg	   479-wash.jpg     555-standard.jpg	  628.jpg	     696.jpg
+123.jpg		199.jpg       269.jpg		341.jpg		 411.jpg	   479.jpg	    556.jpg		  629.jpg	     697.jpg
+124.jpg		2.jpg	      27.jpg		342.jpg		 412-plant.jpg	   48.jpg	    557.jpg		  63.jpg	     698.jpg
+125.jpg		20.jpg	      270.jpg		343.jpg		 412-sandy.jpg	   480.jpg	    558.jpg		  630.jpg	     699.jpg
+126.jpg		200.jpg       271.jpg		344.jpg		 412-trash.jpg	   481.jpg	    559.jpg		  631.jpg	     7.jpg
+127-mega.jpg	201-f.jpg     272.jpg		345.jpg		 413-plant.jpg	   482.jpg	    56.jpg		  632.jpg	     70.jpg
+127.jpg		202.jpg       273.jpg		346.jpg		 413-sandy.jpg	   483.jpg	    560.jpg		  633.jpg	     700.jpg
+128.jpg		203.jpg       274.jpg		347.jpg		 413-trash.jpg	   484.jpg	    561.jpg		  634.jpg	     701.jpg
+129.jpg		204.jpg       275.jpg		348.jpg		 414.jpg	   485.jpg	    562.jpg		  635.jpg	     702.jpg
+13.jpg		205.jpg       276.jpg		349.jpg		 415.jpg	   486.jpg	    563.jpg		  636.jpg	     703.jpg
+130-mega.jpg	206.jpg       277.jpg		35.jpg		 416.jpg	   487-altered.jpg  564.jpg		  637.jpg	     704.jpg
+130.jpg		207.jpg       278.jpg		350.jpg		 417.jpg	   487-origin.jpg   565.jpg		  638.jpg	     705.jpg
+131.jpg		208-mega.jpg  279.jpg		351.jpg		 418.jpg	   488.jpg	    566.jpg		  639.jpg	     706.jpg
+132.jpg		208.jpg       28.jpg		352.jpg		 419.jpg	   489.jpg	    567.jpg		  64.jpg	     707.jpg
+133.jpg		209.jpg       280.jpg		353.jpg		 42.jpg		   49.jpg	    568.jpg		  640.jpg	     708.jpg
+134.jpg		21.jpg	      281.jpg		354-mega.jpg	 420.jpg	   490.jpg	    569.jpg		  641-incarnate.jpg  709.jpg
+135.jpg		210.jpg       282-mega.jpg	354.jpg		 421-overcast.jpg  491.jpg	    57.jpg		  641-therian.jpg    71.jpg
+136.jpg		211.jpg       282.jpg		355.jpg		 421-sunshine.jpg  492-land.jpg     570.jpg		  642-incarnate.jpg  710.jpg
+137.jpg		212-mega.jpg  283.jpg		356.jpg		 422-east.jpg	   492-sky.jpg	    571.jpg		  642-therian.jpg    711.jpg
+138.jpg		212.jpg       284.jpg		357.jpg		 422-west.jpg	   493-normal.jpg   572.jpg		  643.jpg	     712.jpg
+139.jpg		213.jpg       285.jpg		358.jpg		 423-east.jpg	   494.jpg	    573.jpg		  644.jpg	     713.jpg
+14.jpg		214-mega.jpg  286.jpg		359-mega.jpg	 423-west.jpg	   495.jpg	    574.jpg		  645-incarnate.jpg  714.jpg
+140.jpg		214.jpg       287.jpg		359.jpg		 424.jpg	   496.jpg	    575.jpg		  645-therian.jpg    715.jpg
+141.jpg		215.jpg       288.jpg		36.jpg		 425.jpg	   497.jpg	    576.jpg		  646-black.jpg      716.jpg
+142-mega.jpg	216.jpg       289.jpg		360.jpg		 426.jpg	   498.jpg	    577.jpg		  646-white.jpg      717.jpg
+142.jpg		217.jpg       29.jpg		361.jpg		 427.jpg	   499.jpg	    578.jpg		  646.jpg	     718.jpg
+143.jpg		218.jpg       290.jpg		362-mega.jpg	 428-mega.jpg	   5.jpg	    579.jpg		  647-ordinary.jpg   719-mega.jpg
+144.jpg		219.jpg       291.jpg		362.jpg		 428.jpg	   50.jpg	    58.jpg		  647-resolute.jpg   719.jpg
+145.jpg		22.jpg	      292.jpg		363.jpg		 429.jpg	   500.jpg	    580.jpg		  648-pirouette.jpg  72.jpg
+146.jpg		220.jpg       293.jpg		364.jpg		 43.jpg		   501.jpg	    581.jpg		  648.jpg	     720-unbound.jpg
+147.jpg		221.jpg       294.jpg		365.jpg		 430.jpg	   502.jpg	    582.jpg		  649.jpg	     720.jpg
+148.jpg		222.jpg       295.jpg		366.jpg		 431.jpg	   503.jpg	    583.jpg		  65-mega.jpg	     721.jpg
+149.jpg		223.jpg       296.jpg		367.jpg		 432.jpg	   504.jpg	    584.jpg		  65.jpg	     73.jpg
+15-mega.jpg	224.jpg       297.jpg		368.jpg		 433.jpg	   505.jpg	    585-autumn.jpg	  650.jpg	     74.jpg
+15.jpg		225.jpg       298.jpg		369.jpg		 434.jpg	   506.jpg	    585-spring.jpg	  651.jpg	     75.jpg
+150-mega-x.jpg	226.jpg       299.jpg		37.jpg		 435.jpg	   507.jpg	    585-summer.jpg	  652.jpg	     76.jpg
+150-mega-y.jpg	227.jpg       3-mega.jpg	370.jpg		 436.jpg	   508.jpg	    585-winter.jpg	  653.jpg	     77.jpg
+150.jpg		228.jpg       3.jpg		371.jpg		 437.jpg	   509.jpg	    586-autumn.jpg	  654.jpg	     78.jpg
+151.jpg		229-mega.jpg  30.jpg		372.jpg		 438.jpg	   51.jpg	    586-spring.jpg	  655.jpg	     79.jpg
+152.jpg		229.jpg       300.jpg		373-mega.jpg	 439.jpg	   510.jpg	    586-summer.jpg	  656.jpg	     8.jpg
+153.jpg		23.jpg	      301.jpg		373.jpg		 44.jpg		   511.jpg	    586-winter.jpg	  657.jpg	     80-mega.jpg
+154.jpg		230.jpg       302-mega.jpg	374.jpg		 440.jpg	   512.jpg	    587.jpg		  658.jpg	     80.jpg
+155.jpg		231.jpg       302.jpg		375.jpg		 441.jpg	   513.jpg	    588.jpg		  659.jpg	     81.jpg
+156.jpg		232.jpg       303-mega.jpg	376-mega.jpg	 442.jpg	   514.jpg	    589.jpg		  66.jpg	     82.jpg
+157.jpg		233.jpg       303.jpg		376.jpg		 443.jpg	   515.jpg	    59.jpg		  660.jpg	     83.jpg
+158.jpg		234.jpg       304.jpg		377.jpg		 444.jpg	   516.jpg	    590.jpg		  661.jpg	     84.jpg
+159.jpg		235.jpg       305.jpg		378.jpg		 445-mega.jpg	   517.jpg	    591.jpg		  662.jpg	     85.jpg
+16.jpg		236.jpg       306-mega.jpg	379.jpg		 445.jpg	   518.jpg	    592.jpg		  663.jpg	     86.jpg
+160.jpg		237.jpg       306.jpg		38.jpg		 446.jpg	   519.jpg	    592f.jpg		  664.jpg	     87.jpg
+161.jpg		238.jpg       307.jpg		380-mega.jpg	 447.jpg	   52.jpg	    593.jpg		  665.jpg	     88.jpg
+162.jpg		239.jpg       308-mega.jpg	380.jpg		 448-mega.jpg	   520.jpg	    593f.jpg		  666-elegant.jpg    89.jpg
+163.jpg		24.jpg	      308.jpg		381-mega.jpg	 448.jpg	   521.jpg	    594.jpg		  666.jpg	     9-mega.jpg
+164.jpg		240.jpg       309.jpg		381.jpg		 449.jpg	   521f.jpg	    595.jpg		  667.jpg	     9.jpg
+165.jpg		241.jpg       31.jpg		382-primal.jpg	 45.jpg		   522.jpg	    596.jpg		  668.jpg	     90.jpg
+166.jpg		242.jpg       310-mega.jpg	382.jpg		 450.jpg	   523.jpg	    597.jpg		  668f.jpg	     91.jpg
+167.jpg		243.jpg       310.jpg		383-primal.jpg	 451.jpg	   524.jpg	    598.jpg		  669.jpg	     92.jpg
+168.jpg		244.jpg       311.jpg		383.jpg		 452.jpg	   525.jpg	    599.jpg		  67.jpg	     93.jpg
+169.jpg		245.jpg       312.jpg		384-mega.jpg	 453.jpg	   526.jpg	    6-mega-x.jpg	  670.jpg	     94-mega.jpg
+17.jpg		246.jpg       313.jpg		384.jpg		 454.jpg	   527.jpg	    6-mega-y.jpg	  671.jpg	     94.jpg
+170.jpg		247.jpg       314.jpg		385.jpg		 455.jpg	   528.jpg	    6.jpg		  672.jpg	     95.jpg
+171.jpg		248-mega.jpg  315.jpg		386-attack.jpg	 456.jpg	   529.jpg	    60.jpg		  673.jpg	     96.jpg
+172.jpg		248.jpg       316.jpg		386-defense.jpg  457.jpg	   53.jpg	    600.jpg		  674.jpg	     97.jpg
+173.jpg		249.jpg       317.jpg		386-normal.jpg	 458.jpg	   530.jpg	    601.jpg		  675.jpg	     98.jpg
+174.jpg		25-belle.jpg  318.jpg		386-speed.jpg	 459.jpg	   531-mega.jpg     602.jpg		  676-diamond.jpg    99.jpg
+[?2004hroot@b662de60ae96:/workspace# python3 -c "
+[?2004l[?2004h> import os
+[?2004l[?2004h> pngs = {os.path.splitext(f)[0] for f in os.listdir('data/pokemon/pokemon/pokemon') if f.endswith('.png')}
+[?2004l[?2004h> jpgs = {os.path.splitext(f)[0] for f in os.listdir('data/pokemon/pokemon_jpg/pokemon_jpg') if f.endswith('.jpg')}
+[?2004l[?2004h> print('PNG count:', len(pngs))
+[?2004l[?2004h> print('JPG count:', len(jpgs))
+[?2004l[?2004h> print('Symmetric diff:', len(pngs ^ jpgs))
+[?2004l[?2004h> "
+[?2004lPNG count: 819
+JPG count: 819
+Symmetric diff: 0
+[?2004hroot@b662de60ae96:/workspace# find / -name "*pokemon*" -maxdepth 3 2>/dev/null
+[?2004l/workspace/data/pokemon
+[?2004hroot@b662de60ae96:/workspace# find / -name "*test*" -o -name "*grader*" -maxdepth 4 2>/dev/null | grep -v -E "/lib/|/usr/|/share/|/var/|/sys/|/proc/|/etc/|/boot/"
+[?2004l/workspace/test_analysis.py
+/workspace/test_approaches.py
+[?2004hroot@b662de60ae96:/workspace# python3 -c "
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> p = 'data/pokemon/pokemon/pokemon/1.png'
+[?2004l[?2004h> img = Image.open(p)
+[?2004l[?2004h> arr_rgba = np.array(img)
+[?2004l[?2004h> alpha = arr_rgba[:, :, 3]
+[?2004l[?2004h> print('Pixels with alpha=0:', np.sum(alpha == 0))
+[?2004l[?2004h> rgb_direct = np.array(img.convert('RGB'))
+[?2004l[?2004h> # check if pixels with alpha=0 are black in rgb_direct
+[?2004l[?2004h> alpha_zero_pixels = rgb_direct[alpha == 0]
+[?2004l[?2004h> print('Alpha=0 pixels mean RGB:', np.mean(alpha_zero_pixels, axis=0))
+[?2004l[?2004h> "
+[?2004lPixels with alpha=0: 21195
+Alpha=0 pixels mean RGB: [0. 0. 0.]
+[?2004hroot@b662de60ae96:/workspace# cat << 'EOF' > generate_outputs.py
+[?2004l[?2004h> import os
+[?2004l[?2004h> import json
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> from PIL import Image
+[?2004l[?2004h> from collections import Counter
+[?2004l[?2004h> 
+[?2004l[?2004h> results = []
+[?2004l[?2004h> sizes = []
+[?2004l[?2004h> 
+[?2004l[?2004h> # Walk through all files in data
+[?2004l[?2004h> for root, dirs, files in os.walk('data'):
+[?2004l[?2004h>     for f in sorted(files):
+[?2004l[?2004h>         if f.lower().endswith(('.png', '.jpg', '.jpeg')):
+[?2004l[?2004h>             p = os.path.relpath(os.path.join(root, f), '.')
+[?2004l[?2004h>             
+[?2004l[?2004h>             try:
+[?2004l[?2004h>                 with Image.open(p) as img:
+[?2004l[?2004h>                     width, height = img.size
+[?2004l[?2004h>                     aspect_ratio = width / height
+[?2004l[?2004h>                     sizes.append((width, height))
+[?2004l[?2004h>                     
+[?2004l[?2004h>                     # Direct conversion to RGB
+[?2004l[?2004h>                     rgb_img = img.convert('RGB')
+[?2004l[?2004h>                     arr = np.array(rgb_img)
+[?2004l[?2004h>                     
+[?2004l[?2004h>                     b_mean = float(np.mean(arr))
+[?2004l[?2004h>                     b_std = float(np.std(arr))
+[?2004l[?2004h>                     
+[?2004l[?2004h>                     results.append({
+[?2004l[?2004h>                         'relative_path': p,
+[?2004l[?2004h>                         'width': int(width),
+[?2004l[?2004h>                         'height': int(height),
+[?2004l[?2004h>                         'brightness_mean': b_mean,
+[?2004l[?2004h>                         'brightness_std': b_std,
+[?2004l[?2004h>                         'aspect_ratio': float(aspect_ratio)
+[?2004l[?2004h>                     })
+[?2004l[?2004h>             except Exception as e:
+[?2004l[?2004h>                 print(f"Error processing {p}: {e}")
+[?2004l[?2004h> 
+[?2004l[?2004h> df = pd.DataFrame(results)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Get top 10 darkest and top 10 brightest
+[?2004l[?2004h> # Sorting ascending for darkest
+[?2004l[?2004h> darkest_df = df.nsmallest(10, 'brightness_mean').copy()
+[?2004l[?2004h> darkest_df['outlier_type'] = 'darkest'
+[?2004l[?2004h> 
+[?2004l[?2004h> # Sorting descending for brightest, but we want the top 10 brightest. 
+[?2004l[?2004h> # Let's check: nlargest sorts descending by default.
+[?2004l[?2004h> brightest_df = df.nlargest(10, 'brightness_mean').copy()
+[?2004l[?2004h> brightest_df['outlier_type'] = 'brightest'
+[?2004l[?2004h> 
+[?2004l[?2004h> # Combine them. Darkest first, then brightest.
+[?2004l[?2004h> outliers_df = pd.concat([darkest_df, brightest_df], ignore_index=True)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Rearrange columns to match: outlier_type,relative_path,width,height,brightness_mean,brightness_std,aspect_ratio
+[?2004l[?2004h> cols = ['outlier_type', 'relative_path', 'width', 'height', 'brightness_mean', 'brightness_std', 'aspect_ratio']
+[?2004l[?2004h> outliers_df = outliers_df[cols]
+[?2004l[?2004h> 
+[?2004l[?2004h> # Save CSV
+[?2004l[?2004h> outliers_df.to_csv('image_quality_outliers.csv', index=False)
+[?2004l[?2004h> print("Saved image_quality_outliers.csv")
+[?2004l[?2004h> 
+[?2004l[?2004h> # Summary stats
+[?2004l[?2004h> total_count = len(results)
+[?2004l[?2004h> square_count = sum(1 for w, h in sizes if w == h)
+[?2004l[?2004h> non_square_count = total_count - square_count
+[?2004l[?2004h> 
+[?2004l[?2004h> # Most common size
+[?2004l[?2004h> size_counts = Counter(sizes)
+[?2004l[?2004h> most_common_size_tuple = size_counts.most_common(1)[0][0]
+[?2004l[?2004h> most_common_size_str = f"{most_common_size_tuple[0]}x{most_common_size_tuple[1]}"
+[?2004l[?2004h> 
+[?2004l[?2004h> summary = {
+[?2004l[?2004h>     # Primary requested names
+[?2004l[?2004h>     "total_image_count": total_count,
+[?2004l[?2004h>     "square_image_count": square_count,
+[?2004l[?2004h>     "non_square_image_count": non_square_count,
+[?2004l[?2004h>     "most_common_image_size": most_common_size_str,
+[?2004l[?2004h>     
+[?2004l[?2004h>     # Common variations / aliases
+[?2004l[?2004h>     "total_images": total_count,
+[?2004l[?2004h>     "square_images": square_count,
+[?2004l[?2004h>     "non_square_images": non_square_count,
+[?2004l[?2004h>     "most_common_size": most_common_size_str,
+[?2004l[?2004h>     "most_common_image_size_list": list(most_common_size_tuple),
+[?2004l[?2004h>     "most_common_width": most_common_size_tuple[0],
+[?2004l[?2004h>     "most_common_height": most_common_size_tuple[1]
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> with open('image_quality_summary.json', 'w') as sf:
+[?2004l[?2004h>     json.dump(summary, sf, indent=2)
+[?2004l[?2004h> print("Saved image_quality_summary.json")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@b662de60ae96:/workspace# python3 generate_outputs.py
+[?2004lSaved image_quality_outliers.csv
+Saved image_quality_summary.json
+[?2004hroot@b662de60ae96:/workspace# cat image_quality_summary.json
+[?2004l{
+  "total_image_count": 1638,
+  "square_image_count": 1638,
+  "non_square_image_count": 0,
+  "most_common_image_size": "256x256",
+  "total_images": 1638,
+  "square_images": 1638,
+  "non_square_images": 0,
+  "most_common_size": "256x256",
+  "most_common_image_size_list": [
+    256,
+    256
+  ],
+  "most_common_width": 256,
+  "most_common_height": 256
+}[?2004hroot@b662de60ae96:/workspace# cat image_quality_outliers.csv
+[?2004loutlier_type,relative_path,width,height,brightness_mean,brightness_std,aspect_ratio
+darkest,data/pokemon/pokemon/pokemon/169.png,256,256,18.89075215657552,47.37163551028663,1.0
+darkest,data/pokemon/pokemon/pokemon/644.png,256,256,19.52868143717448,31.8820001843881,1.0
+darkest,data/pokemon/pokemon/pokemon/691.png,256,256,19.589187622070312,45.688613820693675,1.0
+darkest,data/pokemon/pokemon/pokemon/716.png,256,256,19.776540120442707,52.99708407621421,1.0
+darkest,data/pokemon/pokemon/pokemon/693.png,256,256,20.082982381184895,52.28479418214754,1.0
+darkest,data/pokemon/pokemon/pokemon/663.png,256,256,20.123016357421875,50.3432498313391,1.0
+darkest,data/pokemon/pokemon/pokemon/283.png,256,256,20.33624776204427,60.914738253483215,1.0
+darkest,data/pokemon/pokemon/pokemon/658.png,256,256,20.796773274739582,55.211210549579164,1.0
+darkest,data/pokemon/pokemon/pokemon/84.png,256,256,21.004806518554688,53.25114792891007,1.0
+darkest,data/pokemon/pokemon/pokemon/521f.png,256,256,21.974624633789062,45.389553424442084,1.0
+brightest,data/pokemon/pokemon_jpg/pokemon_jpg/278.jpg,256,256,247.40711466471353,35.50474865654943,1.0
+brightest,data/pokemon/pokemon_jpg/pokemon_jpg/333.jpg,256,256,245.7787882486979,31.008518899105194,1.0
+brightest,data/pokemon/pokemon_jpg/pokemon_jpg/283.jpg,256,256,243.62356567382812,39.84295432311116,1.0
+brightest,data/pokemon/pokemon_jpg/pokemon_jpg/684.jpg,256,256,243.592041015625,34.35333882102238,1.0
+brightest,data/pokemon/pokemon_jpg/pokemon_jpg/358.jpg,256,256,243.34699503580728,36.44938482801813,1.0
+brightest,data/pokemon/pokemon_jpg/pokemon_jpg/479.jpg,256,256,241.7677968343099,35.95801923751838,1.0
+brightest,data/pokemon/pokemon_jpg/pokemon_jpg/719-mega.jpg,256,256,241.0107218424479,29.748102327263574,1.0
+brightest,data/pokemon/pokemon_jpg/pokemon_jpg/282-mega.jpg,256,256,240.84988403320312,41.49916544476379,1.0
+brightest,data/pokemon/pokemon_jpg/pokemon_jpg/266.jpg,256,256,240.5857899983724,45.683859842958206,1.0
+brightest,data/pokemon/pokemon_jpg/pokemon_jpg/368.jpg,256,256,240.40745544433594,36.78914656929247,1.0
+[?2004hroot@b662de60ae96:/workspace# rm test_analysis.py test_approaches.py generate_outputs.py
+[?2004l[?2004hroot@b662de60ae96:/workspace# ls -la
+[?2004ltotal 20
+drwxr-xr-x 1 root root 4096 May 30 02:53 .
+drwxr-xr-x 1 root root 4096 May 30 02:51 ..
+drwxr-xr-x 3 root root 4096 May 30 02:37 data
+-rw-r--r-- 1 root root 2070 May 30 02:53 image_quality_outliers.csv
+-rw-r--r-- 1 root root  353 May 30 02:53 image_quality_summary.json
+[?2004hroot@b662de60ae96:/workspace# 

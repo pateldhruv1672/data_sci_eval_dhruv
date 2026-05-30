@@ -1,0 +1,15 @@
+{
+  "task_id": "task-05-pokemon-image-quality-outliers",
+  "dataset_keys": [
+    "pokemon"
+  ],
+  "datasets": {
+    "pokemon": {
+      "slug": "kvpratama/pokemon-images-dataset",
+      "name": "Pokemon Images Dataset",
+      "type": "image",
+      "files_hint": "819 image files",
+      "notes": "Public Kaggle image dataset. Used as downloaded; no generated images or labels."
+    }
+  }
+}

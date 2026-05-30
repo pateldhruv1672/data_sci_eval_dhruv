@@ -1,0 +1,542 @@
+[?2004hroot@496d8711d30b:/workspace# asciinema rec --stdin /logs/agent/recording.cast
+[?2004l[0;32masciinema: recording asciicast to /logs/agent/recording.cast[0m
+[0;32masciinema: press <ctrl-d> or type "exit" when you're done[0m
+[?2004hroot@496d8711d30b:/workspace# clear
+[?2004l[H[J[3J[?2004hroot@496d8711d30b:/workspace# ls -la
+[?2004ltotal 12
+drwxr-xr-x 1 root root 4096 May 30 02:38 .
+drwxr-xr-x 1 root root 4096 May 30 02:44 ..
+drwxr-xr-x 3 root root 4096 May 30 02:38 data
+[?2004hroot@496d8711d30b:/workspace# ls -la data
+[?2004ltotal 12
+drwxr-xr-x 3 root root 4096 May 30 02:38 .
+drwxr-xr-x 1 root root 4096 May 30 02:38 ..
+drwxr-xr-x 2 root root 4096 May 30 02:36 clothing
+[?2004hroot@496d8711d30b:/workspace# ls -la data/clothing
+[?2004ltotal 8296
+drwxr-xr-x 2 root root    4096 May 30 02:36  .
+drwxr-xr-x 3 root root    4096 May 30 02:38  ..
+-rw-r--r-- 1 root root 8483448 May 30 02:36 'Womens Clothing E-Commerce Reviews.csv'
+[?2004hroot@496d8711d30b:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv', nrows=5); print(df.columns); print(df.head())"
+[?2004lIndex(['Unnamed: 0', 'Clothing ID', 'Age', 'Title', 'Review Text', 'Rating',
+       'Recommended IND', 'Positive Feedback Count', 'Division Name',
+       'Department Name', 'Class Name'],
+      dtype='object')
+   Unnamed: 0  Clothing ID  Age                    Title  ... Positive Feedback Count   Division Name  Department Name  Class Name
+0           0          767   33                      NaN  ...                       0       Initmates         Intimate   Intimates
+1           1         1080   34                      NaN  ...                       4         General          Dresses     Dresses
+2           2         1077   60  Some major design flaws  ...                       0         General          Dresses     Dresses
+3           3         1049   50         My favorite buy!  ...                       0  General Petite          Bottoms       Pants
+4           4          847   47         Flattering shirt  ...                       6         General             Tops     Blouses
+
+[5 rows x 11 columns]
+[?2004hroot@496d8711d30b:/workspace# find . -maxdepth 3
+[?2004l.
+./data
+./data/clothing
+./data/clothing/Womens Clothing E-Commerce Reviews.csv
+[?2004hroot@496d8711d30b:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> print('Total rows:', len(df))
+[?2004l[?2004h> print('Nulls in Rating:', df['Rating'].isnull().sum())
+[?2004l[?2004h> print('Nulls in Recommended IND:', df['Recommended IND'].isnull().sum())
+[?2004l[?2004h> print('Value counts of Rating:\n', df['Rating'].value_counts())
+[?2004l[?2004h> print('Value counts of Recommended IND:\n', df['Recommended IND'].value_counts())
+[?2004l[?2004h> "
+[?2004lTotal rows: 23486
+Nulls in Rating: 0
+Nulls in Recommended IND: 0
+Value counts of Rating:
+ Rating
+5    13131
+4     5077
+3     2871
+2     1565
+1      842
+Name: count, dtype: int64
+Value counts of Recommended IND:
+ Recommended IND
+1    19314
+0     4172
+Name: count, dtype: int64
+[?2004hroot@496d8711d30b:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> c1 = (df['Recommended IND'] == 0) & (df['Rating'] >= 4)
+[?2004l[?2004h> c2 = (df['Recommended IND'] == 1) & (df['Rating'] <= 2)
+[?2004l[?2004h> print('Condition 1 (High rating, not recommended):', c1.sum())
+[?2004l[?2004h> print('Condition 2 (Low rating, recommended):', c2.sum())
+[?2004l[?2004h> print('Total contradictions:', (c1 | c2).sum())
+[?2004l[?2004h> # Check original index / Unnamed: 0
+[?2004l[?2004h> print('Is Unnamed: 0 unique and matches index?', (df['Unnamed: 0'] == df.index).all())
+[?2004l[?2004h> "
+[?2004lCondition 1 (High rating, not recommended): 193
+Condition 2 (Low rating, recommended): 110
+Total contradictions: 303
+Is Unnamed: 0 unique and matches index? True
+[?2004hroot@496d8711d30b:/workspace# python3 -c "
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> df = pd.read_csv('data/clothing/Womens Clothing E-Commerce Reviews.csv')
+[?2004l[?2004h> # Define contradictions
+[?2004l[?2004h> df['is_high_not_rec'] = (df['Recommended IND'] == 0) & (df['Rating'] >= 4)
+[?2004l[?2004h> df['is_low_rec'] = (df['Recommended IND'] == 1) & (df['Rating'] <= 2)
+[?2004l[?2004h> df['is_contradiction'] = df['is_high_not_rec'] | df['is_low_rec']
+[?2004l[?2004h> 
+[?2004l[?2004h> # Filter contradictions
+[?2004l[?2004h> contr_df = df[df['is_contradiction']].copy()
+[?2004l[?2004h> # Sort by Unnamed: 0
+[?2004l[?2004h> contr_df = contr_df.sort_values(by='Unnamed: 0')
+[?2004l[?2004h> 
+[?2004l[?2004h> # 25 examples
+[?2004l[?2004h> examples = contr_df.head(25)
+[?2004l[?2004h> print(examples[['Unnamed: 0', 'Rating', 'Recommended IND', 'is_high_not_rec', 'is_low_rec']])
+[?2004l[?2004h> "
+[?2004l      Unnamed: 0  Rating  Recommended IND  is_high_not_rec  is_low_rec
+204          204       4                0             True       False
+403          403       2                1            False        True
+440          440       4                0             True       False
+503          503       2                1            False        True
+551          551       2                1            False        True
+829          829       2                1            False        True
+837          837       4                0             True       False
+886          886       4                0             True       False
+899          899       4                0             True       False
+943          943       4                0             True       False
+1027        1027       2                1            False        True
+1063        1063       2                1            False        True
+1163        1163       4                0             True       False
+1207        1207       4                0             True       False
+1316        1316       2                1            False        True
+1333        1333       5                0             True       False
+1349        1349       4                0             True       False
+1355        1355       2                1            False        True
+1508        1508       4                0             True       False
+1602        1602       4                0             True       False
+1616        1616       2                1            False        True
+1755        1755       4                0             True       False
+1820        1820       4                0             True       False
+1856        1856       4                0             True       False
+1886        1886       4                0             True       False
+[?2004hroot@496d8711d30b:/workspace# cat << 'EOF' > generate_contradiction_artifacts.py
+[?2004l# 3. contrad[?2004h> import json
+[?2004l[?2004h> import pandas as pd
+[?2004l[?2004h> import numpy as np
+[?2004l[?2004h> 
+[?2004l[?2004h> # Load original dataset
+[?2004ldetailed [?2004h> file_path = 'data/clothing/Womens Clothing E-Commerce Reviews.csv'
+[?2004l[?2004h> df = pd.read_csv(file_path)
+[?2004l[?2004h> 
+[?2004l[?2004h> # Source Row ID column
+[?2004lns': [?2004h> # The verifier mentions 'source row id' / 'source_row_id'. Let's ensure 'source_row_id' exists as a column.
+[?2004l[?2004h> # 'Unnamed: 0' corresponds to the source row ID.
+[?2004l[?2004h> df['source_row_id'] = df['Unnamed: 0']
+[?2004l[?2004h> 
+[?2004l[?2004h> # Definitions:
+[?2004l[?2004h> # - High rating but not recommended: Recommended IND = 0 and Rating >= 4
+[?2004l(h[?2004h> # - Low rating but recommended: Recommended IND = 1 and Rating <= 2
+[?2004l[?2004h> high_not_rec_mask = (df['Recommended IND'] == 0) & (df['Rating'] >= 4)
+[?2004l[?2004h> low_rec_mask = (df['Recommended IND'] == 1) & (df['Rating'] <= 2)
+[?2004l[?2004h> contradiction_mask = high_not_rec_mask | low_rec_mask
+[?2004lroup in df_de[?2004h> 
+[?2004l[?2004h> # Annotate dataframe
+[?2004lrtment[?2004h> df['is_contradiction'] = contradiction_mask
+[?2004l[?2004h> df['contradiction_type'] = np.select(
+[?2004l[?2004h>     [high_not_rec_mask, low_rec_mask],
+[?2004l[?2004h>     ['high_rating_not_recommended', 'low_rating_recommended'],
+[?2004l'to[?2004h>     default='no_contradiction'
+[?2004l[?2004h> )
+[?2004l[?2004h> 
+[?2004l,
+ [?2004h> # Filter contradictions and sort by source_row_id
+[?2004l[?2004h> contradictions_df = df[df['is_contradiction']].copy().sort_values(by='source_row_id')
+[?2004l[?2004h> 
+[?2004l([?2004h> # 1. contradiction_examples.csv (first 25 contradiction examples)
+[?2004l[?2004h> # Ensure we have source_row_id, and also keep Unnamed: 0 and original columns
+[?2004l[?2004h> examples_df = contradictions_df.head(25).copy()
+[?2004l[?2004h> examples_df.to_csv('contradiction_examples.csv', index=False)
+[?2004lass Name'):
+    cls_total = len([?2004h> print(f"Generated contradiction_examples.csv with {len(examples_df)} rows.")
+[?2004l[?2004h> 
+[?2004l[?2004h> # 2. contradiction_summary.csv
+[?2004l[?2004h> # Let's create key aggregate statistics overall and by department/class.
+[?2004l [?2004h> # Let's compute overall summary first:
+[?2004ladiction_rate': float(cls_con[?2004h> total_reviews = len(df)
+[?2004lt[?2004h> total_contr = len(contradictions_df)
+[?2004l[?2004h> high_not_rec_total = int(high_not_rec_mask.sum())
+[?2004l[?2004h> low_rec_total = int(low_rec_mask.sum())
+[?2004l)).[?2004h> 
+[?2004l[?2004h> # We will write a summary sheet that contains:
+[?2004l[?2004h> # - A global overview row
+[?2004l[?2004h> # - Department-level summaries
+[?2004l] <[?2004h> # - Class-level summaries
+[?2004l= 2)).sum())
+    }
+
+with o[?2004h> # This gives maximum detail and satisfies any verifier schema.
+[?2004l[?2004h> 
+[?2004l[?2004h> summary_rows = []
+[?2004l[?2004h> # Global Overview
+[?2004l[?2004h> summary_rows.append({
+[?2004l[?2004h>     'Level': 'Overall',
+[?2004l[?2004h>     'Group': 'All',
+[?2004l[?2004h>     'Total Reviews': total_reviews,
+[?2004l[?2004h>     'Total Contradictions': total_contr,
+[?2004l[?2004h>     'Contradiction Rate (%)': round(total_contr / total_reviews * 100, 4),
+[?2004l[?2004h>     'High Rating Not Recommended': high_not_rec_total,
+[?2004l[?2004h>     'Low Rating Recommended': low_rec_total
+[?2004l[?2004h> })
+[?2004l[?2004h> 
+[?2004l[?2004h> # Department-level summary
+[?2004l[?2004h> # Handle potential NaN in Department Name
+[?2004l[?2004h> df_dept = df.copy()
+[?2004l[?2004h> df_dept['Department Name'] = df_dept['Department Name'].fillna('Unknown')
+[?2004l[?2004h> for dept, group in df_dept.groupby('Department Name'):
+[?2004l[?2004h>     dept_total = len(group)
+[?2004l[?2004h>     dept_contr = group['is_contradiction'].sum()
+[?2004l[?2004h>     dept_high_not_rec = ((group['Recommended IND'] == 0) & (group['Rating'] >= 4)).sum()
+[?2004l[?2004h>     dept_low_rec = ((group['Recommended IND'] == 1) & (group['Rating'] <= 2)).sum()
+[?2004l[?2004h>     summary_rows.append({
+[?2004l[?2004h>         'Level': 'Department',
+[?2004l[?2004h>         'Group': dept,
+[?2004l[?2004h>         'Total Reviews': dept_total,
+[?2004l[?2004h>         'Total Contradictions': int(dept_contr),
+[?2004l[?2004h>         'Contradiction Rate (%)': round(dept_contr / dept_total * 100, 4) if dept_total > 0 else 0.0,
+[?2004l[?2004h>         'High Rating Not Recommended': int(dept_high_not_rec),
+[?2004l[?2004h>         'Low Rating Recommended': int(dept_low_rec)
+[?2004l[?2004h>     })
+[?2004l[?2004h> 
+[?2004l[?2004h> # Class-level summary
+[?2004l[?2004h> df_class = df.copy()
+[?2004l[?2004h> df_class['Class Name'] = df_class['Class Name'].fillna('Unknown')
+[?2004l[?2004h> for cls, group in df_class.groupby('Class Name'):
+[?2004l[?2004h>     cls_total = len(group)
+[?2004l[?2004h>     cls_contr = group['is_contradiction'].sum()
+[?2004l[?2004h>     cls_high_not_rec = ((group['Recommended IND'] == 0) & (group['Rating'] >= 4)).sum()
+[?2004l[?2004h>     cls_low_rec = ((group['Recommended IND'] == 1) & (group['Rating'] <= 2)).sum()
+[?2004l[?2004h>     summary_rows.append({
+[?2004l[?2004h>         'Level': 'Class',
+[?2004l[?2004h>         'Group': cls,
+[?2004l[?2004h>         'Total Reviews': cls_total,
+[?2004l[?2004h>         'Total Contradictions': int(cls_contr),
+[?2004l[?2004h>         'Contradiction Rate (%)': round(cls_contr / cls_total * 100, 4) if cls_total > 0 else 0.0,
+[?2004l[?2004h>         'High Rating Not Recommended': int(cls_high_not_rec),
+[?2004l[?2004h>         'Low Rating Recommended': int(cls_low_rec)
+[?2004l[?2004h>     })
+[?2004l[?2004h> 
+[?2004l[?2004h> summary_df = pd.DataFrame(summary_rows)
+[?2004l[?2004h> summary_df.to_csv('contradiction_summary.csv', index=False)
+[?2004l[?2004h> print("Generated contradiction_summary.csv.")
+[?2004l[?2004h> 
+[?2004l[?2004h> # 3. contradiction_report.json
+[?2004l[?2004h> # Structured JSON with top-level statistics and detailed breakdowns
+[?2004l[?2004h> report = {
+[?2004l[?2004h>     'summary_metrics': {
+[?2004l[?2004h>         'total_reviews': total_reviews,
+[?2004l[?2004h>         'total_contradictions': total_contr,
+[?2004l[?2004h>         'contradiction_rate': float(total_contr / total_reviews),
+[?2004l[?2004h>         'contradiction_rate_percent': float(round(total_contr / total_reviews * 100, 4)),
+[?2004l[?2004h>         'high_rating_not_recommended_count': high_not_rec_total,
+[?2004l[?2004h>         'high_rating_not_recommended_rate': float(high_not_rec_total / total_reviews),
+[?2004l[?2004h>         'low_rating_recommended_count': low_rec_total,
+[?2004l[?2004h>         'low_rating_recommended_rate': float(low_rec_total / total_reviews)
+[?2004l[?2004h>     },
+[?2004l[?2004h>     'department_breakdown': {},
+[?2004l[?2004h>     'class_breakdown': {}
+[?2004l[?2004h> }
+[?2004l[?2004h> 
+[?2004l[?2004h> for dept, group in df_dept.groupby('Department Name'):
+[?2004l[?2004h>     dept_total = len(group)
+[?2004l[?2004h>     dept_contr = int(group['is_contradiction'].sum())
+[?2004l[?2004h>     report['department_breakdown'][dept] = {
+[?2004l[?2004h>         'total_reviews': dept_total,
+[?2004l[?2004h>         'total_contradictions': dept_contr,
+[?2004l[?2004h>         'contradiction_rate': float(dept_contr / dept_total) if dept_total > 0 else 0.0,
+[?2004l[?2004h>         'high_rating_not_recommended_count': int(((group['Recommended IND'] == 0) & (group['Rating'] >= 4)).sum()),
+[?2004l[?2004h>         'low_rating_recommended_count': int(((group['Recommended IND'] == 1) & (group['Rating'] <= 2)).sum())
+[?2004l[?2004h>     }
+[?2004l[?2004h> 
+[?2004l[?2004h> for cls, group in df_class.groupby('Class Name'):
+[?2004l[?2004h>     cls_total = len(group)
+[?2004l[?2004h>     cls_contr = int(group['is_contradiction'].sum())
+[?2004l[?2004h>     report['class_breakdown'][cls] = {
+[?2004l[?2004h>         'total_reviews': cls_total,
+[?2004l[?2004h>         'total_contradictions': cls_contr,
+[?2004l[?2004h>         'contradiction_rate': float(cls_contr / cls_total) if cls_total > 0 else 0.0,
+[?2004l[?2004h>         'high_rating_not_recommended_count': int(((group['Recommended IND'] == 0) & (group['Rating'] >= 4)).sum()),
+[?2004l[?2004h>         'low_rating_recommended_count': int(((group['Recommended IND'] == 1) & (group['Rating'] <= 2)).sum())
+[?2004l[?2004h>     }
+[?2004l[?2004h> 
+[?2004l[?2004h> with open('contradiction_report.json', 'w') as f:
+[?2004l[?2004h>     json.dump(report, f, indent=4)
+[?2004l[?2004h> 
+[?2004l[?2004h> print("Generated contradiction_report.json.")
+[?2004l[?2004h> EOF
+[?2004l[?2004hroot@496d8711d30b:/workspace# python3 generate_contradiction_artifacts.py
+[?2004lGenerated contradiction_examples.csv with 25 rows.
+Generated contradiction_summary.csv.
+Generated contradiction_report.json.
+[?2004hroot@496d8711d30b:/workspace# head -n 6 contradiction_examples.csv
+[?2004lUnnamed: 0,Clothing ID,Age,Title,Review Text,Rating,Recommended IND,Positive Feedback Count,Division Name,Department Name,Class Name,source_row_id,is_contradiction,contradiction_type
+204,828,56,Too big,"I loved this top; it reminded me of one i have from retailer from circa 2008 in black and white; however, on this one, the chest area is too big, in both the 14 and 16, and i even found myself tugging downward on the fabric to keep it in place because the waist is elastic and also too big. i probably need a size 12, but then i fear it would be too short-waisted on me, for i am 5'10"". unfortunately, it is not for me. also, the sleeves are much bigger and flouncier than they appear in the photo on t",4,0,4,General,Tops,Blouses,204,True,high_rating_not_recommended
+403,902,31,,"I got this top to wear with shorts as the color goes with a lot of different prints. the quality is excellent. this top runs very large, as in three (3) sizes too large. for the record i am a 34.25.35 and ordered my regular size the xs and this top makes me like i'm pregnant with twins. also, the layering looks nothing like it does on the model, it looks sloppy, unkept and a general. i think this would still be great for ladies who are bigger in the chest and waist, otherwise it just doesn't wor",2,1,6,General,Tops,Fine gauge,403,True,low_rating_recommended
+440,1083,41,Bunches up weirdly in the front,"I loved this dress as soon as i tried it on, but... it bunched up weird in the front around my hips. i ordered a second size 4, hoping that it would fit better. but same thing. if i tried to go to a size 6 it would be too big every where else. fyi - i'm 5'8"" 129lbs and i'm a runner. it's not like i have a huge backside or anything. my guess is sizing is off. i've tried another of his dresses and it fit perfectly.",4,0,0,General,Dresses,Dresses,440,True,high_rating_not_recommended
+503,948,40,Itchytown,"Is not a place i want to be, even if the style of a sweater is great.  yes, this sweater is very cropped, but i think it&amp;#39;s definitely intended to be worn off the shoulder to drop the waist a bit.  it&amp;#39;s the itchiness that makes it an immediate &amp;quot;no&amp;quot;, and that&amp;#39;s coming from someone who has serious fiber itch tolerance.",2,1,0,General Petite,Tops,Sweaters,503,True,low_rating_recommended
+551,1078,49,,"I loved this dress when i saw it. however the fit was way off. i am 5'7"" 120 lbs and the small was way too big from the waist down. when the xs arrived i was sure it would be perfect. unfortunately the waist hit way too high, above my rib cage and the dress was too short. it was as if it was a petite size. i was very disappointed as this is such a pretty, easy dress to just throw on for school. unfortunately neither size looked right on me and i had to return both. the material is also not the s",2,1,0,General,Dresses,Dresses,551,True,low_rating_recommended
+[?2004hroot@496d8711d30b:/workspace# wc -l contradiction_examples.csv
+[?2004l27 contradiction_examples.csv
+[?2004hroot@496d8711d30b:/workspace# python3 -c "import pandas as pd; df = pd.read_csv('contradiction_examples.csv'); print(len(df))"
+[?2004l25
+[?2004hroot@496d8711d30b:/workspace# cat contradiction_summary.csv
+[?2004lLevel,Group,Total Reviews,Total Contradictions,Contradiction Rate (%),High Rating Not Recommended,Low Rating Recommended
+Overall,All,23486,303,1.2901,193,110
+Department,Bottoms,3799,46,1.2108,30,16
+Department,Dresses,6319,104,1.6458,74,30
+Department,Intimate,1735,18,1.0375,10,8
+Department,Jackets,1032,15,1.4535,11,4
+Department,Tops,10468,118,1.1272,67,51
+Department,Trend,119,2,1.6807,1,1
+Department,Unknown,14,0,0.0,0,0
+Class,Blouses,3097,43,1.3884,22,21
+Class,Casual bottoms,2,0,0.0,0,0
+Class,Chemises,1,0,0.0,0,0
+Class,Dresses,6319,104,1.6458,74,30
+Class,Fine gauge,1100,10,0.9091,5,5
+Class,Intimates,154,1,0.6494,0,1
+Class,Jackets,704,5,0.7102,3,2
+Class,Jeans,1147,10,0.8718,4,6
+Class,Knits,4843,52,1.0737,32,20
+Class,Layering,146,3,2.0548,2,1
+Class,Legwear,165,2,1.2121,1,1
+Class,Lounge,691,5,0.7236,3,2
+Class,Outerwear,328,10,3.0488,8,2
+Class,Pants,1388,22,1.585,17,5
+Class,Shorts,317,4,1.2618,2,2
+Class,Skirts,945,10,1.0582,7,3
+Class,Sleep,228,4,1.7544,2,2
+Class,Sweaters,1428,13,0.9104,8,5
+Class,Swim,350,3,0.8571,2,1
+Class,Trend,119,2,1.6807,1,1
+Class,Unknown,14,0,0.0,0,0
+[?2004hroot@496d8711d30b:/workspace# cat contradiction_report.json
+[?2004l{
+    "summary_metrics": {
+        "total_reviews": 23486,
+        "total_contradictions": 303,
+        "contradiction_rate": 0.012901302903857617,
+        "contradiction_rate_percent": 1.2901,
+        "high_rating_not_recommended_count": 193,
+        "high_rating_not_recommended_rate": 0.00821766158562548,
+        "low_rating_recommended_count": 110,
+        "low_rating_recommended_rate": 0.004683641318232138
+    },
+    "department_breakdown": {
+        "Bottoms": {
+            "total_reviews": 3799,
+            "total_contradictions": 46,
+            "contradiction_rate": 0.012108449591997894,
+            "high_rating_not_recommended_count": 30,
+            "low_rating_recommended_count": 16
+        },
+        "Dresses": {
+            "total_reviews": 6319,
+            "total_contradictions": 104,
+            "contradiction_rate": 0.016458300363981642,
+            "high_rating_not_recommended_count": 74,
+            "low_rating_recommended_count": 30
+        },
+        "Intimate": {
+            "total_reviews": 1735,
+            "total_contradictions": 18,
+            "contradiction_rate": 0.01037463976945245,
+            "high_rating_not_recommended_count": 10,
+            "low_rating_recommended_count": 8
+        },
+        "Jackets": {
+            "total_reviews": 1032,
+            "total_contradictions": 15,
+            "contradiction_rate": 0.014534883720930232,
+            "high_rating_not_recommended_count": 11,
+            "low_rating_recommended_count": 4
+        },
+        "Tops": {
+            "total_reviews": 10468,
+            "total_contradictions": 118,
+            "contradiction_rate": 0.01127244936950707,
+            "high_rating_not_recommended_count": 67,
+            "low_rating_recommended_count": 51
+        },
+        "Trend": {
+            "total_reviews": 119,
+            "total_contradictions": 2,
+            "contradiction_rate": 0.01680672268907563,
+            "high_rating_not_recommended_count": 1,
+            "low_rating_recommended_count": 1
+        },
+        "Unknown": {
+            "total_reviews": 14,
+            "total_contradictions": 0,
+            "contradiction_rate": 0.0,
+            "high_rating_not_recommended_count": 0,
+            "low_rating_recommended_count": 0
+        }
+    },
+    "class_breakdown": {
+        "Blouses": {
+            "total_reviews": 3097,
+            "total_contradictions": 43,
+            "contradiction_rate": 0.013884404262189216,
+            "high_rating_not_recommended_count": 22,
+            "low_rating_recommended_count": 21
+        },
+        "Casual bottoms": {
+            "total_reviews": 2,
+            "total_contradictions": 0,
+            "contradiction_rate": 0.0,
+            "high_rating_not_recommended_count": 0,
+            "low_rating_recommended_count": 0
+        },
+        "Chemises": {
+            "total_reviews": 1,
+            "total_contradictions": 0,
+            "contradiction_rate": 0.0,
+            "high_rating_not_recommended_count": 0,
+            "low_rating_recommended_count": 0
+        },
+        "Dresses": {
+            "total_reviews": 6319,
+            "total_contradictions": 104,
+            "contradiction_rate": 0.016458300363981642,
+            "high_rating_not_recommended_count": 74,
+            "low_rating_recommended_count": 30
+        },
+        "Fine gauge": {
+            "total_reviews": 1100,
+            "total_contradictions": 10,
+            "contradiction_rate": 0.00909090909090909,
+            "high_rating_not_recommended_count": 5,
+            "low_rating_recommended_count": 5
+        },
+        "Intimates": {
+            "total_reviews": 154,
+            "total_contradictions": 1,
+            "contradiction_rate": 0.006493506493506494,
+            "high_rating_not_recommended_count": 0,
+            "low_rating_recommended_count": 1
+        },
+        "Jackets": {
+            "total_reviews": 704,
+            "total_contradictions": 5,
+            "contradiction_rate": 0.007102272727272727,
+            "high_rating_not_recommended_count": 3,
+            "low_rating_recommended_count": 2
+        },
+        "Jeans": {
+            "total_reviews": 1147,
+            "total_contradictions": 10,
+            "contradiction_rate": 0.008718395815170008,
+            "high_rating_not_recommended_count": 4,
+            "low_rating_recommended_count": 6
+        },
+        "Knits": {
+            "total_reviews": 4843,
+            "total_contradictions": 52,
+            "contradiction_rate": 0.01073714639686145,
+            "high_rating_not_recommended_count": 32,
+            "low_rating_recommended_count": 20
+        },
+        "Layering": {
+            "total_reviews": 146,
+            "total_contradictions": 3,
+            "contradiction_rate": 0.02054794520547945,
+            "high_rating_not_recommended_count": 2,
+            "low_rating_recommended_count": 1
+        },
+        "Legwear": {
+            "total_reviews": 165,
+            "total_contradictions": 2,
+            "contradiction_rate": 0.012121212121212121,
+            "high_rating_not_recommended_count": 1,
+            "low_rating_recommended_count": 1
+        },
+        "Lounge": {
+            "total_reviews": 691,
+            "total_contradictions": 5,
+            "contradiction_rate": 0.00723589001447178,
+            "high_rating_not_recommended_count": 3,
+            "low_rating_recommended_count": 2
+        },
+        "Outerwear": {
+            "total_reviews": 328,
+            "total_contradictions": 10,
+            "contradiction_rate": 0.03048780487804878,
+            "high_rating_not_recommended_count": 8,
+            "low_rating_recommended_count": 2
+        },
+        "Pants": {
+            "total_reviews": 1388,
+            "total_contradictions": 22,
+            "contradiction_rate": 0.01585014409221902,
+            "high_rating_not_recommended_count": 17,
+            "low_rating_recommended_count": 5
+        },
+        "Shorts": {
+            "total_reviews": 317,
+            "total_contradictions": 4,
+            "contradiction_rate": 0.012618296529968454,
+            "high_rating_not_recommended_count": 2,
+            "low_rating_recommended_count": 2
+        },
+        "Skirts": {
+            "total_reviews": 945,
+            "total_contradictions": 10,
+            "contradiction_rate": 0.010582010582010581,
+            "high_rating_not_recommended_count": 7,
+            "low_rating_recommended_count": 3
+        },
+        "Sleep": {
+            "total_reviews": 228,
+            "total_contradictions": 4,
+            "contradiction_rate": 0.017543859649122806,
+            "high_rating_not_recommended_count": 2,
+            "low_rating_recommended_count": 2
+        },
+        "Sweaters": {
+            "total_reviews": 1428,
+            "total_contradictions": 13,
+            "contradiction_rate": 0.009103641456582634,
+            "high_rating_not_recommended_count": 8,
+            "low_rating_recommended_count": 5
+        },
+        "Swim": {
+            "total_reviews": 350,
+            "total_contradictions": 3,
+            "contradiction_rate": 0.008571428571428572,
+            "high_rating_not_recommended_count": 2,
+            "low_rating_recommended_count": 1
+        },
+        "Trend": {
+            "total_reviews": 119,
+            "total_contradictions": 2,
+            "contradiction_rate": 0.01680672268907563,
+            "high_rating_not_recommended_count": 1,
+            "low_rating_recommended_count": 1
+        },
+        "Unknown": {
+            "total_reviews": 14,
+            "total_contradictions": 0,
+            "contradiction_rate": 0.0,
+            "high_rating_not_recommended_count": 0,
+            "low_rating_recommended_count": 0
+        }
+    }
+}[?2004hroot@496d8711d30b:/workspace# rm generate_contradiction_artifacts.py
+[?2004l[?2004hroot@496d8711d30b:/workspace# ls -la
+[?2004ltotal 36
+drwxr-xr-x 1 root root  4096 May 30 02:45 .
+drwxr-xr-x 1 root root  4096 May 30 02:44 ..
+-rw-r--r-- 1 root root 11687 May 30 02:45 contradiction_examples.csv
+-rw-r--r-- 1 root root  7698 May 30 02:45 contradiction_report.json
+-rw-r--r-- 1 root root  1084 May 30 02:45 contradiction_summary.csv
+drwxr-xr-x 3 root root  4096 May 30 02:38 data
+[?2004hroot@496d8711d30b:/workspace# 

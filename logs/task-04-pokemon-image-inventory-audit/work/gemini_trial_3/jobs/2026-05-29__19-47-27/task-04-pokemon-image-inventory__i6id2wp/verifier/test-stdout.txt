@@ -1,0 +1,87 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5, anyio-4.13.0
+collecting ... collected 1 item
+
+../tests/test_outputs.py::test_outputs FAILED                            [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_outputs _________________________________
+
+    def test_outputs():
+>       m,s=expected(); compare_csv(WORK/'image_inventory.csv', m, key_cols=['relative_path']); compare_json(WORK/'image_summary.json', s)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:363: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual_path = PosixPath('/workspace/image_inventory.csv')
+expected_df =                                relative_path  ...  brightness_mean
+0              pokemon/pokemon/pokemon/1.png  ...  ...8.jpg  ...       222.982834
+1637  pokemon/pokemon_jpg/pokemon_jpg/99.jpg  ...       224.416870
+
+[1638 rows x 8 columns]
+key_cols = ['relative_path'], float_tol = 0.0001
+
+    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):
+        actual_path = Path(actual_path)
+        if not actual_path.exists():
+            _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]
+        _score('artifacts_present', 1)
+        actual_raw = pd.read_csv(actual_path)
+        expected_df = expected_df.copy()
+        actual, mapping = _canonicalize_df(actual_raw, list(expected_df.columns))
+        _score('schema_coverage', len(mapping)/max(1, len(expected_df.columns)))
+        missing = [c for c in expected_df.columns if c not in mapping]
+        if missing:
+            _fail(f'{actual_path.name}: missing semantically required columns {missing}; present columns={list(actual_raw.columns)}')
+        if len(actual_raw) != len(expected_df):
+            _score('row_set_correctness', 0); _fail(f'{actual_path.name}: row count expected {len(expected_df)}, got {len(actual_raw)}')
+        else:
+            _score('row_set_correctness', 1)
+    
+        # Only compare columns that were mapped; missing required columns are already failures.
+        common = [c for c in expected_df.columns if c in actual.columns]
+        actual = actual[common].copy(); expected_common = expected_df[common].copy()
+        if key_cols:
+            mapped_key_cols = [k for k in key_cols if k in common]
+            if len(mapped_key_cols) == len(key_cols):
+                actual = actual.sort_values(mapped_key_cols).reset_index(drop=True)
+                expected_common = expected_common.sort_values(mapped_key_cols).reset_index(drop=True)
+            else:
+                _fail(f'{actual_path.name}: missing key columns for row alignment: {[k for k in key_cols if k not in common]}')
+                actual = actual.reset_index(drop=True); expected_common = expected_common.reset_index(drop=True)
+        else:
+            actual = actual.reset_index(drop=True); expected_common = expected_common.reset_index(drop=True)
+        n = min(len(actual), len(expected_common))
+        num_total = num_ok = cat_total = cat_ok = 0
+        for col in common:
+            exp_col = expected_common[col].iloc[:n]
+            act_col = actual[col].iloc[:n]
+            if pd.api.types.is_numeric_dtype(exp_col):
+                for a,b in zip(act_col, exp_col):
+                    num_total += 1
+                    if assert_close(a,b,float_tol): num_ok += 1
+            else:
+                for a,b in zip(act_col, exp_col):
+                    cat_total += 1
+                    if _text_norm(a) == _text_norm(b): cat_ok += 1
+        num_score = num_ok / num_total if num_total else 1.0
+        cat_score = cat_ok / cat_total if cat_total else 1.0
+        _score('numeric_correctness', num_score)
+        _score('categorical_correctness', cat_score)
+        _score('semantic_correctness', min(num_score, cat_score))
+        if missing or len(actual_raw) != len(expected_df) or num_score < 0.98 or cat_score < 0.95:
+            if num_score < 0.98: _fail(f'{actual_path.name}: numeric correctness {num_score:.3f} below threshold')
+            if cat_score < 0.95: _fail(f'{actual_path.name}: categorical/path correctness {cat_score:.3f} below threshold')
+            write_component_scores()
+>           assert False, '; '.join(FAILURES[-5:])
+E           AssertionError: image_inventory.csv: categorical/path correctness 0.667 below threshold
+E           assert False
+
+/tests/test_outputs.py:265: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_outputs - AssertionError: image_invento...
+============================== 1 failed in 1.11s ===============================

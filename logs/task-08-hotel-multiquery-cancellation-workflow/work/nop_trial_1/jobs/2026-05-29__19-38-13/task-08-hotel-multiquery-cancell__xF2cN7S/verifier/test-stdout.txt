@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5, anyio-4.13.0
+collecting ... collected 1 item
+
+../tests/test_outputs.py::test_outputs FAILED                            [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_outputs _________________________________
+
+    def test_outputs():
+>       q1,q2,q3,q4,final=expected(); compare_csv(WORK/'q1_monthly_hotel_kpis.csv',q1,key_cols=['arrival_year_month','hotel']); compare_csv(WORK/'q2_country_risk_top20.csv',q2,key_cols=['country']); compare_csv(WORK/'q3_stay_length_risk.csv',q3,key_cols=['hotel','total_nights']); compare_csv(WORK/'q4_special_requests_effect.csv',q4,key_cols=['total_of_special_requests']); compare_json(WORK/'final_cancellation_recommendation.json',final)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:343: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual_path = PosixPath('/workspace/q1_monthly_hotel_kpis.csv')
+expected_df =    arrival_year_month         hotel  ...  cancellation_rate     avg_adr
+0             2015-07    City Hotel  ...      ...    0.359360  139.424419
+51            2017-08  Resort Hotel  ...           0.385000  207.345506
+
+[52 rows x 6 columns]
+key_cols = ['arrival_year_month', 'hotel'], float_tol = 0.0001
+
+    def compare_csv(actual_path, expected_df, key_cols=None, float_tol=1e-4):
+        actual_path = Path(actual_path)
+        if not actual_path.exists():
+>           _score('artifacts_present', 0); _fail(f'Missing required CSV artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]
+                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: Missing required CSV artifact: q1_monthly_hotel_kpis.csv
+E           assert False
+
+/tests/test_outputs.py:215: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_outputs - AssertionError: Missing requi...
+============================== 1 failed in 0.38s ===============================

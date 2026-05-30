@@ -1,0 +1,39 @@
+{
+    "id": "412474cf-3001-4174-b9a7-bcee0dc6973c",
+    "started_at": "2026-05-29T22:36:52.974456",
+    "updated_at": "2026-05-29T22:37:07.904159",
+    "finished_at": "2026-05-29T22:37:07.904159",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "task-02-hotel-leadtime-revenue-r__NUWbPek"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

@@ -1,0 +1,39 @@
+{
+    "id": "4ff1a96d-7c17-4cb1-94ec-82b6ecada403",
+    "started_at": "2026-05-29T19:48:31.296891",
+    "updated_at": "2026-05-29T19:49:59.737505",
+    "finished_at": "2026-05-29T19:49:59.737505",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "terminus-2__gemini-3.5-flash__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "task-06-clothing-review-contradi__7v4bcWT"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 223578,
+        "n_cache_tokens": 16012,
+        "n_output_tokens": 8051,
+        "cost_usd": 0.38620980000000005
+    }
+}

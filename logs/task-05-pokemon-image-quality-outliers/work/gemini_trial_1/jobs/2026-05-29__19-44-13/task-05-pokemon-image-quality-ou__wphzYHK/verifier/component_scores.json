@@ -1,0 +1,13 @@
+{
+  "artifacts_present": 1.0,
+  "categorical_correctness": 0.5,
+  "failures": [
+    "image_quality_summary.json: did not find expected value for most_common_size=256x256",
+    "image_quality_summary.json: did not find expected value for most_common_size_count=1638"
+  ],
+  "numeric_correctness": 0.875,
+  "overall": 0.8325,
+  "row_set_correctness": 0.8,
+  "schema_coverage": 0.8,
+  "semantic_correctness": 0.8
+}

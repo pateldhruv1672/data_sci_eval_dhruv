@@ -1,0 +1,15 @@
+{
+  "task_id": "task-02-hotel-leadtime-revenue-risk",
+  "dataset_keys": [
+    "hotel"
+  ],
+  "datasets": {
+    "hotel": {
+      "slug": "jessemostipak/hotel-booking-demand",
+      "name": "Hotel Booking Demand",
+      "type": "tabular",
+      "files_hint": "hotel_bookings.csv",
+      "notes": "Public Kaggle dataset from Antonio, Almeida, and Nunes hotel booking demand data. Used without synthetic rows or derived splits."
+    }
+  }
+}

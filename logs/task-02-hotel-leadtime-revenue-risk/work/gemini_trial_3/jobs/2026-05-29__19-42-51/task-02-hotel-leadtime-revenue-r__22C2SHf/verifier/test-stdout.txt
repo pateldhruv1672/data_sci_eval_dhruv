@@ -1,0 +1,86 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5, anyio-4.13.0
+collecting ... collected 1 item
+
+../tests/test_outputs.py::test_outputs FAILED                            [100%]
+
+=================================== FAILURES ===================================
+_________________________________ test_outputs _________________________________
+
+    def test_outputs():
+>       out, summary = expected(); compare_csv(WORK/'lead_time_risk.csv', out, key_cols=['hotel','lead_time_band']); compare_json(WORK/'lead_time_summary.json', summary)
+                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:366: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+actual_path = PosixPath('/workspace/lead_time_summary.json')
+expected = {'dataset': 'hotel-booking-demand', 'highest_cancellation_band': {'cancellation_rate': 0.640607, 'hotel': 'City Hotel'...81-plus'}, 'lead_time_bands': ['00-07', '08-30', '31-90', '91-180', '181-plus'], 'total_gross_room_value': 42723497.53}
+tol = 0.0001
+
+    def compare_json(actual_path, expected, tol=1e-4):
+        actual_path = Path(actual_path)
+        if not actual_path.exists():
+            _score('artifacts_present', 0); _fail(f'Missing required JSON artifact: {actual_path.name}'); write_component_scores(); assert False, FAILURES[-1]
+        _score('artifacts_present', 1)
+        try:
+            actual = json.loads(actual_path.read_text(encoding='utf-8'))
+        except Exception as e:
+            _score('schema_coverage', 0); _fail(f'{actual_path.name}: invalid JSON: {e}'); write_component_scores(); assert False, FAILURES[-1]
+        exp_leaves = _flatten_json(expected)
+        act_leaves = _flatten_json(actual)
+        # Ignore pure provenance fields as optional metadata; they are useful but not DS correctness.
+        optional_keys = {'dataset','source_dataset','data_source'}
+        exp_leaves = [(p,v) for p,v in exp_leaves if _canon_name(p.split('.')[-1]) not in optional_keys]
+        act_by_key = {}
+        for p,v in act_leaves:
+            last = re.sub(r'\[\d+\]','',p.split('.')[-1])
+            act_by_key.setdefault(_canon_name(last), []).append((p,v))
+            act_by_key.setdefault(_canon_name(p), []).append((p,v))
+        matched = num_total = num_ok = cat_total = cat_ok = 0
+        for ep, ev in exp_leaves:
+            last = re.sub(r'\[\d+\]','',ep.split('.')[-1])
+            keys = [_canon_name(last), _canon_name(ep)]
+            candidates = []
+            for k in keys:
+                candidates.extend(act_by_key.get(k, []))
+            # fallback: compare any leaf with same canonical suffix
+            if not candidates:
+                epcanon = _canon_name(ep)
+                candidates = [(p,v) for p,v in act_leaves if _canon_name(p).endswith(epcanon) or epcanon.endswith(_canon_name(p))]
+            ok = False
+            if isinstance(ev, (int,float,np.integer,np.floating)) and not isinstance(ev, bool):
+                num_total += 1
+                for _, av in candidates:
+                    if assert_close(av, ev, tol): ok = True; break
+                if ok: num_ok += 1
+            else:
+                cat_total += 1
+                for _, av in candidates:
+                    if _text_norm(av) == _text_norm(ev): ok = True; break
+                if ok: cat_ok += 1
+            if ok: matched += 1
+            else: _fail(f'{actual_path.name}: did not find expected value for {ep}={ev}')
+        coverage = matched / max(1, len(exp_leaves))
+        num_score = num_ok / num_total if num_total else 1.0
+        cat_score = cat_ok / cat_total if cat_total else 1.0
+        _score('schema_coverage', coverage)
+        _score('row_set_correctness', coverage)
+        _score('numeric_correctness', num_score)
+        _score('categorical_correctness', cat_score)
+        _score('semantic_correctness', coverage)
+        # JSON summaries are secondary artifacts. Require most fields and numeric values, but do
+        # not fail solely because the model nested fields differently or added extra keys.
+        if coverage < 0.80 or num_score < 0.90:
+            write_component_scores()
+>           assert False, '; '.join(FAILURES[-5:])
+E           AssertionError: lead_time_summary.json: did not find expected value for lead_time_bands[3]=91-180; lead_time_summary.json: did not find expected value for lead_time_bands[4]=181-plus; lead_time_summary.json: did not find expected value for highest_cancellation_band.hotel=City Hotel; lead_time_summary.json: did not find expected value for highest_cancellation_band.lead_time_band=181-plus; lead_time_summary.json: did not find expected value for highest_cancellation_band.cancellation_rate=0.640607
+E           assert False
+
+/tests/test_outputs.py:322: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_outputs - AssertionError: lead_time_sum...
+============================== 1 failed in 0.29s ===============================

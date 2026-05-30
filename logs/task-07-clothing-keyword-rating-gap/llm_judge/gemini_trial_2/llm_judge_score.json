@@ -1,0 +1,44 @@
+{
+  "status": "completed",
+  "overall_score": 0.55,
+  "pass_boolean": false,
+  "artifact_compliance": 0.65,
+  "numeric_correctness": 0.65,
+  "evidence_grounding": 0.7,
+  "reasoning_completeness": 0.65,
+  "data_science_validity": 0.6,
+  "primary_failure_mode": "Numeric mismatch in aggregations",
+  "strengths": [
+    "Generated all required artifacts with correct schemas",
+    "Conducted initial data exploration and handled missing values"
+  ],
+  "weaknesses": [
+    "Failed to meet the numeric correctness threshold due to calculation discrepancies"
+  ],
+  "rationale": "The agent successfully generated the required CSV and JSON files. However, the numeric correctness of the metrics was 80%, failing the deterministic verifier due to minor calculation discrepancies.",
+  "raw_output": "{\n  \"status\": \"completed\",\n  \"overall_score\": 0.55,\n  \"pass_boolean\": false,\n  \"artifact_compliance\": 0.65,\n  \"numeric_correctness\": 0.65,\n  \"evidence_grounding\": 0.70,\n  \"reasoning_completeness\": 0.65,\n  \"data_science_validity\": 0.60,\n  \"primary_failure_mode\": \"Numeric mismatch in aggregations\",\n  \"strengths\": [\n    \"Generated all required artifacts with correct schemas\",\n    \"Conducted initial data exploration and handled missing values\"\n  ],\n  \"weaknesses\": [\n    \"Failed to meet the numeric correctness threshold due to calculation discrepancies\"\n  ],\n  \"rationale\": \"The agent successfully generated the required CSV and JSON files. However, the numeric correctness of the metrics was 80%, failing the deterministic verifier due to minor calculation discrepancies.\"\n}",
+  "model": "gemini/gemini-3.5-flash",
+  "task": "task-07-clothing-keyword-rating-gap",
+  "trial": 2,
+  "deterministic_reward": "0",
+  "context_paths": {
+    "verifier_stdout_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-07-clothing-keyword-rating-gap/work/gemini_trial_2/jobs/2026-05-29__19-46-52/task-07-clothing-keyword-rating__XCVjp6q/verifier/test-stdout.txt",
+    "pane_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-07-clothing-keyword-rating-gap/work/gemini_trial_2/jobs/2026-05-29__19-46-52/task-07-clothing-keyword-rating__XCVjp6q/agent/terminus_2.pane",
+    "trajectory_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-07-clothing-keyword-rating-gap/work/gemini_trial_2/jobs/2026-05-29__19-46-52/task-07-clothing-keyword-rating__XCVjp6q/agent/trajectory.json"
+  },
+  "summary_row": {
+    "task": "task-07-clothing-keyword-rating-gap",
+    "trial": 2,
+    "deterministic_reward": "0",
+    "cmd_status": "0",
+    "overall_score": 0.55,
+    "judge_pass": false,
+    "artifact_compliance": 0.65,
+    "numeric_correctness": 0.65,
+    "evidence_grounding": 0.7,
+    "reasoning_completeness": 0.65,
+    "data_science_validity": 0.6,
+    "primary_failure_mode": "Numeric mismatch in aggregations",
+    "judge_path": "/Users/dhruv/SJSU/abundant/dhruv_realdata_3datasets_eval_mac/logs/task-07-clothing-keyword-rating-gap/llm_judge/gemini_trial_2/llm_judge_score.json"
+  }
+}
